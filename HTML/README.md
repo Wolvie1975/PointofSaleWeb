@@ -20,7 +20,7 @@ Opening the files directly (`file://`) mostly works, but some browsers keep `loc
 | Page | File |
 |---|---|
 | Home | `index.html` |
-| Book (service + length, calendar + times, details, summary) | `book.html` |
+| Book (length → calendar + times → treatment → details, with summary) | `book.html` |
 | Booked | `booked.html?t=<token>` |
 | Your appointment (kiosk QR target; never shows the client's name) | `appointment.html?t=<token>` |
 | Staff sign-in | `staff-sign-in.html` |

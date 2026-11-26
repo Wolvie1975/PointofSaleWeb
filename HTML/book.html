@@ -17,17 +17,14 @@
   <div class="book-layout">
     <div class="book-steps">
       <section aria-labelledby="s1" class="stack">
-        <div class="step-head"><span class="step-num" aria-hidden="true">1</span><h2 id="s1">What would you like?</h2></div>
-        <div class="svc-pick" id="svc-pick" role="group" aria-label="Treatment"></div>
-        <fieldset id="len-wrap" class="stack" style="gap:0.5rem" hidden>
-          <legend class="label" style="margin-bottom:0.5rem">Length</legend>
-          <div class="lengths" id="lengths"></div>
-        </fieldset>
+        <div class="step-head"><span class="step-num" aria-hidden="true">1</span><h2 id="s1">How long would you like?</h2></div>
+        <div class="svc-pick len-pick" id="len-pick" role="group" aria-labelledby="s1"></div>
       </section>
 
       <section aria-labelledby="s2" class="stack">
         <div class="step-head"><span class="step-num" aria-hidden="true">2</span><h2 id="s2">When works for you?</h2></div>
-        <div class="when">
+        <p id="when-wait" class="muted">Pick a length first. Open times depend on how long your massage is.</p>
+        <div class="when" id="when" hidden>
           <div class="cal">
             <div class="cal-head">
               <button type="button" class="btn sm" id="prev-m" aria-label="Previous month">‹</button>
@@ -39,14 +36,21 @@
           </div>
           <div class="times">
             <h3 id="day-h" aria-live="polite"></h3>
-            <p id="len-hint" class="muted small" hidden>Showing 30-minute times. Pick a treatment to see times for its length.</p>
+            <p class="muted small" id="len-note"></p>
             <div class="slots" id="slots" role="group" aria-labelledby="day-h"></div>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="s3" class="stack">
-        <div class="step-head"><span class="step-num" aria-hidden="true">3</span><h2 id="s3">Your details</h2></div>
+        <div class="step-head"><span class="step-num" aria-hidden="true">3</span><h2 id="s3">Which treatment?</h2></div>
+        <p id="svc-wait" class="muted">Pick a length first to see the treatments offered at that length.</p>
+        <div class="svc-pick" id="svc-pick" role="group" aria-labelledby="s3" hidden></div>
+        <p id="svc-not" class="muted small" hidden></p>
+      </section>
+
+      <section aria-labelledby="s4" class="stack">
+        <div class="step-head"><span class="step-num" aria-hidden="true">4</span><h2 id="s4">Your details</h2></div>
         <div class="details-grid">
           <div class="field wide"><label for="w-name">Name</label><input id="w-name" class="input" type="text" autocomplete="name" required></div>
           <div class="field"><label for="w-phone">Phone</label><input id="w-phone" class="input" type="tel" autocomplete="tel" inputmode="tel"></div>

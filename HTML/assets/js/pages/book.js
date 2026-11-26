@@ -12,44 +12,45 @@
   };
   var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+  var LENGTHS = [30, 60, 90];
   function len() { return st.minutes || 30; }
-
-  // ---------- Step 1 ----------
-  function renderServices() {
-    $("#svc-pick").innerHTML = HH.SERVICES.map(function (s) {
-      var on = s.id === st.serviceId;
-      return '<button type="button" class="svc-btn' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-svc="' + s.id + '">' +
-        '<span class="n">' + (on ? "✓ " : "") + esc(s.name) + '</span><span class="d">' + esc(s.desc) + "</span></button>";
-    }).join("");
-    var svc = HH.service(st.serviceId);
-    $("#len-wrap").hidden = !svc;
-    $("#lengths").innerHTML = svc ? svc.options.map(function (mins) {
-      var on = mins === st.minutes;
-      return '<button type="button" class="choice' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-len="' + mins + '">' +
-        "<span>" + (on ? "✓ " : "") + mins + ' min</span><span class="sub">' + HH.fmtPrice() + "</span></button>";
-    }).join("") : "";
-    $("#len-hint").hidden = !!st.minutes;
+  function offeredAt(mins) { return HH.SERVICES.filter(function (s) { return s.options.indexOf(mins) >= 0; }); }
+  // "Hot stone is only offered as a 90-minute session." / "Deep tissue is offered at 60 or 90 minutes."
+  function notOffered(s) {
+    var o = s.options;
+    if (o.length === 1) return s.name + " is only offered as a " + o[0] + "-minute session.";
+    return s.name + " is offered at " + o.slice(0, -1).join(", ") + " or " + o[o.length - 1] + " minutes.";
   }
-  $("#svc-pick").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-svc]"); if (!b) return;
-    st.serviceId = +b.dataset.svc;
-    var svc = HH.service(st.serviceId);
-    if (svc.options.indexOf(st.minutes) < 0) st.minutes = svc.options.length === 1 ? svc.options[0] : (svc.options.indexOf(60) >= 0 ? 60 : svc.options[0]);
-    changedLength();
-    var again = $('[data-svc="' + st.serviceId + '"]'); if (again) again.focus();
-  });
-  $("#lengths").addEventListener("click", function (e) {
+
+  // ---------- Step 1: length ----------
+  function renderLengths() {
+    $("#len-pick").innerHTML = LENGTHS.map(function (mins) {
+      var on = mins === st.minutes;
+      var names = offeredAt(mins).map(function (s) { return s.name; }).join(", ");
+      return '<button type="button" class="svc-btn' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-len="' + mins + '">' +
+        '<span class="n">' + (on ? "✓ " : "") + mins + ' min</span><span class="d">' + esc(names) + "</span></button>";
+    }).join("");
+  }
+  $("#len-pick").addEventListener("click", function (e) {
     var b = e.target.closest("[data-len]"); if (!b) return;
-    st.minutes = +b.dataset.len;
+    var mins = +b.dataset.len;
+    if (mins === st.minutes) return;
+    st.minutes = mins;
     changedLength();
     var again = $('[data-len="' + st.minutes + '"]'); if (again) again.focus();
   });
-  // Changing service or length refetches availability and clears a time that no longer fits.
+  // Changing the length refetches availability, clears the time, and clears the treatment if it isn't offered at the new length.
   function changedLength() {
-    if (st.date && st.start) {
-      var s = HH.slotsForDay(st.date, len()).find(function (x) { return x.start === st.start; });
-      if (!s || s.status !== "open") st.start = null;
-    }
+    st.start = null;
+    var svc = HH.service(st.serviceId);
+    if (svc && svc.options.indexOf(st.minutes) < 0) st.serviceId = null;
+    var only = offeredAt(st.minutes);
+    if (!st.serviceId && only.length === 1) st.serviceId = only[0].id;
+    if (st.date) {
+      var d = HH.monthDays(st.y, st.m, len()).find(function (x) { return x.date === st.date; });
+      if (!d || (d.status !== "open" && d.status !== "limited")) pickDefaultDay();
+    } else pickDefaultDay();
+    $("#book-error").hidden = true;
     renderAll();
   }
 
@@ -90,6 +91,9 @@
   }
 
   function renderSlots() {
+    $("#when-wait").hidden = !!st.minutes;
+    $("#when").hidden = !st.minutes;
+    $("#len-note").innerHTML = st.minutes ? "Showing open times for " + st.minutes + ' min · <button type="button" class="link-btn" id="change-len">Change length</button>' : "";
     if (!st.date) {
       $("#day-h").textContent = "No open days this month";
       $("#slots").innerHTML = '<p class="muted">Try the next month.</p>';
@@ -103,6 +107,12 @@
       return '<button type="button" class="slot' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-start="' + s.start + '">' + (on ? "✓ " : "") + s.label + "</button>";
     }).join("");
   }
+  $("#len-note").addEventListener("click", function (e) {
+    if (!e.target.closest("#change-len")) return;
+    var b = $('[data-len="' + st.minutes + '"]');
+    $("#s1").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (b) b.focus({ preventScroll: true });
+  });
   $("#slots").addEventListener("click", function (e) {
     var b = e.target.closest("[data-start]"); if (!b) return;
     st.start = b.dataset.start;
@@ -111,12 +121,36 @@
     var again = $('[data-start="' + st.start + '"]'); if (again) again.focus();
   });
 
+  // ---------- Step 3: treatment ----------
+  function renderServices() {
+    var has = !!st.minutes;
+    $("#svc-wait").hidden = has;
+    $("#svc-pick").hidden = !has;
+    if (!has) { $("#svc-not").hidden = true; return; }
+    var list = offeredAt(st.minutes);
+    $("#svc-pick").innerHTML = list.map(function (s) {
+      var on = s.id === st.serviceId;
+      return '<button type="button" class="svc-btn' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-svc="' + s.id + '">' +
+        '<span class="n">' + (on ? "✓ " : "") + esc(s.name) + '</span><span class="d">' + esc(s.desc) + '</span><span class="p">' + st.minutes + " min · " + HH.fmtPrice() + "</span></button>";
+    }).join("");
+    var not = HH.SERVICES.filter(function (s) { return list.indexOf(s) < 0; });
+    $("#svc-not").hidden = !not.length;
+    $("#svc-not").textContent = not.map(notOffered).join(" ");
+  }
+  $("#svc-pick").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-svc]"); if (!b) return;
+    st.serviceId = +b.dataset.svc;
+    renderServices(); renderSummary();
+    var again = $('[data-svc="' + st.serviceId + '"]'); if (again) again.focus();
+  });
+
   // ---------- Summary ----------
   function details() { return { name: $("#w-name").value, phone: $("#w-phone").value, email: $("#w-email").value }; }
   function missing() {
     var d = details();
-    if (!st.serviceId) return "Pick a treatment";
+    if (!st.minutes) return "Pick a length";
     if (!st.start) return "Pick a time";
+    if (!st.serviceId) return "Pick a treatment";
     if (!d.name.trim()) return "Add your name";
     var bad = HH.validContact(d.name, d.phone, d.email);
     if (bad) return bad.indexOf("email doesn't") >= 0 ? "Check your email" : "Add a phone or email";
@@ -126,8 +160,9 @@
     var svc = HH.service(st.serviceId);
     var when = st.date && st.start ? HH.fmtDateShort(st.date) + " at " + HH.fmtTime(HH.parseHM(st.start)) : "—";
     $("#summary").innerHTML =
-      "<dt>Treatment</dt><dd>" + (svc ? esc(svc.name + ", " + st.minutes + " min") : "—") + "</dd>" +
+      "<dt>Length</dt><dd>" + (st.minutes ? st.minutes + " min" : "—") + "</dd>" +
       "<dt>When</dt><dd>" + esc(when) + "</dd>" +
+      "<dt>Treatment</dt><dd>" + (svc ? esc(svc.name) : "—") + "</dd>" +
       "<dt>With</dt><dd>Lindsey</dd>" +
       "<dt>Price</dt><dd>" + (svc ? HH.fmtPrice() : "—") + "</dd>";
     var m = missing();
@@ -151,9 +186,10 @@
     }
   });
 
-  function renderAll() { renderServices(); renderCalendar(); renderSlots(); renderSummary(); }
+  function renderAll() { renderLengths(); renderCalendar(); renderSlots(); renderServices(); renderSummary(); }
 
   // Start: a day from ?date= (Home's "next open times"), else the first open day this month or next.
+  // No length is preselected; picking one re-checks the day for that length.
   var want = UI.qs("date");
   if (want && /^\d{4}-\d{2}-\d{2}$/.test(want)) { st.y = +want.slice(0, 4); st.m = +want.slice(5, 7); st.date = want; }
   else {
