@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff sign-in · Healing Hideaway</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+</head>
+<body>
+<header class="staff-top" style="display:flex">
+  <a class="brand" href="index.html" style="margin-right:auto">Healing Hideaway</a>
+  <span class="where">Staff</span>
+</header>
+<main id="main" class="signin">
+  <h1>Staff sign-in</h1>
+  <p class="muted">For Lindsey only. Client notes and payments are behind this sign-in.</p>
+  <div id="status" class="notice" role="status" hidden></div>
+  <button type="button" class="btn primary block" disabled aria-describedby="passkey-note">Sign in with a passkey</button>
+  <p id="passkey-note" class="meta" style="margin-top:-0.5rem;text-align:center">Coming soon</p>
+  <div class="or">or</div>
+  <form id="form" class="stack" novalidate>
+    <div class="field"><label for="s-email">Email</label><input id="s-email" class="input" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="s-pass">Password</label><input id="s-pass" class="input" type="password" autocomplete="current-password" required></div>
+    <div id="error" class="notice error" role="alert" hidden></div>
+    <button type="submit" class="btn block">Sign in</button>
+  </form>
+  <p class="meta">Authenticator codes are coming later. The kiosk PIN only works on the in-office screen.</p>
+  <p class="poc-note">POC sign-in: <strong>lindsey@example.com</strong> / <strong>hideaway</strong>. Nothing here is real security; the .NET site will do this on the server.</p>
+  <a href="index.html">‹ Back to the website</a>
+</main>
+<script src="assets/js/pages/staff-sign-in.js"></script>
+</body>
+</html>
