@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff · Schedule</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#16151b}
+p,h1,h2,h3,ul{margin:0}
+ul{padding:0;list-style:none}
+.btn{font:inherit;min-height:63px;padding:0 25px;border-radius:16px;color:#f3eee6;background:#221f29;border:1px solid #3a3542;cursor:pointer}
+.btn:hover{filter:brightness(1.1);box-shadow:0 0 0 2px #c9b6e8}
+.btn.p{background:#c9b6e8;color:#16151b;border:none;font-weight:700}
+.btn.sm{min-height:50px;padding:0 18px}
+.btn.ghost{background:transparent;border-color:transparent}
+.nav{text-align:left;width:100%}
+.nav.on{background:#c9b6e8;color:#16151b;border:none;font-weight:700;box-shadow:0 0 0 4px #3a3150}
+.day{display:grid;grid-template-columns:150px 120px minmax(0,1fr) auto;align-items:center;gap:16px;padding:9px 16px;border-radius:16px;background:#221f29;border:1px solid #3a3542}
+.day.closed{background:transparent;border-style:dashed;color:#8a8295}
+.tog{font:inherit;min-height:46px;border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer;background:#2a2533;color:#f3eee6;border:2px solid #4a4453}
+.tog.on{background:#c9b6e8;color:#16151b;border-color:#c9b6e8}
+.rule{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #3a3542}
+a.btn{display:flex;align-items:center;text-decoration:none;box-sizing:border-box}
+.btn.ghost{background:transparent;border-color:transparent}
+.nav{text-align:left;width:100%}
+.nav.on{background:#c9b6e8;color:#16151b;border:none;font-weight:700;box-shadow:0 0 0 4px #3a3150}
+.nav .count{margin-left:auto;padding:2px 10px;border-radius:999px;font-size:15px;font-weight:700;background:#4a3a1e;color:#f2d29b}
+</style>
+</helmet>
+<div style="width:1422px;height:800px;display:flex;flex-direction:column;overflow:hidden;background:#16151b;color:#f3eee6;font-family:'DM Sans',system-ui,sans-serif;font-size:18px">
+  <header style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:12px 45px;background:#241d30;border-bottom:1px solid #c9b6e8">
+    <span style="font-family:'DM Serif Display',serif;font-size:27px">Healing Hideaway</span>
+    <span style="color:#c9b6e8;font-weight:700">Staff · Schedule</span>
+    <span style="display:flex;justify-content:flex-end"><button class="btn sm">Sign out</button></span>
+  </header>
+  <div style="flex:1;min-height:0;display:flex">
+    <nav aria-label="Staff sections" style="width:250px;flex:none;box-sizing:border-box;padding:24px 20px 24px 45px;display:flex;flex-direction:column;gap:10px;border-right:1px solid #3a3542">
+  <a href="Staff-A1-Today.dc.html" class="btn nav">Today</a>
+  <a href="Staff-A3-Calendar.dc.html" class="btn nav">Calendar</a>
+  <a href="Staff-B1-Clients.dc.html" class="btn nav">Clients</a>
+  <a href="Staff-B2-Unpaid.dc.html" class="btn nav">To mark paid<span class="count" aria-label="2 unpaid">2</span></a>
+  <a href="Staff-A2-Schedule.dc.html" class="btn nav on" aria-current="page">Schedule</a>
+  <span style="flex:1"></span>
+  <button class="btn nav ghost" style="color:#b8b0a4">Close app</button>
+</nav>
+    <main style="flex:1;min-width:0;padding:27px 45px;display:flex;flex-direction:column;gap:18px">
+      <div>
+        <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:43px">Schedule</h1>
+        <p style="color:#b8b0a4;margin-top:4px">Clients only ever see open times or “Unavailable”.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px">
+        <section aria-labelledby="hours-h" style="display:flex;flex-direction:column;gap:8px">
+          <h2 id="hours-h" style="font-family:'DM Serif Display',serif;font-weight:400;font-size:27px">Weekly hours</h2>
+          <ul style="display:flex;flex-direction:column;gap:7px">
+            <li class="day"><strong>Monday</strong><button class="tog on" aria-pressed="true">Open</button><span>9:00 AM – 7:00 PM<br><span style="color:#b8b0a4;font-size:15px">Lunch 12:00 – 12:30 PM</span></span><button class="btn sm">Edit</button></li>
+            <li class="day closed"><strong>Tuesday</strong><button class="tog" aria-pressed="false">Closed</button><span>Closed</span><span></span></li>
+            <li class="day"><strong>Wednesday</strong><button class="tog on" aria-pressed="true">Open</button><span>9:00 AM – 7:00 PM<br><span style="color:#b8b0a4;font-size:15px">Lunch 12:00 – 12:30 PM</span></span><button class="btn sm">Edit</button></li>
+            <li class="day closed"><strong>Thu &amp; Fri</strong><button class="tog" aria-pressed="false">Closed</button><span>Closed</span><span></span></li>
+            <li class="day"><strong>Saturday</strong><button class="tog on" aria-pressed="true">Open</button><span>9:00 AM – 5:00 PM<br><span style="color:#b8b0a4;font-size:15px">Lunch 12:00 – 12:30 PM</span></span><button class="btn sm">Edit</button></li>
+            <li class="day"><strong>Sunday</strong><button class="tog on" aria-pressed="true">Open</button><span>11:00 AM – 5:00 PM<br><span style="color:#b8b0a4;font-size:15px">No lunch break</span></span><button class="btn sm">Edit</button></li>
+          </ul>
+          <p style="color:#b8b0a4;font-size:15px">Placeholder hours until the business details sheet is filled in.</p>
+        </section>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <section aria-labelledby="off-h" style="background:#221f29;border:1px solid #3a3542;border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;gap:10px">
+            <h2 id="off-h" style="font-family:'DM Serif Display',serif;font-weight:400;font-size:27px">Time off</h2>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="flex:1;display:flex;flex-direction:column;gap:2px"><strong>Thu, Dec 24 – Sat, Dec 26</strong><span style="color:#b8b0a4">All day · Holidays (private)</span></span>
+              <button class="btn sm">Remove</button>
+            </div>
+            <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p">Add time off</button><a href="Staff-A3-Calendar.dc.html" class="btn">Block part of a day ›</a></span>
+          </section>
+          <section aria-labelledby="rules-h" style="border:1px solid #3a3542;border-radius:22px;padding:18px 22px;display:flex;flex-direction:column">
+            <h2 id="rules-h" style="font-family:'DM Serif Display',serif;font-weight:400;font-size:27px;margin-bottom:8px">Booking rules</h2>
+            <div class="rule"><span style="flex:1">Time between clients</span><strong>15 min</strong></div>
+            <div class="rule"><span style="flex:1">Minimum notice</span><strong>24 hours</strong></div>
+            <div class="rule"><span style="flex:1">Start times</span><strong>Every 30 min</strong></div>
+            <div class="rule"><span style="flex:1">Book ahead up to</span><strong>No limit</strong></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1422,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

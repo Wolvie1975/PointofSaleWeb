@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Step 3 · Treatment</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/576f75d50ee58253ba555f34d91723e2">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="hh-screen" style="font-family:'DM Sans',system-ui,sans-serif;color:#f3eee6">
+  <header class="hh-topbar"><span class="brand">Healing Hideaway</span><span class="step">Step 3 of 4 · Treatment</span><span class="actions"><a href="Main.dc.html" class="hh-btn ghost">Start over</a><button class="hh-btn ghost">Staff</button><button class="hh-btn ghost"><span class="aa" aria-hidden="true">Aa</span> Text size</button></span></header>
+  <main class="hh-main" style="display:flex;flex-direction:column;gap:1.2rem">
+    <div>
+      <h1 style="font-size:2.4rem">What would you like today?</h1>
+      <p class="muted" style="margin-top:0.4rem">Treatments for <strong style="color:#f3eee6">60 min</strong> on Saturday, November 21 at 10:30 AM.</p>
+    </div>
+    <div role="radiogroup" aria-label="Treatment" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem">
+      <button class="hh-btn hh-card" role="radio" aria-checked="false" style="text-align:left;align-items:flex-start;padding:1.2rem 1.3rem;min-height:12rem;justify-content:space-between">
+        <span style="display:flex;flex-direction:column;gap:0.4rem"><span class="name" style="font-family:'DM Serif Display',serif;font-size:1.6rem">Swedish</span><span class="muted">Long, flowing strokes to relax the whole body</span></span>
+        <span style="font-weight:700;font-size:1.15rem">[PRICE]</span>
+      </button>
+      <button class="hh-btn hh-card selected" role="radio" aria-checked="true" style="text-align:left;align-items:flex-start;padding:1.2rem 1.3rem;min-height:12rem;justify-content:space-between">
+        <span style="display:flex;flex-direction:column;gap:0.4rem"><span class="name" style="font-family:'DM Serif Display',serif;font-size:1.6rem">✓ Deep tissue</span><span class="muted">Firm, focused pressure for tension and knots</span></span>
+        <span style="font-weight:700;font-size:1.15rem">[PRICE]</span>
+      </button>
+      <button class="hh-btn hh-card" role="radio" aria-checked="false" style="text-align:left;align-items:flex-start;padding:1.2rem 1.3rem;min-height:12rem;justify-content:space-between">
+        <span style="display:flex;flex-direction:column;gap:0.4rem"><span class="name" style="font-family:'DM Serif Display',serif;font-size:1.6rem">Prenatal</span><span class="muted">Side-lying and supported for comfort</span></span>
+        <span style="font-weight:700;font-size:1.15rem">[PRICE]</span>
+      </button>
+    </div>
+    <p class="muted" style="font-size:0.95rem">Hot stone is only offered as a 90-minute session. <a href="Service.dc.html" style="color:#c9b6e8">Change length</a></p>
+  </main>
+  <footer class="hh-footer"><span class="hint">Deep tissue, 60 min · Sat, Nov 21 at 10:30 AM</span><a href="Calendar.dc.html" class="hh-btn">Back</a><a href="Details.dc.html" class="hh-btn primary">Continue to your details</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1422,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Step 1 · Length</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/576f75d50ee58253ba555f34d91723e2">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="hh-screen" style="font-family:'DM Sans',system-ui,sans-serif;color:#f3eee6">
+  <header class="hh-topbar"><span class="brand">Healing Hideaway</span><span class="step">Step 1 of 4 · Length</span><span class="actions"><a href="Main.dc.html" class="hh-btn ghost">Start over</a><button class="hh-btn ghost">Staff</button><button class="hh-btn ghost"><span class="aa" aria-hidden="true">Aa</span> Text size</button></span></header>
+  <main class="hh-main" style="display:flex;flex-direction:column;gap:1.2rem">
+    <div>
+      <h1 style="font-size:2.4rem">How long would you like?</h1>
+      <p class="muted" style="margin-top:0.4rem">Pick a length first. Next you’ll see the open times, then choose your treatment.</p>
+    </div>
+    <div role="radiogroup" aria-label="Length" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:0.6rem">
+      <button class="hh-btn choice" role="radio" aria-checked="false" style="min-height:15rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.7rem;padding:1.2rem">
+        <span style="font-family:'DM Serif Display',serif;font-weight:400;font-size:3.4rem;line-height:1">30</span>
+        <span style="font-size:1.25rem">minutes</span>
+        <span class="sub" style="font-size:0.95rem">Swedish</span>
+        <span class="sub" style="font-size:0.95rem">from [PRICE]</span>
+      </button>
+      <button class="hh-btn choice on" role="radio" aria-checked="true" style="min-height:15rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.7rem;padding:1.2rem">
+        <span style="font-family:'DM Serif Display',serif;font-weight:400;font-size:3.4rem;line-height:1">60</span>
+        <span style="font-size:1.25rem">✓ minutes</span>
+        <span class="sub" style="font-size:0.95rem">Swedish · Deep tissue · Prenatal</span>
+        <span class="sub" style="font-size:0.95rem">from [PRICE]</span>
+      </button>
+      <button class="hh-btn choice" role="radio" aria-checked="false" style="min-height:15rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.7rem;padding:1.2rem">
+        <span style="font-family:'DM Serif Display',serif;font-weight:400;font-size:3.4rem;line-height:1">90</span>
+        <span style="font-size:1.25rem">minutes</span>
+        <span class="sub" style="font-size:0.95rem">Swedish · Deep tissue · Hot stone</span>
+        <span class="sub" style="font-size:0.95rem">from [PRICE]</span>
+      </button>
+    </div>
+  </main>
+  <footer class="hh-footer"><span class="hint">60 min</span><a href="Main.dc.html" class="hh-btn">Back</a><a href="Calendar.dc.html" class="hh-btn primary">Continue to time</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1422,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

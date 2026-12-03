@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Step 2 · Time</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/576f75d50ee58253ba555f34d91723e2">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="hh-screen" style="font-family:'DM Sans',system-ui,sans-serif;color:#f3eee6">
+  <header class="hh-topbar"><span class="brand">Healing Hideaway</span><span class="step">Step 2 of 4 · Time</span><span class="actions"><a href="Main.dc.html" class="hh-btn ghost">Start over</a><button class="hh-btn ghost">Staff</button><button class="hh-btn ghost"><span class="aa" aria-hidden="true">Aa</span> Text size</button></span></header>
+  <main class="hh-main">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h1 style="font-size:2.4rem">The next 7 days</h1>
+      <a href="Calendar.dc.html" class="hh-btn">‹ Back to the full calendar</a>
+    </div>
+    <p class="muted" style="margin-top:0.3rem">Showing open times for <strong style="color:#f3eee6">60 min</strong> · <a href="Service.dc.html" style="color:#c9b6e8">Change length</a></p>
+    <div style="margin:1.2rem 0">
+      <div class="hh-week">
+        <button class="hh-btn choice on" aria-pressed="true">Sat<span class="num">21</span><small class="sub">✓</small></button>
+        <button class="hh-btn choice">Sun<span class="num">22</span><small class="sub"></small></button>
+        <button class="hh-btn choice">Mon<span class="num">23</span><small class="sub"></small></button>
+        <button class="hh-btn choice" disabled>Tue<span class="num">24</span><small class="sub">Closed</small></button>
+        <button class="hh-btn choice">Wed<span class="num">25</span><small class="sub"></small></button>
+        <button class="hh-btn choice" disabled>Thu<span class="num">26</span><small class="sub">Closed</small></button>
+        <button class="hh-btn choice" disabled>Fri<span class="num">27</span><small class="sub">Closed</small></button>
+      </div>
+    </div>
+    <h2 style="font-size:1.5rem;margin-bottom:0.8rem">Saturday, November 21</h2>
+    <div class="hh-slot-grid">
+      <button class="hh-btn hh-slot unavailable" disabled aria-label="9:00 AM, unavailable"><span class="time">9:00 AM</span><br><small>Unavailable</small></button>
+      <button class="hh-btn hh-slot unavailable" disabled aria-label="9:30 AM, unavailable"><span class="time">9:30 AM</span><br><small>Unavailable</small></button>
+      <button class="hh-btn hh-slot choice">10:00 AM</button>
+      <button class="hh-btn hh-slot choice on" aria-pressed="true"><span aria-hidden="true">✓ </span>10:30 AM</button>
+      <button class="hh-btn hh-slot choice">11:00 AM</button>
+      <button class="hh-btn hh-slot unavailable" disabled aria-label="11:30 AM, unavailable"><span class="time">11:30 AM</span><br><small>Unavailable</small></button>
+      <button class="hh-btn hh-slot unavailable" disabled aria-label="12:00 PM, unavailable"><span class="time">12:00 PM</span><br><small>Unavailable</small></button>
+      <button class="hh-btn hh-slot choice">12:30 PM</button>
+      <button class="hh-btn hh-slot choice">1:00 PM</button>
+      <button class="hh-btn hh-slot choice">1:30 PM</button>
+      <button class="hh-btn hh-slot unavailable" disabled aria-label="2:00 PM, unavailable"><span class="time">2:00 PM</span><br><small>Unavailable</small></button>
+      <button class="hh-btn hh-slot choice">2:30 PM</button>
+    </div>
+  </main>
+  <footer class="hh-footer"><span class="hint">60 min · Saturday, November 21 at 10:30 AM</span><a href="Calendar.dc.html" class="hh-btn">Back</a><a href="Treatment.dc.html" class="hh-btn primary">Continue to treatment</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1422,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

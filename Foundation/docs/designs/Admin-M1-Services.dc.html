@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff · Services &amp; prices (phone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#16151b}
+p,h1,h2,h3,ul,ol,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0}
+a{color:#c9b6e8}
+.serif{font-family:'DM Serif Display',serif;font-weight:400}
+.btn{font:inherit;min-height:3rem;padding:0 1rem;border-radius:0.9rem;color:#f3eee6;background:#221f29;border:1px solid #3a3542;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;text-decoration:none;box-sizing:border-box}
+.btn.p{background:#c9b6e8;color:#16151b;border-color:#c9b6e8;font-weight:700}
+.card{background:#221f29;border:1px solid #3a3542;border-radius:1.2rem;padding:1rem 1.1rem}
+.ph{color:#f2d29b;font-weight:700}
+.hint{color:#b8b0a4;font-weight:400;font-size:0.875rem}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:0.75rem;font-weight:700;white-space:nowrap;background:#4a3a1e;color:#f2d29b}
+.row{display:flex;justify-content:space-between;gap:0.75rem;padding:0.35rem 0;border-top:1px solid #3a3542}
+.f{display:flex;flex-direction:column;gap:0.35rem;font-weight:700}
+.in{font:inherit;color:#f3eee6;background:#16151b;border:1px solid #4a4453;border-radius:0.8rem;padding:0.6rem 0.8rem;min-height:3rem;box-sizing:border-box;width:100%}
+.len{display:grid;grid-template-columns:auto minmax(0,1fr) 7rem;align-items:center;gap:0.6rem;padding:0.5rem 0.7rem;border-radius:0.9rem;background:#2a2533;border:1px solid #4a4453}
+.len.off{background:transparent;border-style:dashed}
+.chk{width:1.4rem;height:1.4rem;accent-color:#c9b6e8}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0.5rem 0 0.6rem;color:#b8b0a4;text-decoration:none;font-size:0.75rem;min-height:3.5rem;box-sizing:border-box}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#16151b;color:#f3eee6;font-family:'DM Sans',system-ui,sans-serif;font-size:1rem;line-height:1.5">
+  <header style="display:flex;align-items:center;gap:0.75rem;padding:0.6rem 1rem;background:#241d30;border-bottom:1px solid #c9b6e8">
+    <a href="Admin-A1-Overview.dc.html" class="btn" style="min-height:2.75rem;padding:0 0.8rem;background:transparent;border-color:transparent">‹ Website</a>
+    <span style="color:#c9b6e8;font-weight:700;margin-left:auto">Staff · Website</span>
+  </header>
+  <main style="flex:1;padding:1.25rem 1rem 1.5rem;display:flex;flex-direction:column;gap:1rem">
+    <div>
+      <h1 class="serif" style="font-size:2rem">Services &amp; prices</h1>
+      <p class="hint" style="font-size:0.95rem;margin-top:0.2rem">Tap a treatment to change its lengths and prices.</p>
+    </div>
+    <ul style="display:flex;flex-direction:column;gap:0.75rem">
+      <li><a href="Admin-M1-Services.dc.html" class="card" style="display:flex;flex-direction:column;gap:0.3rem;color:#f3eee6;text-decoration:none">
+        <span style="display:flex;justify-content:space-between;align-items:center"><span class="serif" style="font-size:1.3rem">Swedish</span><span class="badge">3 to fill in</span></span>
+        <span class="row"><span>30 min</span><span class="ph">[PRICE]</span></span>
+        <span class="row"><span>60 min</span><span class="ph">[PRICE]</span></span>
+        <span class="row"><span>90 min</span><span class="ph">[PRICE]</span></span>
+      </a></li>
+
+      <li class="card" style="border-color:#c9b6e8;background:#2a2436;display:flex;flex-direction:column;gap:0.9rem">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 class="serif" style="font-size:1.3rem">Deep tissue</h2><span class="badge">2 to fill in</span></div>
+        <label class="f">Short description
+          <textarea class="in" style="min-height:4.5rem">Firm, focused pressure for tension and knots.</textarea>
+        </label>
+        <fieldset style="display:flex;flex-direction:column;gap:0.5rem">
+          <legend class="f" style="margin-bottom:0.4rem">Lengths and prices</legend>
+          <div class="len off"><input type="checkbox" class="chk" id="m30"><label for="m30">30 min<br><span class="hint">Not offered</span></label><span></span></div>
+          <div class="len"><input type="checkbox" class="chk" id="m60" checked><label for="m60"><strong>60 min</strong></label><input class="in" inputmode="decimal" placeholder="$0.00" aria-label="Price for 60 minutes"></div>
+          <div class="len"><input type="checkbox" class="chk" id="m90" checked><label for="m90"><strong>90 min</strong></label><input class="in" inputmode="decimal" placeholder="$0.00" aria-label="Price for 90 minutes"></div>
+        </fieldset>
+        <label style="display:flex;gap:0.6rem;align-items:flex-start"><input type="checkbox" class="chk" checked style="margin-top:0.1rem"><span><strong>Show for booking</strong></span></label>
+        <div style="display:flex;gap:0.5rem"><button class="btn p" style="flex:1;opacity:0.55" disabled>Save</button><button class="btn" style="flex:1">Cancel</button></div>
+        <p class="hint">Upcoming bookings keep the price they were booked at.</p>
+      </li>
+
+      <li><a href="Admin-M1-Services.dc.html" class="card" style="display:flex;flex-direction:column;gap:0.3rem;color:#f3eee6;text-decoration:none">
+        <span style="display:flex;justify-content:space-between;align-items:center"><span class="serif" style="font-size:1.3rem">Prenatal</span><span class="badge">1 to fill in</span></span>
+        <span class="row"><span>60 min</span><span class="ph">[PRICE]</span></span>
+      </a></li>
+      <li><a href="Admin-M1-Services.dc.html" class="card" style="display:flex;flex-direction:column;gap:0.3rem;color:#f3eee6;text-decoration:none">
+        <span style="display:flex;justify-content:space-between;align-items:center"><span class="serif" style="font-size:1.3rem">Hot stone</span><span class="badge">1 to fill in</span></span>
+        <span class="row"><span>90 min</span><span class="ph">[PRICE]</span></span>
+      </a></li>
+    </ul>
+    <button class="btn" style="width:100%">Add a treatment</button>
+  </main>
+  <nav aria-label="Staff sections" style="position:sticky;bottom:0;display:flex;background:#241d30;border-top:1px solid #c9b6e8">
+    <a href="Web-M-Staff-Today.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Today</a>
+    <a href="Web-M-Staff-Calendar.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendar</a>
+    <a href="Web-M-Staff-Clients.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>Clients</a>
+    <a href="Web-M-Staff-ToPay.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>To pay</a>
+    <a href="Web-M-Staff-Schedule.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Schedule</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

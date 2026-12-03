@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Healing Hideaway · Phone · Staff sign-in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#16151b}
+p,h1{margin:0}
+a{color:#c9b6e8}a:hover{color:#f3eee6}
+.wbtn{font:inherit;display:flex;align-items:center;justify-content:center;min-height:3.3rem;padding:0 1.1rem;border-radius:0.9rem;text-decoration:none;color:#f3eee6;background:#221f29;border:1px solid #3a3542;cursor:pointer;font-weight:700;box-sizing:border-box;width:100%}
+.wbtn.p{background:#c9b6e8;color:#16151b;border:none}
+.inp{font:inherit;height:3.1rem;padding:0 0.9rem;border-radius:0.8rem;border:1px solid #4a4453;background:#221f29;color:#f3eee6;width:100%;box-sizing:border-box}
+</style>
+</helmet>
+<div style="background:#16151b;color:#f3eee6;font-family:'DM Sans',system-ui,sans-serif;font-size:1rem;line-height:1.5;min-height:52rem;display:flex;flex-direction:column">
+  <header style="display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1.25rem;background:#241d30;border-bottom:1px solid #c9b6e8;min-height:2.75rem">
+    <a href="Web-M-Home.dc.html" style="font-family:'DM Serif Display',serif;font-size:1.35rem;color:#f3eee6;text-decoration:none;margin-right:auto">Healing Hideaway</a>
+    <span style="color:#c9b6e8;font-weight:700">Staff</span>
+  </header>
+  <main style="flex:1;padding:2.2rem 1.25rem;display:flex;flex-direction:column;gap:1rem">
+    <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:2.2rem">Staff sign-in</h1>
+    <p style="color:#b8b0a4">For Lindsey only. Client notes and payments are behind this sign-in.</p>
+    <a href="Web-M-Staff-Today.dc.html" class="wbtn p" style="min-height:3.5rem">Sign in with a passkey</a>
+    <div style="display:flex;align-items:center;gap:0.8rem;color:#b8b0a4;font-size:0.9rem"><span style="flex:1;height:1px;background:#3a3542"></span>or<span style="flex:1;height:1px;background:#3a3542"></span></div>
+    <div style="display:flex;flex-direction:column;gap:0.35rem"><label for="ms-email" style="font-weight:700">Email</label><input id="ms-email" class="inp" type="email" autocomplete="username" value="lindsey@example.com"></div>
+    <div style="display:flex;flex-direction:column;gap:0.35rem"><label for="ms-pass" style="font-weight:700">Password</label><input id="ms-pass" class="inp" type="password" autocomplete="current-password" value="placeholder"></div>
+    <a href="Web-M-Staff-Today.dc.html" class="wbtn">Sign in</a>
+    <p style="color:#b8b0a4;font-size:0.9rem">Password sign-in asks for a code from your authenticator app next.</p>
+    <a href="Web-M-Home.dc.html" style="font-size:0.95rem">‹ Back to the website</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

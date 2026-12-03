@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff · Website · Overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#16151b}
+p,h1,h2,h3,ul,ol,dl,dd,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:#c9b6e8}a:hover{color:#f3eee6}
+.serif{font-family:'DM Serif Display',serif;font-weight:400}
+.btn{font:inherit;min-height:2.75rem;padding:0 1.1rem;border-radius:0.9rem;color:#f3eee6;background:#221f29;border:1px solid #3a3542;cursor:pointer;display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;box-sizing:border-box}
+.btn:hover{box-shadow:0 0 0 2px #c9b6e8;color:#f3eee6}
+.btn.p{background:#c9b6e8;color:#16151b;border-color:#c9b6e8;font-weight:700}
+.btn.p:hover{color:#16151b}
+.nav{width:100%}
+.nav.on{background:#c9b6e8;color:#16151b;border-color:#c9b6e8;font-weight:700;box-shadow:0 0 0 4px #3a3150}
+.nav .count{margin-left:auto;padding:1px 9px;border-radius:999px;font-size:0.8125rem;font-weight:700;background:#4a3a1e;color:#f2d29b}
+.navlabel{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#b8b0a4;padding:1rem 0.25rem 0.2rem}
+.card{background:#221f29;border:1px solid #3a3542;border-radius:1.2rem;padding:1.25rem 1.4rem}
+.badge{display:inline-flex;align-items:center;gap:0.35rem;padding:2px 10px;border-radius:999px;font-size:0.8125rem;font-weight:700;white-space:nowrap}
+.b-ok{background:#1f3a2c;color:#a8e0bf}
+.b-todo{background:#4a3a1e;color:#f2d29b}
+.b-opt{background:#2a2533;color:#c9b6e8;border:1px solid #4a4453}
+.b-later{background:transparent;color:#b8b0a4;border:1px dashed #4a4453}
+.ph{color:#f2d29b;font-weight:700}
+.sec{display:flex;flex-direction:column;gap:0.6rem}
+.sec h3{font-size:1.35rem}
+.sec .top{display:flex;align-items:center;gap:0.6rem;justify-content:space-between}
+.sec p{color:#b8b0a4;flex:1}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#16151b;color:#f3eee6;font-family:'DM Sans',system-ui,sans-serif;font-size:1rem;line-height:1.5">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem 1.25rem;padding:0.75rem 1.5rem;background:#241d30;border-bottom:1px solid #c9b6e8">
+    <span class="serif" style="font-size:1.5rem;margin-right:auto">Healing Hideaway</span>
+    <span style="color:#c9b6e8;font-weight:700">Staff · Website</span>
+    <a class="btn" href="Web-Home.dc.html">View website</a>
+    <button class="btn">Sign out</button>
+  </header>
+  <div style="flex:1;display:flex;flex-wrap:wrap">
+    <nav aria-label="Staff sections" style="flex:0 0 15rem;box-sizing:border-box;padding:1.5rem 1rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:0.4rem;border-right:1px solid #3a3542">
+      <a href="Staff-A1-Today.dc.html" class="btn nav">Today</a>
+      <a href="Staff-A3-Calendar.dc.html" class="btn nav">Calendar</a>
+      <a href="Staff-B1-Clients.dc.html" class="btn nav">Clients</a>
+      <a href="Staff-B2-Unpaid.dc.html" class="btn nav">To record<span class="count" aria-label="2 to record">2</span></a>
+      <a href="Staff-A2-Schedule.dc.html" class="btn nav">Schedule</a>
+      <p class="navlabel">Website</p>
+      <a href="Admin-A1-Overview.dc.html" class="btn nav on" aria-current="page">Overview</a>
+      <a href="Admin-A2-Services.dc.html" class="btn nav">Services &amp; prices</a>
+      <a href="Admin-A3-Business.dc.html" class="btn nav">Business details</a>
+      <a href="Admin-A4-About.dc.html" class="btn nav">About &amp; photos</a>
+      <a href="Admin-A5-Search.dc.html" class="btn nav">Search &amp; Google</a>
+    </nav>
+    <main style="flex:1 1 36rem;min-width:0;padding:2rem 2.5rem 3rem">
+      <div style="max-width:68rem;display:flex;flex-direction:column;gap:1.75rem">
+        <div>
+          <h1 class="serif" style="font-size:2.6rem">Your website</h1>
+          <p style="color:#b8b0a4;margin-top:0.25rem;max-width:44rem">What clients read on the website and the office screen. Appointments, clients and payments live in the sections above.</p>
+        </div>
+
+        <section aria-labelledby="ready-h" class="card" style="display:flex;flex-wrap:wrap;gap:1.25rem 2rem;align-items:center">
+          <div style="flex:1 1 24rem;min-width:0;display:flex;flex-direction:column;gap:0.6rem">
+            <h2 id="ready-h" class="serif" style="font-size:1.6rem">2 of 6 ready to go live</h2>
+            <div role="img" aria-label="2 of 6 sections ready" style="height:0.6rem;border-radius:999px;background:#2a2533;border:1px solid #3a3542;overflow:hidden"><div style="width:33%;height:100%;background:#c9b6e8"></div></div>
+            <p style="color:#b8b0a4">Until a section is filled in, the site shows a placeholder such as <span class="ph">[PRICE]</span> or <span class="ph">[ADDRESS]</span>.</p>
+          </div>
+          <div style="flex:0 1 20rem;display:flex;flex-direction:column;gap:0.4rem">
+            <button class="btn p">Import the business details workbook</button>
+            <p style="color:#b8b0a4;font-size:0.875rem">Reads the .xlsx you’ve been filling in. You check every change before it’s saved.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="sec-h" style="display:flex;flex-direction:column;gap:0.9rem">
+          <h2 id="sec-h" class="serif" style="font-size:1.6rem">Sections</h2>
+          <ul style="display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1rem">
+            <li class="card sec">
+              <div class="top"><h3 class="serif">Services &amp; prices</h3><span class="badge b-todo">To fill in</span></div>
+              <p>4 treatments, 7 lengths. All 7 prices still show <span class="ph">[PRICE]</span>.</p>
+              <a href="Admin-A2-Services.dc.html">Edit services ›</a>
+            </li>
+            <li class="card sec">
+              <div class="top"><h3 class="serif">Business details</h3><span class="badge b-todo">To fill in</span></div>
+              <p>Address, phone and email are placeholders. They also feed directions and the calendar invite.</p>
+              <a href="Admin-A3-Business.dc.html">Edit details ›</a>
+            </li>
+            <li class="card sec">
+              <div class="top"><h3 class="serif">Hours</h3><span class="badge b-ok">✓ Ready</span></div>
+              <p>Taken from Schedule, so the website and booking can’t disagree.</p>
+              <a href="Staff-A2-Schedule.dc.html">Open Schedule ›</a>
+            </li>
+            <li class="card sec">
+              <div class="top"><h3 class="serif">About Lindsey</h3><span class="badge b-todo">To fill in</span></div>
+              <p>Photo and bio missing. The home page shows <span class="ph">[PHOTO]</span> and <span class="ph">[BIO]</span>.</p>
+              <a href="Admin-A4-About.dc.html">Edit about ›</a>
+            </li>
+            <li class="card sec">
+              <div class="top"><h3 class="serif">Home page text</h3><span class="badge b-ok">✓ Ready</span></div>
+              <p>“Take a breath. We’ll take it from here.” and the intro under it.</p>
+              <a href="Admin-A4-About.dc.html">Edit text ›</a>
+            </li>
+            <li class="card sec">
+              <div class="top"><h3 class="serif">Policies</h3><span class="badge b-todo">To fill in</span></div>
+              <p>No cancellation policy yet. It will show on Book and in the confirmation.</p>
+              <a href="Admin-A3-Business.dc.html">Write policy ›</a>
+            </li>
+            <li class="card sec">
+              <div class="top"><h3 class="serif">Search &amp; Google</h3><span class="badge b-opt">Optional</span></div>
+              <p>Search basics are always on. No Google Analytics ID yet, so no Google tag loads.</p>
+              <a href="Admin-A5-Search.dc.html">Set up ›</a>
+            </li>
+            <li class="card sec" style="background:transparent;border-style:dashed">
+              <div class="top"><h3 class="serif">Gift cards</h3><span class="badge b-later">Later</span></div>
+              <p>Waits on the payment processor (Square or Stripe).</p>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="where-h" class="card" style="display:flex;flex-direction:column;gap:0.8rem">
+          <h2 id="where-h" class="serif" style="font-size:1.4rem">One edit, every place</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0.75rem 1.5rem;color:#b8b0a4">
+            <p><strong style="color:#f3eee6">Website</strong><br>Home, Book, Booked and Your appointment</p>
+            <p><strong style="color:#f3eee6">Office screen</strong><br>Length and treatment steps, check out</p>
+            <p><strong style="color:#f3eee6">Google</strong><br>Business info read by search (hours, address, treatments)</p>
+          </div>
+          <p style="color:#b8b0a4;font-size:0.875rem">Saved changes show within a minute. Each section keeps a history of who changed what.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

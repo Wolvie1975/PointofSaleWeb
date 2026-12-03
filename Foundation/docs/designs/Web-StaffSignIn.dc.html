@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff sign-in · Healing Hideaway</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#16151b}
+p,h1,h2{margin:0}
+a{color:#c9b6e8}a:hover{color:#f3eee6}
+.wbtn{font:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:0 1.4rem;border-radius:0.9rem;text-decoration:none;color:#f3eee6;background:#221f29;border:1px solid #3a3542;cursor:pointer;font-weight:700;box-sizing:border-box}
+.wbtn:hover{filter:brightness(1.1);box-shadow:0 0 0 2px #c9b6e8;color:#f3eee6}
+.wbtn.p{background:#c9b6e8;color:#16151b;border:none}
+.wbtn.p:hover{color:#16151b}
+.inp{font:inherit;height:3rem;padding:0 1rem;border-radius:0.8rem;border:1px solid #4a4453;background:#221f29;color:#f3eee6;width:100%;box-sizing:border-box}
+.inp:focus{outline:none;border:2px solid #c9b6e8;box-shadow:0 0 0 4px #3a3150}
+</style>
+</helmet>
+<div style="background:#16151b;color:#f3eee6;font-family:'DM Sans',system-ui,sans-serif;font-size:1.0625rem;line-height:1.5;min-height:56rem;display:flex;flex-direction:column">
+  <header style="background:#241d30;border-bottom:1px solid #c9b6e8">
+    <div style="max-width:72rem;margin:0 auto;padding:1rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem">
+      <a href="Web-Home.dc.html" style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:#f3eee6;text-decoration:none;margin-right:auto">Healing Hideaway</a>
+      <span style="color:#c9b6e8;font-weight:700">Staff</span>
+    </div>
+  </header>
+  <main style="flex:1;width:100%;max-width:28rem;box-sizing:border-box;margin:0 auto;padding:4.5rem 1.5rem;display:flex;flex-direction:column;gap:1.2rem">
+    <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:2.4rem">Staff sign-in</h1>
+    <p style="color:#b8b0a4">For Lindsey only. Client notes and payments are behind this sign-in.</p>
+    <a href="Staff-A1-Today.dc.html" class="wbtn p" style="min-height:3.6rem">Sign in with a passkey</a>
+    <div style="display:flex;align-items:center;gap:0.8rem;color:#b8b0a4;font-size:0.95rem"><span style="flex:1;height:1px;background:#3a3542"></span>or<span style="flex:1;height:1px;background:#3a3542"></span></div>
+    <div style="display:flex;flex-direction:column;gap:0.4rem"><label for="s-email" style="font-weight:700">Email</label><input id="s-email" class="inp" type="email" autocomplete="username" value="lindsey@example.com"></div>
+    <div style="display:flex;flex-direction:column;gap:0.4rem"><label for="s-pass" style="font-weight:700">Password</label><input id="s-pass" class="inp" type="password" autocomplete="current-password" value="placeholder"></div>
+    <a href="Staff-A1-Today.dc.html" class="wbtn">Sign in</a>
+    <p style="color:#b8b0a4;font-size:0.95rem">Password sign-in asks for a code from your authenticator app next. The kiosk PIN only works on the in-office screen.</p>
+    <a href="Web-Home.dc.html" style="font-size:0.95rem">‹ Back to the website</a>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

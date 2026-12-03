@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff · Record payment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#16151b}
+p,h1,h2,h3,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+.btn{font:inherit;min-height:63px;padding:0 25px;border-radius:16px;color:#f3eee6;background:#221f29;border:1px solid #3a3542;cursor:pointer}
+.btn:hover:not(:disabled){filter:brightness(1.1);box-shadow:0 0 0 2px #c9b6e8}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+.btn.p{background:#c9b6e8;color:#16151b;border:none;font-weight:700}
+.btn.sm{min-height:50px;padding:0 18px}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:15px;font-weight:700;white-space:nowrap}
+.unpaid{background:#4a3a1e;color:#f2d29b}
+.paid{background:#1f3a2c;color:#a8e0bf}
+.item{background:#221f29;border:1px solid #3a3542;border-radius:16px;padding:13px 16px;display:flex;flex-direction:column;gap:8px}
+.meta{font-size:15px;color:#b8b0a4}
+.fld{font:inherit;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:0 20px;border-radius:14px;cursor:pointer;background:#221f29;color:#f3eee6;border:1px solid #4a4453;text-align:left}
+.fld.on{border:2px solid #c9b6e8;box-shadow:0 0 0 4px #3a3150;padding:0 19px}
+.fld .lab{font-weight:700}
+.fld .val{font-family:'DM Serif Display',serif;font-size:32px}
+.chip{font:inherit;flex:1;min-height:52px;border-radius:14px;cursor:pointer;background:#2a2533;color:#f3eee6;border:2px solid #4a4453;font-weight:700}
+.chip.on{background:#c9b6e8;color:#16151b;border-color:#c9b6e8;box-shadow:0 0 0 4px #3a3150}
+.key{font:inherit;min-height:66px;border-radius:12px;border:none;background:#2e2a36;color:#f3eee6;font-size:24px;font-weight:700;cursor:pointer}
+.key:hover{filter:brightness(1.15)}
+.key.mod{background:#3a3542;font-size:18px}
+a.btn{display:flex;align-items:center;text-decoration:none;box-sizing:border-box}
+.btn.ghost{background:transparent;border-color:transparent}
+.nav{text-align:left;width:100%}
+.nav.on{background:#c9b6e8;color:#16151b;border:none;font-weight:700;box-shadow:0 0 0 4px #3a3150}
+.nav .count{margin-left:auto;padding:2px 10px;border-radius:999px;font-size:15px;font-weight:700;background:#4a3a1e;color:#f2d29b}
+</style>
+</helmet>
+<div style="position:relative;width:1422px;height:800px;display:flex;flex-direction:column;overflow:hidden;background:#16151b;color:#f3eee6;font-family:'DM Sans',system-ui,sans-serif;font-size:18px">
+  <header style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:12px 45px;background:#241d30;border-bottom:1px solid #c9b6e8">
+    <span style="font-family:'DM Serif Display',serif;font-size:27px">Healing Hideaway</span>
+    <span style="color:#c9b6e8;font-weight:700">Staff · Client</span>
+    <span style="display:flex;justify-content:flex-end"><button class="btn sm">Sign out</button></span>
+  </header>
+  <div style="flex:1;min-height:0;display:flex">
+<nav aria-label="Staff sections" style="width:250px;flex:none;box-sizing:border-box;padding:24px 20px 24px 45px;display:flex;flex-direction:column;gap:10px;border-right:1px solid #3a3542">
+  <a href="Staff-A1-Today.dc.html" class="btn nav">Today</a>
+  <a href="Staff-A3-Calendar.dc.html" class="btn nav">Calendar</a>
+  <a href="Staff-B1-Clients.dc.html" class="btn nav on" aria-current="page">Clients</a>
+  <a href="Staff-B2-Unpaid.dc.html" class="btn nav">To mark paid<span class="count" aria-label="2 unpaid">2</span></a>
+  <a href="Staff-A2-Schedule.dc.html" class="btn nav">Schedule</a>
+  <span style="flex:1"></span>
+  <button class="btn nav ghost" style="color:#b8b0a4">Close app</button>
+</nav>
+<main style="flex:1;min-height:0;min-width:0;padding:24px 45px;display:flex;flex-direction:column;gap:18px">
+    <div>
+      <h1 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:43px">Jordan Sample</h1>
+      <p style="color:#b8b0a4;margin-top:4px">555-0102</p>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px">
+      <section aria-labelledby="notes-h" style="display:flex;flex-direction:column;gap:10px">
+        <h2 id="notes-h" style="font-family:'DM Serif Display',serif;font-weight:400;font-size:27px">Private notes</h2>
+        <p style="font-size:16px;color:#c9b6e8">🔒 Staff only. Clients never see these.</p>
+        <div class="item"><p>Allergic to nut oils: use the unscented, nut-free lotion.</p><p class="meta">Sat, Nov 14, 11:35 AM</p></div>
+      </section>
+      <section aria-labelledby="book-h" style="display:flex;flex-direction:column;gap:10px">
+        <h2 id="book-h" style="font-family:'DM Serif Display',serif;font-weight:400;font-size:27px">Bookings</h2>
+        <div class="item">
+          <span style="display:flex;align-items:center;gap:10px"><strong style="flex:1">Sat, Nov 21, 10:30 AM</strong>
+            <sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}"><span class="badge paid">Paid</span></sc-if>
+            <sc-if value="{{ notSaved }}" hint-placeholder-val="{{ true }}"><span class="badge unpaid">Unpaid</span></sc-if>
+          </span>
+          <span class="meta">Deep tissue, 60 min · Booked at [PRICE]</span>
+          <sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
+            <dl style="display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;padding-top:6px;border-top:1px solid #3a3542">
+              <dt class="meta">Paid</dt><dd style="font-weight:700">{{ savedAmount }}</dd>
+              <dt class="meta">Tip</dt><dd style="font-weight:700">{{ savedTip }}</dd>
+              <dt class="meta">Total</dt><dd style="font-weight:700">{{ savedTotal }}</dd>
+            </dl>
+            <span style="display:flex;justify-content:flex-end"><button class="btn sm" onClick="{{ openDialog }}">Edit payment</button></span>
+          </sc-if>
+          <sc-if value="{{ notSaved }}" hint-placeholder-val="{{ true }}">
+            <span style="display:flex;justify-content:flex-end"><button class="btn sm" onClick="{{ openDialog }}">Record payment</button></span>
+          </sc-if>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+  <footer style="display:flex;gap:18px;align-items:center;padding:16px 45px 24px;border-top:1px solid #3a3542"><a href="Staff-B1-Clients.dc.html" class="btn">Back to clients</a></footer>
+
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,0.6)"></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="pay-h" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;box-sizing:border-box;background:#2a2533;border:1px solid #4a4453;border-radius:22px;padding:26px 28px;display:flex;flex-direction:column;gap:18px">
+      <div>
+        <h2 id="pay-h" style="font-family:'DM Serif Display',serif;font-weight:400;font-size:32px">Record payment</h2>
+        <p style="color:#b8b0a4;margin-top:4px">Jordan Sample · Deep tissue, 60 min · Sat, Nov 21, 10:30 AM · Booked at [PRICE]</p>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <button class="{{ amountCls }}" aria-pressed="{{ amountPressed }}" onClick="{{ pickAmount }}"><span class="lab">Amount paid</span><span class="val">{{ amountText }}</span></button>
+          <button class="{{ tipCls }}" aria-pressed="{{ tipPressed }}" onClick="{{ pickTip }}"><span class="lab">Tip</span><span class="val">{{ tipText }}</span></button>
+          <div role="group" aria-label="Quick tip" style="display:flex;gap:8px">
+            <sc-for list="{{ tipChips }}" as="c" hint-placeholder-count="4">
+              <button class="{{ c.cls }}" aria-pressed="{{ c.pressed }}" onClick="{{ c.pick }}">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding:14px 20px;border-top:1px solid #4a4453;margin-top:4px">
+            <span style="font-weight:700">Total</span>
+            <span aria-live="polite" style="font-family:'DM Serif Display',serif;font-size:40px;color:#c9b6e8">{{ totalText }}</span>
+          </div>
+        </div>
+        <div role="group" aria-label="Number pad" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start">
+          <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+            <button class="{{ k.cls }}" aria-label="{{ k.aria }}" onClick="{{ k.press }}">{{ k.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span style="flex:1;color:#b8b0a4;font-size:15px">Take payment on your phone first. Amounts are typed in cents: 9 5 0 0 = $95.00.</span>
+        <button class="btn" onClick="{{ cancel }}">Cancel</button>
+        <button class="btn p" disabled="{{ saveDisabled }}" onClick="{{ save }}">Save payment</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1422,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const open = st.open === undefined ? true : st.open;
+    const field = st.field || 'amount';
+    const amount = st.amount || 0;
+    const tip = st.tip || 0;
+    const tipPick = st.tipPick || null;
+    const saved = st.saved || null;
+    const fmt = (c) => '$' + (c / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const set = (patch) => this.setState(patch);
+
+    const edit = (fn) => {
+      const cur = field === 'amount' ? amount : tip;
+      const next = Math.max(0, Math.min(9999999, fn(cur)));
+      set(field === 'amount' ? { amount: next } : { tip: next, tipPick: 'custom' });
+    };
+    const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+    const keys = digits.map((d) => ({ label: d, aria: d, cls: 'key', press: () => edit((c) => c * 10 + Number(d)) }));
+    keys.push({ label: 'Clear', aria: 'Clear', cls: 'key mod', press: () => edit(() => 0) });
+    keys.push({ label: '0', aria: '0', cls: 'key', press: () => edit((c) => c * 10) });
+    keys.push({ label: '⌫', aria: 'Backspace', cls: 'key mod', press: () => edit((c) => Math.floor(c / 10)) });
+
+    const chip = (id, label, pct) => ({
+      label,
+      cls: 'chip' + (tipPick === id ? ' on' : ''),
+      pressed: tipPick === id ? 'true' : 'false',
+      pick: () => set({ tip: Math.round(amount * pct), tipPick: id }),
+    });
+    const tipChips = [chip('none', 'No tip', 0), chip('15', '15%', 0.15), chip('20', '20%', 0.2), chip('25', '25%', 0.25)];
+
+    return {
+      open,
+      isSaved: !!saved,
+      notSaved: !saved,
+      savedAmount: saved ? fmt(saved.amount) : '',
+      savedTip: saved ? fmt(saved.tip) : '',
+      savedTotal: saved ? fmt(saved.amount + saved.tip) : '',
+      amountText: fmt(amount),
+      tipText: fmt(tip),
+      totalText: fmt(amount + tip),
+      amountCls: 'fld' + (field === 'amount' ? ' on' : ''),
+      tipCls: 'fld' + (field === 'tip' ? ' on' : ''),
+      amountPressed: field === 'amount' ? 'true' : 'false',
+      tipPressed: field === 'tip' ? 'true' : 'false',
+      pickAmount: () => set({ field: 'amount' }),
+      pickTip: () => set({ field: 'tip' }),
+      tipChips,
+      keys,
+      saveDisabled: amount === 0,
+      cancel: () => set({ open: false }),
+      save: () => set({ open: false, saved: { amount, tip } }),
+      openDialog: () => set(saved ? { open: true, amount: saved.amount, tip: saved.tip, field: 'amount' } : { open: true }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Step 2 · Full calendar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/576f75d50ee58253ba555f34d91723e2">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="hh-screen" style="font-family:'DM Sans',system-ui,sans-serif;color:#f3eee6">
+  <header class="hh-topbar"><span class="brand">Healing Hideaway</span><span class="step">Step 2 of 4 · Time</span><span class="actions"><a href="Main.dc.html" class="hh-btn ghost">Start over</a><button class="hh-btn ghost">Staff</button><button class="hh-btn ghost"><span class="aa" aria-hidden="true">Aa</span> Text size</button></span></header>
+  <main class="hh-main">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h1 style="font-size:2.4rem">When works for you?</h1>
+      <a href="Time.dc.html" class="hh-btn">See the next 7 days ›</a>
+    </div>
+    <p class="muted" style="margin-top:0.3rem">Showing open times for <strong style="color:#f3eee6">60 min</strong> · <a href="Service.dc.html" style="color:#c9b6e8">Change length</a></p>
+    <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2rem;margin-top:1.2rem">
+      <section aria-labelledby="month-h">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem">
+          <button class="hh-btn" disabled aria-label="Previous month">‹</button>
+          <h2 id="month-h" style="font-size:1.5rem">November 2026</h2>
+          <button class="hh-btn" aria-label="Next month">›</button>
+        </div>
+        <div class="hh-cal">
+          <span class="dow" aria-hidden="true">Sun</span><span class="dow" aria-hidden="true">Mon</span><span class="dow" aria-hidden="true">Tue</span><span class="dow" aria-hidden="true">Wed</span><span class="dow" aria-hidden="true">Thu</span><span class="dow" aria-hidden="true">Fri</span><span class="dow" aria-hidden="true">Sat</span>
+          <button class="hh-btn hh-day past" disabled><span>1</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>2</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>3</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>4</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>5</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>6</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>7</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>8</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>9</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>10</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>11</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>12</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>13</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>14</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>15</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>16</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>17</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>18</span><small></small></button>
+          <button class="hh-btn hh-day past" disabled><span>19</span><small></small></button>
+          <button class="hh-btn hh-day closed" disabled><span>20</span><small>Closed</small></button>
+          <button class="hh-btn hh-day choice on" aria-pressed="true"><span>21</span><small class="sub">✓</small></button>
+          <button class="hh-btn hh-day choice limited"><span>22</span><small class="sub">Few left</small></button>
+          <button class="hh-btn hh-day choice"><span>23</span><small class="sub"></small></button>
+          <button class="hh-btn hh-day closed" disabled><span>24</span><small>Closed</small></button>
+          <button class="hh-btn hh-day choice"><span>25</span><small class="sub"></small></button>
+          <button class="hh-btn hh-day closed" disabled><span>26</span><small>Closed</small></button>
+          <button class="hh-btn hh-day closed" disabled><span>27</span><small>Closed</small></button>
+          <button class="hh-btn hh-day full" disabled><span>28</span><small>Full</small></button>
+          <button class="hh-btn hh-day choice"><span>29</span><small class="sub"></small></button>
+          <button class="hh-btn hh-day choice"><span>30</span><small class="sub"></small></button>
+        </div>
+      </section>
+      <section aria-labelledby="day-h">
+        <h2 id="day-h" style="font-size:1.5rem;margin-bottom:0.8rem">Saturday, November 21</h2>
+        <div class="hh-slot-grid">
+          <button class="hh-btn hh-slot unavailable" disabled aria-label="9:00 AM, unavailable"><span class="time">9:00 AM</span><br><small>Unavailable</small></button>
+          <button class="hh-btn hh-slot unavailable" disabled aria-label="9:30 AM, unavailable"><span class="time">9:30 AM</span><br><small>Unavailable</small></button>
+          <button class="hh-btn hh-slot choice">10:00 AM</button>
+          <button class="hh-btn hh-slot choice on" aria-pressed="true"><span aria-hidden="true">✓ </span>10:30 AM</button>
+          <button class="hh-btn hh-slot choice">11:00 AM</button>
+          <button class="hh-btn hh-slot unavailable" disabled aria-label="11:30 AM, unavailable"><span class="time">11:30 AM</span><br><small>Unavailable</small></button>
+          <button class="hh-btn hh-slot unavailable" disabled aria-label="12:00 PM, unavailable"><span class="time">12:00 PM</span><br><small>Unavailable</small></button>
+          <button class="hh-btn hh-slot choice">12:30 PM</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="hh-footer"><span class="hint">60 min · Saturday, November 21 at 10:30 AM</span><a href="Service.dc.html" class="hh-btn">Back</a><a href="Treatment.dc.html" class="hh-btn primary">Continue to treatment</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1422,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

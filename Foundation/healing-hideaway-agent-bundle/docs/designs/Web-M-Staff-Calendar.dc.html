@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff · Calendar (phone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#16151b}
+p,h1,h2,h3,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+a{color:#c9b6e8}a:hover{color:#f3eee6}
+.b{font:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:0 1rem;border-radius:0.85rem;text-decoration:none;color:#f3eee6;background:#221f29;border:1px solid #3a3542;cursor:pointer;font-weight:700;box-sizing:border-box}
+.b.p{background:#c9b6e8;color:#16151b;border:none}
+.b.full{display:flex;width:100%}
+.b.ic{width:2.75rem;min-height:2.75rem;padding:0}
+.card{background:#221f29;border:1px solid #3a3542;border-radius:1rem;padding:0.9rem 1rem;display:flex;flex-direction:column;gap:0.5rem}
+.h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:2rem;line-height:1.1}
+.h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.35rem}
+.m{color:#b8b0a4}
+.s{font-size:0.9rem}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:0.8rem;font-weight:700;white-space:nowrap}
+.unpaid{background:#4a3a1e;color:#f2d29b}
+.paid{background:#1f3a2c;color:#a8e0bf}
+.soon{background:#2a2533;color:#b8b0a4;border:1px solid #4a4453}
+.row{display:flex;align-items:center;gap:0.75rem}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #c9b6e8;background:#241d30;padding:0.35rem 0.25rem 0.6rem}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:3.2rem;justify-content:center;text-decoration:none;color:#b8b0a4;font-size:0.72rem;font-weight:700;border-radius:0.7rem;position:relative}
+.tab svg{stroke:#b8b0a4}
+.tab.on{color:#16151b;background:#c9b6e8}
+.tab.on svg{stroke:#16151b}
+.tab .cnt{position:absolute;top:2px;right:18%;min-width:1.1rem;height:1.1rem;border-radius:999px;background:#f2d29b;color:#16151b;font-size:0.68rem;display:flex;align-items:center;justify-content:center}
+.inp{font:inherit;height:3rem;padding:0 0.9rem;border-radius:0.8rem;border:1px solid #4a4453;background:#221f29;color:#f3eee6;width:100%;box-sizing:border-box}
+.cell{font:inherit;min-height:3.1rem;border-radius:0.65rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;padding:2px 0;background:#2a2533;color:#f3eee6;border:2px solid #4a4453}
+.cell .num{font-size:1rem;font-weight:700}
+.cell .dot{font-size:0.6rem;min-height:0.8em;color:#b8b0a4}
+.cell .due{font-size:0.6rem;min-height:0.8em;color:#f2d29b;font-weight:700}
+.cell.past{background:#221f29;border-color:#3a3542}
+.cell.closed{background:transparent;border-color:transparent;color:#8a8295}
+.cell.blocked{background:transparent;border-style:dashed}
+.cell.today .num{text-decoration:underline;text-underline-offset:3px}
+.cell.on{background:#c9b6e8;border-color:#c9b6e8;border-style:solid;color:#16151b;box-shadow:0 0 0 3px #3a3150}
+.cell.on .dot,.cell.on .due{color:#16151b}
+.ch{font:inherit;flex:1;min-height:3rem;border-radius:0.8rem;cursor:pointer;background:#2a2533;color:#f3eee6;border:2px solid #4a4453;font-weight:700;font-size:0.95rem}
+.ch.on{background:#c9b6e8;color:#16151b;border-color:#c9b6e8;box-shadow:0 0 0 3px #3a3150}
+.stp{display:flex;align-items:center;gap:6px;background:#221f29;border:1px solid #4a4453;border-radius:0.8rem;padding:4px}
+.stp .v{flex:1;text-align:center;font-weight:700}
+.stp .b{min-height:2.75rem;width:2.75rem;padding:0}
+</style>
+</helmet>
+<div style="position:relative;background:#16151b;color:#f3eee6;font-family:'DM Sans',system-ui,sans-serif;font-size:1rem;line-height:1.45;min-height:52.75rem;display:flex;flex-direction:column">
+  <header style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 1rem;background:#241d30;border-bottom:1px solid #c9b6e8;min-height:2.75rem">
+    <span style="font-family:'DM Serif Display',serif;font-size:1.2rem;white-space:nowrap">Healing Hideaway</span>
+    <span style="flex:1;min-width:0"><span style="color:#c9b6e8;font-weight:700">Staff</span><span class="m"> · Calendar</span></span>
+    <button class="b ic" aria-label="Account and sign out" style="background:transparent;border-color:#4a4453"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#f3eee6" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="7" r="3.2"></circle><path d="M3.5 17c1.2-3 3.7-4.5 6.5-4.5s5.3 1.5 6.5 4.5"></path></svg></button>
+  </header>
+  <main style="flex:1;padding:1.1rem 1rem 1.4rem;display:flex;flex-direction:column;gap:1rem">
+    <div class="row">
+      <h1 class="h1" style="flex:1;font-size:1.7rem">November 2026</h1>
+      <button class="b ic" aria-label="Previous month">‹</button>
+      <button class="b ic" aria-label="Next month">›</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center">
+      <span class="m" style="font-size:0.72rem">S</span><span class="m" style="font-size:0.72rem">M</span><span class="m" style="font-size:0.72rem">T</span><span class="m" style="font-size:0.72rem">W</span><span class="m" style="font-size:0.72rem">T</span><span class="m" style="font-size:0.72rem">F</span><span class="m" style="font-size:0.72rem">S</span>
+      <sc-for list="{{ cells }}" as="d" hint-placeholder-count="30">
+        <button class="{{ d.cls }}" aria-pressed="{{ d.pressed }}" aria-label="{{ d.aria }}" onClick="{{ d.pick }}"><span class="num">{{ d.num }}</span><span class="dot">{{ d.dot }}</span><span class="due">{{ d.due }}</span></button>
+      </sc-for>
+    </div>
+    <p class="m" style="font-size:0.8rem">Dots show bookings. Dashed days are fully blocked.</p>
+    <section aria-labelledby="c-day" aria-live="polite" style="display:flex;flex-direction:column;gap:0.6rem;border-top:1px solid #3a3542;padding-top:1rem">
+      <div class="row" style="align-items:flex-start">
+        <div style="flex:1;min-width:0"><h2 id="c-day" class="h2">{{ dayTitle }}</h2><p class="m s">{{ daySummary }}</p></div>
+        <sc-if value="{{ canBlock }}" hint-placeholder-val="{{ true }}"><button class="b" style="min-height:2.6rem;font-size:0.9rem" onClick="{{ openBlock }}">Block time</button></sc-if>
+      </div>
+      <sc-if value="{{ isClosed }}" hint-placeholder-val="{{ false }}"><div class="card" style="background:transparent;border-style:dashed;color:#8a8295">Closed this day.</div></sc-if>
+      <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}"><div class="card m" style="background:transparent;border-style:dashed">No appointments booked yet.</div></sc-if>
+      <ul style="display:flex;flex-direction:column;gap:0.5rem">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+          <li>
+            <sc-if value="{{ r.isBlock }}" hint-placeholder-val="{{ false }}">
+              <div class="card" style="background:transparent;border-style:dashed;border-color:#4a4453"><div class="row"><span style="flex:1;min-width:0"><strong style="color:#c9b6e8">Blocked · {{ r.range }}</strong><br><span class="m s">{{ r.note }} · private</span></span><button class="b" style="min-height:2.6rem;font-size:0.9rem" onClick="{{ r.remove }}">Remove</button></div></div>
+            </sc-if>
+            <sc-if value="{{ r.isAppt }}" hint-placeholder-val="{{ true }}">
+              <div class="card"><div class="row"><strong style="width:4.6rem;flex:none">{{ r.time }}</strong><span style="flex:1;min-width:0"><strong>{{ r.name }}</strong><br><span class="m s">{{ r.svc }}</span></span>
+                <sc-if value="{{ r.isPaid }}" hint-placeholder-val="{{ true }}"><span class="badge paid">Paid</span></sc-if>
+                <sc-if value="{{ r.isUpcoming }}" hint-placeholder-val="{{ false }}"><span class="badge soon">Upcoming</span></sc-if>
+                <sc-if value="{{ r.isUnpaid }}" hint-placeholder-val="{{ false }}"><span class="badge unpaid">Unpaid</span></sc-if>
+              </div>
+              <sc-if value="{{ r.isUnpaid }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:flex-end"><a href="Web-M-Staff-RecordPayment.dc.html" class="b" style="min-height:2.6rem;padding:0 0.8rem;font-size:0.9rem">Record payment</a></div></sc-if>
+              </div>
+            </sc-if>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+  </main>
+  <nav class="tabs" aria-label="Staff sections">
+    <a href="Web-M-Staff-Today.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M4 10h12M4 14h8"></path></svg>Today</a>
+    <a href="Web-M-Staff-Calendar.dc.html" class="tab on" aria-current="page"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12" rx="2"></rect><path d="M3 8.5h14M7 3v3M13 3v3"></path></svg>Calendar</a>
+    <a href="Web-M-Staff-Clients.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7.5" r="2.8"></circle><path d="M2.8 16c.9-2.6 2.8-4 5.2-4s4.3 1.4 5.2 4"></path><path d="M13.5 5.2a2.6 2.6 0 0 1 0 4.8M15 12.3c1.2.6 2 1.8 2.4 3.7"></path></svg>Clients</a>
+    <a href="Web-M-Staff-ToPay.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="15" height="10" rx="2"></rect><path d="M2.5 8.5h15M6 12h3"></path></svg>To pay<span class="cnt" aria-label="2 unpaid">2</span></a>
+    <a href="Web-M-Staff-Schedule.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"></circle><path d="M10 6v4l2.5 2"></path></svg>Schedule</a>
+  </nav>
+  <sc-if value="{{ dlgOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,0.6)"></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="bt-h" style="position:absolute;left:0;right:0;bottom:0;background:#2a2533;border-top:1px solid #4a4453;border-radius:1.2rem 1.2rem 0 0;padding:0.6rem 1rem 1.4rem;display:flex;flex-direction:column;gap:0.9rem">
+      <span aria-hidden="true" style="align-self:center;width:2.6rem;height:0.3rem;border-radius:999px;background:#4a4453"></span>
+      <div><h2 id="bt-h" class="h2">Block time</h2><p class="m s">{{ dlgSub }}</p></div>
+      <div role="radiogroup" aria-label="How much of the day" style="display:flex;gap:8px">
+        <button class="{{ partCls }}" role="radio" aria-checked="{{ partChecked }}" onClick="{{ setPart }}">Part of the day</button>
+        <button class="{{ allCls }}" role="radio" aria-checked="{{ allChecked }}" onClick="{{ setAll }}">All day</button>
+      </div>
+      <sc-if value="{{ isPart }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <div style="display:flex;flex-direction:column;gap:4px"><span class="s" style="font-weight:700">From</span><div class="stp"><button class="b" aria-label="30 minutes earlier" onClick="{{ sDown }}">‹</button><span class="v">{{ sText }}</span><button class="b" aria-label="30 minutes later" onClick="{{ sUp }}">›</button></div></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span class="s" style="font-weight:700">Until</span><div class="stp"><button class="b" aria-label="30 minutes earlier" onClick="{{ eDown }}">‹</button><span class="v">{{ eText }}</span><button class="b" aria-label="30 minutes later" onClick="{{ eUp }}">›</button></div></div>
+        </div>
+      </sc-if>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span class="s" style="font-weight:700">Reason <span style="font-weight:400;color:#c9b6e8">· private</span></span>
+        <div role="radiogroup" aria-label="Reason" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+          <sc-for list="{{ reasons }}" as="x" hint-placeholder-count="4"><button class="{{ x.cls }}" role="radio" aria-checked="{{ x.checked }}" onClick="{{ x.pick }}">{{ x.label }}</button></sc-for>
+        </div>
+      </div>
+      <sc-if value="{{ hasClash }}" hint-placeholder-val="{{ false }}"><div role="status" class="s" style="background:#4a3a1e;color:#f2d29b;border-radius:0.8rem;padding:0.7rem 0.9rem"><strong>Overlaps:</strong> {{ clashText }}. Their booking stays.</div></sc-if>
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px"><button class="b" onClick="{{ closeBlock }}">Cancel</button><button class="b p" onClick="{{ saveBlock }}">{{ saveLabel }}</button></div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const TODAY = 21;
+    const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const HOURS = { 0: [660, 1020], 1: [540, 1140], 3: [540, 1140], 6: [540, 1020] };
+    const P = '[PRICE]';
+    const A = (id, s, len, name, svc, paid) => ({ id, s, len, name, svc: svc + ', ' + len + ' min · ' + P, paid });
+    const data = {
+      2: [A('a1', 600, 60, 'Avery Example', 'Swedish', true)],
+      8: [A('r1', 780, 90, 'Riley Test', 'Hot stone', true)],
+      14: [A('j1', 600, 90, 'Jordan Sample', 'Deep tissue', false), A('a2', 840, 60, 'Avery Example', 'Swedish', true)],
+      15: [A('r2', 690, 90, 'Riley Test', 'Hot stone', true)],
+      21: [A('a3', 540, 60, 'Avery Example', 'Swedish', true), A('j2', 630, 60, 'Jordan Sample', 'Deep tissue', false), A('r3', 780, 90, 'Riley Test', 'Hot stone', false)],
+      22: [A('a4', 720, 90, 'Avery Example', 'Swedish', false)],
+      23: [A('j3', 960, 60, 'Jordan Sample', 'Deep tissue', false)],
+      28: [A('r4', 600, 90, 'Riley Test', 'Hot stone', false)],
+    };
+    const st = this.state || {};
+    const sel = st.sel || TODAY;
+    const blocks = st.blocks || [{ id: 'b0', d: 22, all: false, s: 840, e: 930, note: 'Personal' }];
+    const dlg = st.dlg || null;
+    const set = (p) => this.setState(p);
+    const fmt = (m) => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return h12 + ':' + String(mm).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM'); };
+    const dowOf = (d) => (d - 1) % 7;
+    const closedDay = (d) => !HOURS[dowOf(d)];
+    const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+    const dayBlocks = (d) => blocks.filter((b) => b.d === d);
+    const cells = [];
+    for (let d = 1; d <= 30; d++) {
+      const list = data[d] || [];
+      const closed = closedDay(d);
+      const full = dayBlocks(d).some((b) => b.all);
+      const due = d <= TODAY ? list.filter((a) => !a.paid).length : 0;
+      let cls = 'cell';
+      if (d < TODAY) cls += ' past';
+      if (closed) cls += ' closed';
+      if (full && !closed) cls += ' blocked';
+      if (d === TODAY) cls += ' today';
+      if (d === sel) cls += ' on';
+      cells.push({
+        num: d, cls, pressed: d === sel ? 'true' : 'false',
+        dot: closed ? '' : full ? '—' : '•'.repeat(Math.min(list.length, 3)),
+        due: due ? due + ' due' : '',
+        aria: DAYS[dowOf(d)] + ', November ' + d + (closed ? ', closed' : full ? ', blocked' : list.length ? ', ' + plural(list.length, 'booking') : '') + (due ? ', ' + due + ' unpaid' : ''),
+        pick: () => set({ sel: d }),
+      });
+    }
+    const closed = closedDay(sel);
+    const hrs = HOURS[dowOf(sel)] || [0, 0];
+    const list = data[sel] || [];
+    const rows = list.map((a) => { const up = !a.paid && sel > TODAY; return { t: a.s, isAppt: true, isBlock: false, time: fmt(a.s), name: a.name, svc: a.svc, isPaid: a.paid, isUpcoming: up, isUnpaid: !a.paid && !up }; });
+    dayBlocks(sel).forEach((b) => rows.push({ t: b.all ? -1 : b.s, isAppt: false, isBlock: true, range: b.all ? 'All day' : fmt(b.s) + ' – ' + fmt(b.e), note: b.note, remove: () => set({ blocks: blocks.filter((x) => x.id !== b.id) }) }));
+    rows.sort((x, y) => x.t - y.t);
+    const unpaid = rows.filter((r) => r.isUnpaid).length;
+    let summary = 'Closed';
+    if (!closed) {
+      summary = list.length ? plural(list.length, 'appointment') : 'No appointments';
+      if (unpaid) summary += ' · ' + unpaid + ' to record';
+      if (dayBlocks(sel).length) summary += ' · ' + plural(dayBlocks(sel).length, 'block');
+      summary += ' · ' + fmt(hrs[0]) + ' – ' + fmt(hrs[1]);
+    }
+    const d0 = dlg || { all: false, s: hrs[0], e: Math.min(hrs[0] + 60, hrs[1]), note: 'Personal' };
+    const upd = (p) => set({ dlg: { ...d0, ...p } });
+    const clamp = (v) => Math.max(hrs[0], Math.min(hrs[1], v));
+    const clashes = list.filter((a) => d0.all || (a.s < d0.e && d0.s < a.s + a.len));
+    return {
+      cells, rows,
+      dayTitle: (sel === TODAY ? 'Today, ' : '') + DAYS[dowOf(sel)].slice(0, 3) + ', Nov ' + sel,
+      daySummary: summary,
+      isClosed: closed, isEmpty: !closed && rows.length === 0, canBlock: !closed && sel >= TODAY,
+      openBlock: () => set({ dlg: { all: false, s: hrs[0], e: Math.min(hrs[0] + 60, hrs[1]), note: 'Personal' } }),
+      closeBlock: () => set({ dlg: null }),
+      dlgOpen: !!dlg,
+      dlgSub: DAYS[dowOf(sel)] + ', November ' + sel + ' · Open ' + fmt(hrs[0]) + ' – ' + fmt(hrs[1]),
+      isPart: !d0.all,
+      partCls: 'ch' + (!d0.all ? ' on' : ''), allCls: 'ch' + (d0.all ? ' on' : ''),
+      partChecked: !d0.all ? 'true' : 'false', allChecked: d0.all ? 'true' : 'false',
+      setPart: () => upd({ all: false }), setAll: () => upd({ all: true }),
+      sText: fmt(d0.s), eText: fmt(d0.e),
+      sDown: () => upd({ s: clamp(d0.s - 30) }),
+      sUp: () => { const s = clamp(d0.s + 30); if (s < hrs[1]) upd({ s, e: Math.max(d0.e, s + 30) }); },
+      eDown: () => { const e = clamp(d0.e - 30); if (e > d0.s) upd({ e }); },
+      eUp: () => upd({ e: clamp(d0.e + 30) }),
+      reasons: ['Personal', 'Break', 'Errand', 'Admin'].map((r) => ({ label: r, cls: 'ch' + (d0.note === r ? ' on' : ''), checked: d0.note === r ? 'true' : 'false', pick: () => upd({ note: r }) })),
+      hasClash: clashes.length > 0,
+      clashText: clashes.map((a) => a.name + ' at ' + fmt(a.s)).join(', '),
+      saveLabel: d0.all ? 'Block the whole day' : 'Block ' + fmt(d0.s) + ' – ' + fmt(d0.e),
+      saveBlock: () => set({ dlg: null, blocks: [...blocks, { id: 'b' + Date.now(), d: sel, all: d0.all, s: d0.s, e: d0.e, note: d0.note }] }),
+    };
+  }
+}
+</script>
+</body>
+</html>

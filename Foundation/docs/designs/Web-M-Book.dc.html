@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Healing Hideaway · Phone · Book</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#16151b}
+p,h1,h2,h3,ul,dl,dd,fieldset{margin:0}
+fieldset{border:none;padding:0}
+a{color:#c9b6e8}a:hover{color:#f3eee6}
+.wbtn{font:inherit;display:flex;align-items:center;justify-content:center;min-height:3.2rem;padding:0 1.1rem;border-radius:0.9rem;text-decoration:none;color:#f3eee6;background:#221f29;border:1px solid #3a3542;cursor:pointer;font-weight:700;box-sizing:border-box}
+.wbtn.p{background:#c9b6e8;color:#16151b;border:none}
+.step{display:flex;align-items:center;gap:0.7rem}
+.step .num{width:1.8rem;height:1.8rem;border-radius:999px;background:#c9b6e8;color:#16151b;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-size:0.95rem}
+.step h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.5rem}
+.svc{font:inherit;text-align:left;width:100%;display:flex;flex-direction:column;gap:0.2rem;padding:0.85rem 1rem;border-radius:0.9rem;background:#221f29;color:#f3eee6;border:1px solid #3a3542;cursor:pointer}
+.svc.on{background:#2a2436;border:2px solid #c9b6e8;padding:calc(0.85rem - 1px) calc(1rem - 1px)}
+.svc .n{font-family:'DM Serif Display',serif;font-size:1.2rem}
+.ch{font:inherit;min-height:3.4rem;border-radius:0.9rem;cursor:pointer;background:#2a2533;color:#f3eee6;border:2px solid #4a4453;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.ch.on{background:#c9b6e8;color:#16151b;border-color:#c9b6e8;box-shadow:0 0 0 4px #3a3150}
+.ch .s{font-weight:400;font-size:0.85rem;color:#b8b0a4}
+.ch.on .s{color:#16151b}
+.day{font:inherit;min-height:2.9rem;border-radius:0.7rem;cursor:pointer;background:#2a2533;color:#f3eee6;border:2px solid #4a4453;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0.15rem 0;font-size:0.95rem}
+.day small{font-size:0.6rem;min-height:1em;margin-top:2px}
+.day.off{background:transparent;border-color:transparent;color:#8a8295;cursor:default}
+.day.full{background:transparent;border-style:dashed;color:#8a8295;cursor:default}
+.day.few small{color:#c9b6e8}
+.day.on{background:#c9b6e8;border-color:#c9b6e8;color:#16151b;box-shadow:0 0 0 3px #3a3150}
+.slot{font:inherit;min-height:3rem;border-radius:0.8rem;cursor:pointer;background:#2a2533;color:#f3eee6;border:2px solid #4a4453;font-weight:700;font-size:0.95rem}
+.slot.on{background:#c9b6e8;border-color:#c9b6e8;color:#16151b;box-shadow:0 0 0 3px #3a3150}
+.slot.na{background:transparent;border:1px dashed #3a3542;color:#8a8295;font-weight:400;cursor:default;line-height:1.1;font-size:0.85rem}
+.slot.na s{display:block;font-size:0.9rem}
+.inp{font:inherit;height:3.1rem;padding:0 0.9rem;border-radius:0.8rem;border:1px solid #4a4453;background:#221f29;color:#f3eee6;width:100%;box-sizing:border-box;font-size:1rem}
+.lab{font-weight:700}
+</style>
+</helmet>
+<div style="background:#16151b;color:#f3eee6;font-family:'DM Sans',system-ui,sans-serif;font-size:1rem;line-height:1.5">
+  <header style="display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1.25rem;border-bottom:1px solid #3a3542">
+    <a href="Web-M-Home.dc.html" aria-label="Back to home" class="wbtn" style="min-height:2.75rem;width:2.75rem;padding:0">‹</a>
+    <span style="font-family:'DM Serif Display',serif;font-size:1.25rem;margin-right:auto">Book a massage</span>
+  </header>
+
+  <main style="padding:1.4rem 1.25rem 1.6rem;display:flex;flex-direction:column;gap:2rem">
+    <p style="color:#b8b0a4">About a minute. Payment is taken at your appointment.</p>
+
+    <section aria-labelledby="ms1" style="display:flex;flex-direction:column;gap:0.8rem">
+      <div class="step"><span class="num" aria-hidden="true">1</span><h2 id="ms1">How long would you like?</h2></div>
+      <div role="radiogroup" aria-label="Length" style="display:flex;flex-direction:column;gap:0.55rem">
+        <button class="ch" role="radio" aria-checked="false" style="flex-direction:row;justify-content:space-between;padding:0 1rem;min-height:3.6rem"><span style="font-size:1.15rem">30 min</span><span class="s">Swedish</span></button>
+        <button class="ch on" role="radio" aria-checked="true" style="flex-direction:row;justify-content:space-between;padding:0 1rem;min-height:3.6rem"><span style="font-size:1.15rem">✓ 60 min</span><span class="s">Swedish, Deep tissue, Prenatal</span></button>
+        <button class="ch" role="radio" aria-checked="false" style="flex-direction:row;justify-content:space-between;padding:0 1rem;min-height:3.6rem"><span style="font-size:1.15rem">90 min</span><span class="s">Swedish, Deep tissue, Hot stone</span></button>
+      </div>
+    </section>
+
+    <section aria-labelledby="ms2" style="display:flex;flex-direction:column;gap:0.8rem">
+      <div class="step"><span class="num" aria-hidden="true">2</span><h2 id="ms2">When works for you?</h2></div>
+      <p class="s" style="color:#b8b0a4;margin-top:-0.3rem;font-size:0.9rem">Open times for <strong style="color:#f3eee6">60 min</strong>.</p>
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <button class="wbtn" disabled aria-label="Previous month" style="opacity:0.5;min-height:2.75rem;width:2.75rem;padding:0">‹</button>
+        <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:1.2rem">November 2026</h3>
+        <button class="wbtn" aria-label="Next month" style="min-height:2.75rem;width:2.75rem;padding:0">›</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0.25rem;text-align:center">
+        <span style="font-size:0.75rem;color:#b8b0a4">S</span><span style="font-size:0.75rem;color:#b8b0a4">M</span><span style="font-size:0.75rem;color:#b8b0a4">T</span><span style="font-size:0.75rem;color:#b8b0a4">W</span><span style="font-size:0.75rem;color:#b8b0a4">T</span><span style="font-size:0.75rem;color:#b8b0a4">F</span><span style="font-size:0.75rem;color:#b8b0a4">S</span>
+        <button class="day off" disabled>15<small></small></button><button class="day off" disabled>16<small></small></button><button class="day off" disabled>17<small></small></button><button class="day off" disabled>18<small></small></button><button class="day off" disabled>19<small></small></button><button class="day off" disabled>20<small>Closed</small></button><button class="day on" aria-pressed="true">21<small>✓</small></button>
+        <button class="day few">22<small>Few</small></button><button class="day">23<small></small></button><button class="day off" disabled>24<small>Closed</small></button><button class="day">25<small></small></button><button class="day off" disabled>26<small>Closed</small></button><button class="day off" disabled>27<small>Closed</small></button><button class="day full" disabled>28<small>Full</small></button>
+        <button class="day">29<small></small></button><button class="day">30<small></small></button>
+      </div>
+      <h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:1.2rem;margin-top:0.4rem">Saturday, November 21</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.45rem">
+        <button class="slot na" disabled aria-label="9:00 AM, unavailable"><s>9:00 AM</s>Unavailable</button>
+        <button class="slot na" disabled aria-label="9:30 AM, unavailable"><s>9:30 AM</s>Unavailable</button>
+        <button class="slot">10:00 AM</button>
+        <button class="slot on" aria-pressed="true">✓ 10:30 AM</button>
+        <button class="slot">11:00 AM</button>
+        <button class="slot na" disabled aria-label="11:30 AM, unavailable"><s>11:30 AM</s>Unavailable</button>
+        <button class="slot">12:30 PM</button>
+        <button class="slot">1:00 PM</button>
+        <button class="slot">1:30 PM</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="ms3t" style="display:flex;flex-direction:column;gap:0.8rem">
+      <div class="step"><span class="num" aria-hidden="true">3</span><h2 id="ms3t">What would you like?</h2></div>
+      <div role="radiogroup" aria-label="Treatment" style="display:flex;flex-direction:column;gap:0.55rem">
+        <button class="svc" role="radio" aria-checked="false"><span class="n">Swedish</span><span style="color:#b8b0a4;font-size:0.9rem">Long, flowing strokes to relax the whole body</span><strong style="font-size:0.95rem">[PRICE]</strong></button>
+        <button class="svc on" role="radio" aria-checked="true"><span class="n">✓ Deep tissue</span><span style="color:#b8b0a4;font-size:0.9rem">Firm, focused pressure for tension and knots</span><strong style="font-size:0.95rem">[PRICE]</strong></button>
+        <button class="svc" role="radio" aria-checked="false"><span class="n">Prenatal</span><span style="color:#b8b0a4;font-size:0.9rem">Side-lying and supported for comfort</span><strong style="font-size:0.95rem">[PRICE]</strong></button>
+      </div>
+      <p style="color:#b8b0a4;font-size:0.9rem">Hot stone is only offered as a 90-minute session.</p>
+    </section>
+
+    <section aria-labelledby="ms3" style="display:flex;flex-direction:column;gap:0.8rem">
+      <div class="step"><span class="num" aria-hidden="true">4</span><h2 id="ms3">Your details</h2></div>
+      <div style="display:flex;flex-direction:column;gap:0.35rem"><label for="m-name" class="lab">Name</label><input id="m-name" class="inp" type="text" autocomplete="name" value="Avery Example"></div>
+      <div style="display:flex;flex-direction:column;gap:0.35rem"><label for="m-phone" class="lab">Phone</label><input id="m-phone" class="inp" type="tel" inputmode="tel" autocomplete="tel" value="555-0101"></div>
+      <div style="display:flex;flex-direction:column;gap:0.35rem"><label for="m-email" class="lab">Email</label><input id="m-email" class="inp" type="email" inputmode="email" autocomplete="email" value="avery@example.com"></div>
+      <p style="color:#b8b0a4;font-size:0.9rem">A phone or an email is needed so Lindsey can reach you. It’s also how you check out at the office.</p>
+    </section>
+
+    <section aria-labelledby="msum" style="background:#221f29;border:1px solid #3a3542;border-radius:1.1rem;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:0.8rem">
+      <h2 id="msum" style="font-family:'DM Serif Display',serif;font-weight:400;font-size:1.35rem">Your booking</h2>
+      <dl style="display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0.4rem 1.1rem">
+        <dt style="color:#b8b0a4">Treatment</dt><dd style="font-weight:700">Deep tissue, 60 min</dd>
+        <dt style="color:#b8b0a4">When</dt><dd style="font-weight:700">Sat, Nov 21, 10:30 AM</dd>
+        <dt style="color:#b8b0a4">Price</dt><dd style="font-weight:700">[PRICE]</dd>
+      </dl>
+      <a href="Web-M-Booked.dc.html" class="wbtn p" style="min-height:3.5rem">Confirm booking</a>
+      <p style="color:#b8b0a4;font-size:0.9rem;text-align:center">Nothing to pay now.</p>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2550}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

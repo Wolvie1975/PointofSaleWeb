@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff · Website · Services &amp; prices</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#16151b}
+p,h1,h2,h3,ul,ol,dl,dd,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0}
+a{color:#c9b6e8}a:hover{color:#f3eee6}
+.serif{font-family:'DM Serif Display',serif;font-weight:400}
+.btn{font:inherit;min-height:2.75rem;padding:0 1.1rem;border-radius:0.9rem;color:#f3eee6;background:#221f29;border:1px solid #3a3542;cursor:pointer;display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;box-sizing:border-box}
+.btn:hover{box-shadow:0 0 0 2px #c9b6e8;color:#f3eee6}
+.btn.p{background:#c9b6e8;color:#16151b;border-color:#c9b6e8;font-weight:700}
+.btn.p:hover{color:#16151b}
+.btn.ghost{background:transparent;border-color:transparent;color:#b8b0a4}
+.btn.icon{padding:0;width:2.75rem;justify-content:center}
+.nav{width:100%}
+.nav.on{background:#c9b6e8;color:#16151b;border-color:#c9b6e8;font-weight:700;box-shadow:0 0 0 4px #3a3150}
+.nav .count{margin-left:auto;padding:1px 9px;border-radius:999px;font-size:0.8125rem;font-weight:700;background:#4a3a1e;color:#f2d29b}
+.navlabel{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#b8b0a4;padding:1rem 0.25rem 0.2rem}
+.card{background:#221f29;border:1px solid #3a3542;border-radius:1.2rem;padding:1.25rem 1.4rem}
+.badge{display:inline-flex;align-items:center;gap:0.35rem;padding:2px 10px;border-radius:999px;font-size:0.8125rem;font-weight:700;white-space:nowrap}
+.b-ok{background:#1f3a2c;color:#a8e0bf}
+.b-todo{background:#4a3a1e;color:#f2d29b}
+.ph{color:#f2d29b;font-weight:700}
+table{border-collapse:separate;border-spacing:0 0.5rem;width:100%}
+th{text-align:left;font-size:0.8125rem;font-weight:700;color:#b8b0a4;padding:0 0.9rem;letter-spacing:0.04em}
+td{background:#221f29;border-top:1px solid #3a3542;border-bottom:1px solid #3a3542;padding:0.8rem 0.9rem;vertical-align:middle}
+td:first-child{border-left:1px solid #3a3542;border-radius:1rem 0 0 1rem}
+td:last-child{border-right:1px solid #3a3542;border-radius:0 1rem 1rem 0}
+tr.sel td{background:#2a2436;border-color:#c9b6e8}
+.no{color:#b8b0a4}
+.f{display:flex;flex-direction:column;gap:0.35rem;font-weight:700}
+.hint{color:#b8b0a4;font-weight:400;font-size:0.875rem}
+.in{font:inherit;color:#f3eee6;background:#16151b;border:1px solid #4a4453;border-radius:0.8rem;padding:0.6rem 0.85rem;min-height:2.75rem;box-sizing:border-box;width:100%}
+textarea.in{min-height:5rem;resize:vertical}
+.len{display:grid;grid-template-columns:auto minmax(0,1fr) 9rem;align-items:center;gap:0.75rem;padding:0.6rem 0.8rem;border-radius:0.9rem;background:#2a2533;border:1px solid #4a4453}
+.len.off{background:transparent;border-style:dashed}
+.chk{width:1.4rem;height:1.4rem;accent-color:#c9b6e8}
+.money{display:flex;align-items:center;gap:0.4rem}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#16151b;color:#f3eee6;font-family:'DM Sans',system-ui,sans-serif;font-size:1rem;line-height:1.5">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem 1.25rem;padding:0.75rem 1.5rem;background:#241d30;border-bottom:1px solid #c9b6e8">
+    <span class="serif" style="font-size:1.5rem;margin-right:auto">Healing Hideaway</span>
+    <span style="color:#c9b6e8;font-weight:700">Staff · Website</span>
+    <a class="btn" href="Web-Home.dc.html">View website</a>
+    <button class="btn">Sign out</button>
+  </header>
+  <div style="flex:1;display:flex;flex-wrap:wrap">
+    <nav aria-label="Staff sections" style="flex:0 0 15rem;box-sizing:border-box;padding:1.5rem 1rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:0.4rem;border-right:1px solid #3a3542">
+      <a href="Staff-A1-Today.dc.html" class="btn nav">Today</a>
+      <a href="Staff-A3-Calendar.dc.html" class="btn nav">Calendar</a>
+      <a href="Staff-B1-Clients.dc.html" class="btn nav">Clients</a>
+      <a href="Staff-B2-Unpaid.dc.html" class="btn nav">To record<span class="count" aria-label="2 to record">2</span></a>
+      <a href="Staff-A2-Schedule.dc.html" class="btn nav">Schedule</a>
+      <p class="navlabel">Website</p>
+      <a href="Admin-A1-Overview.dc.html" class="btn nav">Overview</a>
+      <a href="Admin-A2-Services.dc.html" class="btn nav on" aria-current="page">Services &amp; prices</a>
+      <a href="Admin-A3-Business.dc.html" class="btn nav">Business details</a>
+      <a href="Admin-A4-About.dc.html" class="btn nav">About &amp; photos</a>
+      <a href="Admin-A5-Search.dc.html" class="btn nav">Search &amp; Google</a>
+    </nav>
+    <main style="flex:1 1 36rem;min-width:0;padding:2rem 2.5rem 3rem">
+      <div style="max-width:72rem;display:flex;flex-direction:column;gap:1.5rem">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem">
+          <div style="flex:1 1 28rem;min-width:0">
+            <h1 class="serif" style="font-size:2.6rem">Services &amp; prices</h1>
+            <p style="color:#b8b0a4;margin-top:0.25rem">Clients pick a length first, then a treatment offered at that length. Prices here are what Book, the office screen and Record payment use.</p>
+          </div>
+          <button class="btn p">Add a treatment</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start">
+          <section aria-labelledby="menu-h" style="flex:1 1 30rem;min-width:0;display:flex;flex-direction:column;gap:0.5rem">
+            <h2 id="menu-h" class="serif" style="font-size:1.5rem">Menu</h2>
+            <div style="overflow-x:auto">
+              <table>
+                <thead><tr><th scope="col">Treatment</th><th scope="col">30 min</th><th scope="col">60 min</th><th scope="col">90 min</th><th scope="col">Order</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Swedish</strong><br><span class="hint">Shown</span></td>
+                    <td class="ph">[PRICE]</td><td class="ph">[PRICE]</td><td class="ph">[PRICE]</td>
+                    <td style="white-space:nowrap"><button class="btn icon ghost" aria-label="Move Swedish up" disabled>↑</button><button class="btn icon ghost" aria-label="Move Swedish down">↓</button></td>
+                  </tr>
+                  <tr class="sel" aria-selected="true">
+                    <td><strong>✓ Deep tissue</strong><br><span class="hint">Shown · editing</span></td>
+                    <td class="no">Not offered</td><td class="ph">[PRICE]</td><td class="ph">[PRICE]</td>
+                    <td style="white-space:nowrap"><button class="btn icon ghost" aria-label="Move Deep tissue up">↑</button><button class="btn icon ghost" aria-label="Move Deep tissue down">↓</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Prenatal</strong><br><span class="hint">Shown</span></td>
+                    <td class="no">Not offered</td><td class="ph">[PRICE]</td><td class="no">Not offered</td>
+                    <td style="white-space:nowrap"><button class="btn icon ghost" aria-label="Move Prenatal up">↑</button><button class="btn icon ghost" aria-label="Move Prenatal down">↓</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hot stone</strong><br><span class="hint">Shown</span></td>
+                    <td class="no">Not offered</td><td class="no">Not offered</td><td class="ph">[PRICE]</td>
+                    <td style="white-space:nowrap"><button class="btn icon ghost" aria-label="Move Hot stone up">↑</button><button class="btn icon ghost" aria-label="Move Hot stone down" disabled>↓</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card" style="display:flex;flex-direction:column;gap:0.3rem;background:transparent">
+              <p><strong>What clients see at each length</strong></p>
+              <p class="hint" style="font-size:0.95rem">30 min: Swedish · 60 min: Swedish, Deep tissue, Prenatal · 90 min: Swedish, Deep tissue, Hot stone</p>
+              <p class="hint" style="font-size:0.95rem">Every length needs at least one treatment, or it can’t be booked.</p>
+            </div>
+          </section>
+
+          <section aria-labelledby="edit-h" class="card" style="flex:1 1 24rem;min-width:0;border-color:#c9b6e8;display:flex;flex-direction:column;gap:1.1rem">
+            <div style="display:flex;align-items:center;gap:0.75rem;justify-content:space-between">
+              <h2 id="edit-h" class="serif" style="font-size:1.6rem">Deep tissue</h2>
+              <span class="badge b-todo">2 prices to fill in</span>
+            </div>
+            <label class="f">Name<input class="in" value="Deep tissue" autocomplete="off"></label>
+            <label class="f">Short description <span class="hint">Shown on Home, Book and the office screen. 46 of 120 characters.</span>
+              <textarea class="in">Firm, focused pressure for tension and knots.</textarea>
+            </label>
+            <fieldset style="display:flex;flex-direction:column;gap:0.5rem">
+              <legend class="f" style="margin-bottom:0.5rem">Lengths and prices</legend>
+              <div class="len off">
+                <input type="checkbox" class="chk" id="l30" aria-describedby="l30h">
+                <label for="l30"><strong>30 min</strong><br><span class="hint" id="l30h">Not offered</span></label>
+                <span></span>
+              </div>
+              <div class="len">
+                <input type="checkbox" class="chk" id="l60" checked>
+                <label for="l60"><strong>60 min</strong></label>
+                <label class="money"><span>$</span><input class="in" inputmode="decimal" placeholder="0.00" aria-label="Price for 60 minutes"></label>
+              </div>
+              <div class="len">
+                <input type="checkbox" class="chk" id="l90" checked>
+                <label for="l90"><strong>90 min</strong></label>
+                <label class="money"><span>$</span><input class="in" inputmode="decimal" placeholder="0.00" aria-label="Price for 90 minutes"></label>
+              </div>
+              <p class="hint">At 30 min, Book will say “Deep tissue is offered as a 60- or 90-minute session.”</p>
+            </fieldset>
+            <label style="display:flex;gap:0.75rem;align-items:flex-start;cursor:pointer">
+              <input type="checkbox" class="chk" checked style="margin-top:0.15rem">
+              <span><strong>Show on the website and office screen</strong><br><span class="hint">Turn off to hide it from booking. Past and upcoming bookings keep it.</span></span>
+            </label>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;border-top:1px solid #3a3542;padding-top:1rem">
+              <button class="btn p" disabled style="opacity:0.55;cursor:not-allowed">Save Deep tissue</button>
+              <button class="btn">Cancel</button>
+            </div>
+            <p class="hint">Price changes apply to new bookings. Upcoming bookings keep the price they were booked at. Save is ready once each offered length has a price.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

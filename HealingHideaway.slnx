@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HealingHideaway.Core/HealingHideaway.Core.csproj" />
+    <Project Path="src/HealingHideaway.Data/HealingHideaway.Data.csproj" />
+    <Project Path="src/HealingHideaway.Web/HealingHideaway.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HealingHideaway.Core.Tests/HealingHideaway.Core.Tests.csproj" />
+    <Project Path="tests/HealingHideaway.E2E/HealingHideaway.E2E.csproj" />
+    <Project Path="tests/HealingHideaway.Web.Tests/HealingHideaway.Web.Tests.csproj" />
+  </Folder>
+</Solution>

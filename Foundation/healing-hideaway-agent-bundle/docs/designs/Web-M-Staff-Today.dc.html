@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff · Today (phone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#16151b}
+p,h1,h2,h3,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+a{color:#c9b6e8}a:hover{color:#f3eee6}
+.b{font:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:0 1rem;border-radius:0.85rem;text-decoration:none;color:#f3eee6;background:#221f29;border:1px solid #3a3542;cursor:pointer;font-weight:700;box-sizing:border-box}
+.b.p{background:#c9b6e8;color:#16151b;border:none}
+.b.full{display:flex;width:100%}
+.b.ic{width:2.75rem;min-height:2.75rem;padding:0}
+.card{background:#221f29;border:1px solid #3a3542;border-radius:1rem;padding:0.9rem 1rem;display:flex;flex-direction:column;gap:0.5rem}
+.h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:2rem;line-height:1.1}
+.h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.35rem}
+.m{color:#b8b0a4}
+.s{font-size:0.9rem}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:0.8rem;font-weight:700;white-space:nowrap}
+.unpaid{background:#4a3a1e;color:#f2d29b}
+.paid{background:#1f3a2c;color:#a8e0bf}
+.soon{background:#2a2533;color:#b8b0a4;border:1px solid #4a4453}
+.row{display:flex;align-items:center;gap:0.75rem}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #c9b6e8;background:#241d30;padding:0.35rem 0.25rem 0.6rem}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:3.2rem;justify-content:center;text-decoration:none;color:#b8b0a4;font-size:0.72rem;font-weight:700;border-radius:0.7rem;position:relative}
+.tab svg{stroke:#b8b0a4}
+.tab.on{color:#16151b;background:#c9b6e8}
+.tab.on svg{stroke:#16151b}
+.tab .cnt{position:absolute;top:2px;right:18%;min-width:1.1rem;height:1.1rem;border-radius:999px;background:#f2d29b;color:#16151b;font-size:0.68rem;display:flex;align-items:center;justify-content:center}
+.inp{font:inherit;height:3rem;padding:0 0.9rem;border-radius:0.8rem;border:1px solid #4a4453;background:#221f29;color:#f3eee6;width:100%;box-sizing:border-box}
+
+</style>
+</helmet>
+<div style="position:relative;background:#16151b;color:#f3eee6;font-family:'DM Sans',system-ui,sans-serif;font-size:1rem;line-height:1.45;min-height:52.75rem;display:flex;flex-direction:column">
+  <header style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 1rem;background:#241d30;border-bottom:1px solid #c9b6e8;min-height:2.75rem">
+    <span style="font-family:'DM Serif Display',serif;font-size:1.2rem;white-space:nowrap">Healing Hideaway</span>
+    <span style="flex:1;min-width:0"><span style="color:#c9b6e8;font-weight:700">Staff</span><span class="m"> · Today</span></span>
+    <button class="b ic" aria-label="Account and sign out" style="background:transparent;border-color:#4a4453"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#f3eee6" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="7" r="3.2"></circle><path d="M3.5 17c1.2-3 3.7-4.5 6.5-4.5s5.3 1.5 6.5 4.5"></path></svg></button>
+  </header>
+  <main style="flex:1;padding:1.1rem 1rem 1.4rem;display:flex;flex-direction:column;gap:1rem">
+    <div>
+      <h1 class="h1">Saturday, November 21</h1>
+      <p class="m s" style="margin-top:2px">3 appointments · 2 to record</p>
+    </div>
+    <section aria-labelledby="t-next" class="card" style="background:#2a2436;border:2px solid #c9b6e8">
+      <p class="m s">Up next · 10:30 AM</p>
+      <h2 id="t-next" class="h2">Jordan Sample</h2>
+      <p class="m s">Deep tissue, 60 min · 2nd visit</p>
+      <p class="s" style="color:#c9b6e8">🔒 Private note</p>
+      <p>Allergic to nut oils: use the unscented, nut-free lotion.</p>
+      <a href="Web-M-Staff-Client.dc.html" class="b full" style="margin-top:0.2rem">Open client ›</a>
+    </section>
+    <section aria-labelledby="t-sched" style="display:flex;flex-direction:column;gap:0.55rem">
+      <h2 id="t-sched" class="h2">Schedule</h2>
+      <ul style="display:flex;flex-direction:column;gap:0.55rem">
+        <li class="card"><div class="row"><strong style="width:4.6rem;flex:none">9:00 AM</strong><span style="flex:1;min-width:0"><strong>Avery Example</strong><br><span class="m s">Swedish, 60 min</span></span><span class="badge paid">Paid</span></div></li>
+        <li class="card"><div class="row"><strong style="width:4.6rem;flex:none">10:30 AM</strong><span style="flex:1;min-width:0"><strong>Jordan Sample</strong><br><span class="m s">Deep tissue, 60 min</span></span><span class="badge unpaid">Unpaid</span></div><div style="display:flex;justify-content:flex-end"><a href="Web-M-Staff-RecordPayment.dc.html" class="b" style="min-height:2.6rem;padding:0 0.8rem;font-size:0.9rem">Record payment</a></div></li>
+        <li class="card" style="background:transparent;border-style:dashed;color:#8a8295"><div class="row"><strong style="width:4.6rem;flex:none">12:00 PM</strong><span>Lunch</span></div></li>
+        <li class="card"><div class="row"><strong style="width:4.6rem;flex:none">1:00 PM</strong><span style="flex:1;min-width:0"><strong>Riley Test</strong><br><span class="m s">Hot stone, 90 min</span></span><span class="badge unpaid">Unpaid</span></div><div style="display:flex;justify-content:flex-end"><a href="Web-M-Staff-RecordPayment.dc.html" class="b" style="min-height:2.6rem;padding:0 0.8rem;font-size:0.9rem">Record payment</a></div></li>
+        <li class="card" style="background:transparent;border-style:dashed;color:#8a8295"><div class="row"><strong style="width:4.6rem;flex:none">2:30 PM</strong><span>Open until 5:00 PM</span></div></li>
+      </ul>
+    </section>
+    <section aria-labelledby="t-att" class="card" style="background:transparent">
+      <h2 id="t-att" style="font-size:1rem;font-weight:700">Needs attention</h2>
+      <div class="row"><span class="m s" style="flex:1">Jordan Sample · Sat, Nov 14 visit</span><span class="badge unpaid">Unpaid</span></div>
+      <a href="Web-M-Staff-ToPay.dc.html" class="s">See all to record ›</a>
+    </section>
+  </main>
+  <nav class="tabs" aria-label="Staff sections">
+    <a href="Web-M-Staff-Today.dc.html" class="tab on" aria-current="page"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M4 10h12M4 14h8"></path></svg>Today</a>
+    <a href="Web-M-Staff-Calendar.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12" rx="2"></rect><path d="M3 8.5h14M7 3v3M13 3v3"></path></svg>Calendar</a>
+    <a href="Web-M-Staff-Clients.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7.5" r="2.8"></circle><path d="M2.8 16c.9-2.6 2.8-4 5.2-4s4.3 1.4 5.2 4"></path><path d="M13.5 5.2a2.6 2.6 0 0 1 0 4.8M15 12.3c1.2.6 2 1.8 2.4 3.7"></path></svg>Clients</a>
+    <a href="Web-M-Staff-ToPay.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="15" height="10" rx="2"></rect><path d="M2.5 8.5h15M6 12h3"></path></svg>To pay<span class="cnt" aria-label="2 unpaid">2</span></a>
+    <a href="Web-M-Staff-Schedule.dc.html" class="tab"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"></circle><path d="M10 6v4l2.5 2"></path></svg>Schedule</a>
+  </nav>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
