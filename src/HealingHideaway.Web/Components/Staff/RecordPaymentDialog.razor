@@ -1,0 +1,170 @@
+@inject StaffPaymentService PaymentService
+@inject StaffCircuitSession CircuitSession
+@inject NavigationManager Nav
+
+@if (Visible && Booking is not null)
+{
+    <div class="hh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rp-title">
+        <div class="hh-modal">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
+                <h2 id="rp-title" style="font-size:1.6rem">@(Booking.PaidCents.HasValue ? "Edit payment" : "Record payment")</h2>
+                <button type="button" class="wbtn" style="min-height:2.5rem;padding:0 0.9rem" @onclick="OnCancel">Cancel</button>
+            </div>
+
+            <div style="color:var(--muted)">
+                <strong style="color:var(--text)">@Booking.FullName</strong> · @Booking.ServiceName (@Booking.Minutes min)<br />
+                @Booking.StartsAt.ToString("ddd, MMM d · h:mm tt") · Booked at @FormatBookedPrice
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.4rem">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <label for="rp-amount" style="font-weight:700">Amount paid</label>
+                    @if (Booking.PriceCents > 0)
+                    {
+                        <button type="button" class="wbtn" style="min-height:2.2rem;padding:0 0.8rem;font-size:0.85rem" @onclick="UseBookedPrice">
+                            Use booked price
+                        </button>
+                    }
+                </div>
+                <input id="rp-amount" class="inp" inputmode="decimal" placeholder="0.00" value="@_amountText" @oninput="OnAmountInput" />
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.5rem">
+                <label for="rp-tip" style="font-weight:700">Tip</label>
+                <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.45rem">
+                    @foreach (var pct in new[] { 0, 15, 20, 25 })
+                    {
+                        bool active = _selectedTipPct == pct;
+                        <button type="button"
+                                class="ch @(active ? "on" : "")"
+                                style="min-height:2.6rem;padding:0 0.4rem;font-size:0.9rem"
+                                @onclick="() => SelectTipPercent(pct)">
+                            @(pct == 0 ? "No tip" : $"{pct}%")
+                        </button>
+                    }
+                </div>
+                <input id="rp-tip" class="inp" inputmode="decimal" placeholder="0.00" value="@_tipText" @oninput="OnTipInput" />
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem 1rem;background:var(--surface);border-radius:var(--radius-btn);border:1px solid var(--border)">
+                <span style="color:var(--muted)">Total</span>
+                <strong style="font-size:1.3rem">@FormatCents(AmountCents + TipCents)</strong>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(_error))
+            {
+                <div role="alert" class="hh-error">@_error</div>
+            }
+
+            <button type="button" class="wbtn p full" disabled="@(AmountCents <= 0 || TipCents < 0 || _saving)" @onclick="SaveAsync">
+                @(_saving ? "Saving…" : "Save payment")
+            </button>
+
+            <p style="color:var(--muted);font-size:0.85rem;text-align:center">Take payment on your phone first.</p>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Visible { get; set; }
+    [Parameter] public StaffBookingDto? Booking { get; set; }
+    [Parameter] public EventCallback OnSaved { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private string _amountText = "";
+    private string _tipText = "0.00";
+    private int? _selectedTipPct = 0;
+    private string? _error;
+    private bool _saving;
+    private Guid? _loadedBookingId;
+
+    protected override void OnParametersSet()
+    {
+        if (Visible && Booking is not null && _loadedBookingId != Booking.BookingId)
+        {
+            _loadedBookingId = Booking.BookingId;
+            _error = null;
+            _amountText = Booking.PaidCents.HasValue ? (Booking.PaidCents.Value / 100.0m).ToString("0.00") : "";
+            _tipText = Booking.TipCents.HasValue ? (Booking.TipCents.Value / 100.0m).ToString("0.00") : "0.00";
+            _selectedTipPct = Booking.TipCents is 0 or null ? 0 : null;
+        }
+        else if (!Visible)
+        {
+            _loadedBookingId = null;
+        }
+    }
+
+    private long AmountCents => ParseCents(_amountText);
+    private long TipCents => ParseCents(_tipText);
+
+    private string FormatBookedPrice =>
+        Booking is null || Booking.PriceCents == 0 ? "[PRICE]" : MenuService.FormatPrice(Booking.PriceCents);
+
+    private void UseBookedPrice()
+    {
+        if (Booking is null || Booking.PriceCents <= 0) return;
+        _amountText = (Booking.PriceCents / 100.0m).ToString("0.00");
+        if (_selectedTipPct.HasValue)
+        {
+            SelectTipPercent(_selectedTipPct.Value);
+        }
+    }
+
+    private void OnAmountInput(ChangeEventArgs e)
+    {
+        _amountText = e.Value?.ToString() ?? "";
+        if (_selectedTipPct.HasValue)
+        {
+            SelectTipPercent(_selectedTipPct.Value);
+        }
+    }
+
+    private void OnTipInput(ChangeEventArgs e)
+    {
+        _tipText = e.Value?.ToString() ?? "";
+        _selectedTipPct = null;
+    }
+
+    private void SelectTipPercent(int pct)
+    {
+        _selectedTipPct = pct;
+        long tip = (long)Math.Round(AmountCents * (pct / 100.0m), MidpointRounding.AwayFromZero);
+        _tipText = (tip / 100.0m).ToString("0.00");
+    }
+
+    private async Task SaveAsync()
+    {
+        if (Booking is null || AmountCents <= 0 || TipCents < 0) return;
+
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null)
+        {
+            Nav.NavigateTo("/staff/sign-in", forceLoad: true);
+            return;
+        }
+
+        _saving = true;
+        _error = null;
+        var err = await PaymentService.RecordPaymentAsync(Booking.BookingId, AmountCents, TipCents, session.StaffUserId);
+        _saving = false;
+
+        if (err is not null)
+        {
+            _error = "Could not save payment. Please check the amounts.";
+            return;
+        }
+
+        await OnSaved.InvokeAsync();
+    }
+
+    private static long ParseCents(string text)
+    {
+        string cleaned = text.Trim().TrimStart('$');
+        if (string.IsNullOrEmpty(cleaned)) return 0;
+        return decimal.TryParse(cleaned, out decimal val) && val >= 0
+            ? (long)Math.Round(val * 100m, MidpointRounding.AwayFromZero)
+            : -1;
+    }
+
+    private static string FormatCents(long cents) => $"${Math.Max(0, cents) / 100.0m:0.00}";
+}

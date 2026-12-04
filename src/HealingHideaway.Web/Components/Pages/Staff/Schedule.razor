@@ -1,0 +1,102 @@
+@page "/staff/schedule"
+@rendermode InteractiveServer
+@inject StaffScheduleService StaffSchedule
+
+<Seo Title="Staff · Schedule · Healing Hideaway"
+     Description="Weekly hours and booking rules."
+     Path="/staff/schedule"
+     Robots="noindex, nofollow" />
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem">
+    <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-right:auto">Schedule</h1>
+    <a href="/staff/calendar" class="wbtn p">Block part of a day ›</a>
+</div>
+
+@if (_overview is not null)
+{
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.5rem;align-items:start">
+        <section class="hh-card" style="display:flex;flex-direction:column;gap:0.8rem">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <h2 style="font-size:1.5rem">Weekly hours</h2>
+                <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.85rem" disabled title="Not in the POC">Edit</button>
+            </div>
+            <dl style="display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0.55rem 1.5rem">
+                @foreach (byte iso in Enumerable.Range(1, 7).Select(x => (byte)x))
+                {
+                    var row = _overview.Hours.FirstOrDefault(h => h.IsoWeekday == iso);
+                    <dt style="color:var(--muted)">@DayName(iso)</dt>
+                    <dd style="font-weight:700">
+                        @if (row is null)
+                        {
+                            <span style="color:var(--muted);font-weight:400">Closed</span>
+                        }
+                        else
+                        {
+                            @($"{row.OpensAt:h:mm tt} – {row.ClosesAt:h:mm tt}")
+                            @if (row.LunchStart is TimeOnly ls && row.LunchEnd is TimeOnly le)
+                            {
+                                <span style="color:var(--muted);font-weight:400"> (Lunch {ls:h:mm}–{le:h:mm tt})</span>
+                            }
+                        }
+                    </dd>
+                }
+            </dl>
+        </section>
+
+        <section class="hh-card" style="display:flex;flex-direction:column;gap:0.8rem">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <h2 style="font-size:1.5rem">Booking rules</h2>
+                <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.85rem" disabled title="Not in the POC">Edit</button>
+            </div>
+            <dl style="display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0.55rem 1.5rem">
+                <dt style="color:var(--muted)">Time between clients</dt>
+                <dd style="font-weight:700">@_overview.BufferMinutes min</dd>
+                <dt style="color:var(--muted)">Start time grid</dt>
+                <dd style="font-weight:700">Every @_overview.StepMinutes min</dd>
+                <dt style="color:var(--muted)">Minimum notice</dt>
+                <dd style="font-weight:700">@(_overview.MinNoticeMinutes / 60) hours</dd>
+                <dt style="color:var(--muted)">Max advance</dt>
+                <dd style="font-weight:700">@(_overview.MaxAdvanceDays.HasValue ? $"{_overview.MaxAdvanceDays} days" : "No limit")</dd>
+            </dl>
+        </section>
+    </div>
+
+    <section class="hh-card" style="display:flex;flex-direction:column;gap:0.7rem">
+        <h2 style="font-size:1.5rem">Upcoming blocks &amp; time off</h2>
+        @if (_overview.UpcomingTimeOff.Count == 0)
+        {
+            <p style="color:var(--muted)">No upcoming all-day blocks or time off.</p>
+        }
+        else
+        {
+            @foreach (var blk in _overview.UpcomingTimeOff)
+            {
+                <div style="display:flex;justify-content:space-between;gap:1rem">
+                    <strong>@blk.StartsAt.ToString("ddd, MMM d, yyyy")</strong>
+                    <span style="color:var(--muted)">@blk.Reason</span>
+                </div>
+            }
+        }
+    </section>
+}
+
+@code {
+    private ScheduleOverviewDto? _overview;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _overview = await StaffSchedule.GetScheduleOverviewAsync();
+    }
+
+    private static string DayName(byte iso) => iso switch
+    {
+        1 => "Monday",
+        2 => "Tuesday",
+        3 => "Wednesday",
+        4 => "Thursday",
+        5 => "Friday",
+        6 => "Saturday",
+        7 => "Sunday",
+        _ => "",
+    };
+}

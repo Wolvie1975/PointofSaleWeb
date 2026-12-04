@@ -1,0 +1,87 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Nav
+@inject StaffScheduleService StaffSchedule
+
+<div class="hh-staff-shell">
+    <header class="hh-staff-topbar">
+        <a href="/staff" style="font-family:var(--font-serif);font-size:1.45rem;color:var(--text);text-decoration:none">Healing Hideaway</a>
+        <span style="color:var(--accent);font-weight:700">Staff · @SectionTitle</span>
+        <div style="display:flex;justify-content:flex-end">
+            <form method="post" action="/staff/sign-out">
+                <AntiforgeryToken />
+                <button type="submit" class="wbtn" style="min-height:2.5rem;padding:0 1rem">Sign out</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="hh-staff-body">
+        <nav aria-label="Staff sections" class="hh-staff-sidebar">
+            <a href="/staff" class="hh-snav @(IsActive("/staff", exact: true) ? "on" : "")" aria-current="@(IsActive("/staff", exact: true) ? "page" : null)">Today</a>
+            <a href="/staff/calendar" class="hh-snav @(IsActive("/staff/calendar") ? "on" : "")" aria-current="@(IsActive("/staff/calendar") ? "page" : null)">Calendar</a>
+            <a href="/staff/clients" class="hh-snav @(IsActive("/staff/clients") ? "on" : "")" aria-current="@(IsActive("/staff/clients") ? "page" : null)">Clients</a>
+            <a href="/staff/to-record" class="hh-snav @(IsActive("/staff/to-record") ? "on" : "")" aria-current="@(IsActive("/staff/to-record") ? "page" : null)">
+                <span>To record</span>
+                @if (_toRecordCount > 0)
+                {
+                    <span class="hh-badge unpaid" style="margin-left:auto" aria-label="@($"{_toRecordCount} unpaid")">@_toRecordCount</span>
+                }
+            </a>
+            <a href="/staff/schedule" class="hh-snav @(IsActive("/staff/schedule") ? "on" : "")" aria-current="@(IsActive("/staff/schedule") ? "page" : null)">Schedule</a>
+
+            <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.4rem">
+                <span style="font-size:0.8rem;color:var(--muted);font-weight:700;padding-left:0.5rem">Website</span>
+                <a href="/staff/site" class="hh-snav @(IsActive("/staff/site", exact: true) ? "on" : "")">Overview</a>
+                <a href="/staff/site/services" class="hh-snav @(IsActive("/staff/site/services") ? "on" : "")">Services &amp; prices</a>
+                <a href="/staff/site/business" class="hh-snav @(IsActive("/staff/site/business") ? "on" : "")">Business details</a>
+                <a href="/staff/site/about" class="hh-snav @(IsActive("/staff/site/about") ? "on" : "")">About &amp; photos</a>
+                <a href="/staff/site/search" class="hh-snav @(IsActive("/staff/site/search") ? "on" : "")">Search &amp; Google</a>
+            </div>
+        </nav>
+
+        <main class="hh-staff-main">
+            @Body
+        </main>
+    </div>
+
+    <nav aria-label="Staff mobile sections" class="hh-staff-tabbar">
+        <a href="/staff" class="@(IsActive("/staff", exact: true) ? "on" : "")">Today</a>
+        <a href="/staff/calendar" class="@(IsActive("/staff/calendar") ? "on" : "")">Calendar</a>
+        <a href="/staff/clients" class="@(IsActive("/staff/clients") ? "on" : "")">Clients</a>
+        <a href="/staff/to-record" class="@(IsActive("/staff/to-record") ? "on" : "")">To pay@(_toRecordCount > 0 ? $" ({_toRecordCount})" : "")</a>
+        <a href="/staff/schedule" class="@(IsActive("/staff/schedule") ? "on" : "")">Schedule</a>
+    </nav>
+</div>
+
+@code {
+    private int _toRecordCount;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _toRecordCount = await StaffSchedule.GetToRecordCountAsync();
+    }
+
+    private string RelativePath
+    {
+        get
+        {
+            var rel = "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('?')[0].TrimEnd('/');
+            return rel == "/" ? "/staff" : rel;
+        }
+    }
+
+    private bool IsActive(string prefix, bool exact = false) =>
+        exact
+            ? string.Equals(RelativePath, prefix, StringComparison.OrdinalIgnoreCase)
+            : RelativePath.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+
+    private string SectionTitle => RelativePath switch
+    {
+        "/staff" => "Today",
+        var p when p.StartsWith("/staff/calendar", StringComparison.OrdinalIgnoreCase) => "Calendar",
+        var p when p.StartsWith("/staff/clients", StringComparison.OrdinalIgnoreCase) => "Clients",
+        var p when p.StartsWith("/staff/to-record", StringComparison.OrdinalIgnoreCase) => "To record",
+        var p when p.StartsWith("/staff/schedule", StringComparison.OrdinalIgnoreCase) => "Schedule",
+        var p when p.StartsWith("/staff/site", StringComparison.OrdinalIgnoreCase) => "Website",
+        _ => "Staff",
+    };
+}

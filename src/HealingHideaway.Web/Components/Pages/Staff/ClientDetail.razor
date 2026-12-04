@@ -1,0 +1,164 @@
+@page "/staff/clients/{Id:guid}"
+@rendermode InteractiveServer
+@inject StaffClientService ClientService
+@inject StaffCircuitSession CircuitSession
+@inject NavigationManager Nav
+
+<Seo Title="@(_client is null ? "Client · Staff · Healing Hideaway" : $"{_client.FullName} · Staff · Healing Hideaway")"
+     Description="Client detail and private notes."
+     Path="@($"/staff/clients/{Id}")"
+     Robots="noindex, nofollow" />
+
+<a href="/staff/clients" style="align-self:flex-start">‹ Back to clients</a>
+
+@if (_client is null)
+{
+    <p class="hh-card" style="color:var(--muted)">Client not found.</p>
+}
+else
+{
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem">
+        <div style="flex:1;min-width:14rem">
+            <h1 style="font-size:clamp(1.8rem,3vw,2.4rem)">@_client.FullName</h1>
+            <p style="color:var(--muted)">@(_client.PhoneDigits ?? "No phone") · @(_client.Email ?? "No email")</p>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(_client.PhoneDigits))
+        {
+            <div style="display:flex;gap:0.5rem">
+                <a href="tel:@_client.PhoneDigits" class="wbtn" style="min-height:2.75rem">Call</a>
+                <a href="sms:@_client.PhoneDigits" class="wbtn" style="min-height:2.75rem">Text</a>
+            </div>
+        }
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.5rem;align-items:start">
+        <section class="hh-card" style="display:flex;flex-direction:column;gap:0.8rem">
+            <h2 style="font-size:1.5rem">Private notes</h2>
+            <p style="color:var(--accent);font-size:0.9rem">🔒 Staff only. Clients never see these.</p>
+
+            <div style="display:flex;gap:0.5rem">
+                <label for="new-note" style="position:absolute;left:-9999px">Add a private note</label>
+                <input id="new-note" class="inp" type="text" placeholder="Add a private note…" @bind="_newNote" />
+                <button type="button" class="wbtn p" disabled="@string.IsNullOrWhiteSpace(_newNote)" @onclick="AddNoteAsync">Add</button>
+            </div>
+
+            @foreach (var note in _client.Notes)
+            {
+                <div style="border-top:1px solid var(--border);padding-top:0.75rem;display:flex;flex-direction:column;gap:0.45rem">
+                    @if (_editingNoteId == note.NoteId)
+                    {
+                        <input class="inp" type="text" @bind="_editBody" />
+                        <div style="display:flex;gap:0.5rem">
+                            <button type="button" class="wbtn p" style="min-height:2.4rem;padding:0 0.9rem" @onclick="() => SaveEditAsync(note.NoteId)">Save</button>
+                            <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.9rem" @onclick="() => _editingNoteId = null">Cancel</button>
+                        </div>
+                    }
+                    else
+                    {
+                        <p>@note.Body</p>
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;color:var(--muted);font-size:0.85rem">
+                            <span style="margin-right:auto">
+                                @(note.UpdatedAt is DateTimeOffset u ? $"Edited {u:MMM d, h:mm tt}" : $"Added {note.CreatedAt:MMM d, h:mm tt}")
+                            </span>
+                            <button type="button" class="wbtn" style="min-height:2.2rem;padding:0 0.7rem;font-size:0.85rem" @onclick="() => StartEdit(note)">Edit</button>
+                            <button type="button" class="wbtn" style="min-height:2.2rem;padding:0 0.7rem;font-size:0.85rem" @onclick="() => DeleteNoteAsync(note.NoteId)">Delete</button>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="hh-card" style="display:flex;flex-direction:column;gap:0.8rem">
+            <h2 style="font-size:1.5rem">Bookings</h2>
+            @if (_client.Bookings.Count == 0)
+            {
+                <p style="color:var(--muted)">No bookings yet.</p>
+            }
+            else
+            {
+                @foreach (var b in _client.Bookings)
+                {
+                    <div style="border-top:1px solid var(--border);padding-top:0.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem">
+                        <div style="flex:1;min-width:11rem">
+                            <strong>@b.ServiceName, @b.Minutes min</strong><br />
+                            <span style="color:var(--muted);font-size:0.9rem">@b.StartsAt.ToString("ddd, MMM d, yyyy · h:mm tt")</span>
+                            @if (b.PaidCents.HasValue)
+                            {
+                                <br /><span style="color:var(--muted);font-size:0.85rem">Paid @FormatCents(b.PaidCents.Value) + @FormatCents(b.TipCents ?? 0) tip = @FormatCents(b.TotalCents ?? b.PaidCents.Value)</span>
+                            }
+                        </div>
+                        <span class="hh-badge @(b.PaymentState == "Paid" ? "paid" : "unpaid")">@b.PaymentState</span>
+                        <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.85rem" @onclick="() => _payBooking = b">
+                            @(b.PaidCents.HasValue ? "Edit payment" : "Record payment")
+                        </button>
+                    </div>
+                }
+            }
+        </section>
+    </div>
+}
+
+<RecordPaymentDialog Visible="@(_payBooking is not null)"
+                     Booking="@_payBooking"
+                     OnCancel="() => _payBooking = null"
+                     OnSaved="OnPaymentSavedAsync" />
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+
+    private ClientDetailDto? _client;
+    private string _newNote = "";
+    private Guid? _editingNoteId;
+    private string _editBody = "";
+    private StaffBookingDto? _payBooking;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _client = await ClientService.GetClientDetailAsync(Id);
+    }
+
+    private async Task AddNoteAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_newNote)) return;
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null) { Nav.NavigateTo("/staff/sign-in", forceLoad: true); return; }
+
+        await ClientService.AddNoteAsync(Id, _newNote, session.StaffUserId);
+        _newNote = "";
+        _client = await ClientService.GetClientDetailAsync(Id);
+    }
+
+    private void StartEdit(ClientNoteDto note)
+    {
+        _editingNoteId = note.NoteId;
+        _editBody = note.Body;
+    }
+
+    private async Task SaveEditAsync(Guid noteId)
+    {
+        if (string.IsNullOrWhiteSpace(_editBody)) return;
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null) { Nav.NavigateTo("/staff/sign-in", forceLoad: true); return; }
+
+        await ClientService.UpdateNoteAsync(noteId, _editBody, session.StaffUserId);
+        _editingNoteId = null;
+        _client = await ClientService.GetClientDetailAsync(Id);
+    }
+
+    private async Task DeleteNoteAsync(Guid noteId)
+    {
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null) { Nav.NavigateTo("/staff/sign-in", forceLoad: true); return; }
+
+        await ClientService.DeleteNoteAsync(noteId);
+        _client = await ClientService.GetClientDetailAsync(Id);
+    }
+
+    private async Task OnPaymentSavedAsync()
+    {
+        _payBooking = null;
+        _client = await ClientService.GetClientDetailAsync(Id);
+    }
+
+    private static string FormatCents(long cents) => $"${cents / 100.0m:0.00}";
+}

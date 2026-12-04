@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\HealingHideaway.Core\HealingHideaway.Core.csproj" />
+    <ProjectReference Include="..\..\src\HealingHideaway.Data\HealingHideaway.Data.csproj" />
+    <ProjectReference Include="..\..\src\HealingHideaway.Migrations\HealingHideaway.Migrations.csproj" />
   </ItemGroup>
 
 </Project>

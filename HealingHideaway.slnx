@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/HealingHideaway.Core/HealingHideaway.Core.csproj" />
     <Project Path="src/HealingHideaway.Data/HealingHideaway.Data.csproj" />
+    <Project Path="src/HealingHideaway.Migrations/HealingHideaway.Migrations.csproj" />
     <Project Path="src/HealingHideaway.Web/HealingHideaway.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">

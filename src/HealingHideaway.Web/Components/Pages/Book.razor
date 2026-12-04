@@ -1,0 +1,454 @@
+@page "/book"
+@rendermode InteractiveServer
+@inject MenuService MenuService
+@inject SiteContentService SiteContent
+@inject AvailabilityService Availability
+@inject BookingService BookingService
+@inject TimeProvider TimeProvider
+@inject NavigationManager Nav
+@inject IHttpContextAccessor HttpContextAccessor
+@inject IWebHostEnvironment Env
+@inject IConfiguration Config
+
+<Seo Title="@(_seo?.Title ?? "Book a massage · Healing Hideaway")"
+     Description="@(_seo?.Description ?? "Choose 30, 60 or 90 minutes, pick an open time and book your massage online.")"
+     Path="/book"
+     Robots="index, follow" />
+
+<div class="hh-container" style="padding-top:2.5rem;padding-bottom:4rem">
+    <h1 style="font-size:clamp(2.2rem,4vw,3rem)">Book a massage</h1>
+    <p style="color:var(--muted);margin-top:0.3rem">About a minute. Payment is taken at your appointment.</p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:2rem;margin-top:2rem;align-items:flex-start">
+        <div style="flex:999 1 36rem;min-width:0;display:flex;flex-direction:column;gap:2.5rem">
+
+            @* Step 1: Length *@
+            <section aria-labelledby="s1" style="display:flex;flex-direction:column;gap:1rem">
+                <div class="step">
+                    <span class="num" aria-hidden="true">1</span>
+                    <h2 id="s1" style="font-size:1.7rem">How long would you like?</h2>
+                </div>
+                <div role="radiogroup" aria-label="Length" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0.7rem">
+                    @foreach (short len in _availableLengths)
+                    {
+                        bool isSelected = _selectedMinutes == len;
+                        var forLen = ServicesForLength(len);
+                        string names = string.Join(", ", forLen.Select(s => s.Name));
+                        string fromPrice = MenuService.FormatFromPrice(
+                            forLen.SelectMany(s => s.Options).Where(o => o.Minutes == len));
+
+                        <button type="button"
+                                class="ch @(isSelected ? "on" : "")"
+                                role="radio"
+                                aria-checked="@(isSelected ? "true" : "false")"
+                                style="display:flex;flex-direction:column;justify-content:center;min-height:6rem;gap:0.15rem"
+                                @onclick="() => SelectLengthAsync(len)">
+                            <span style="font-size:1.4rem">@(isSelected ? $"✓ {len} min" : $"{len} min")</span>
+                            <span class="s">@names · @fromPrice</span>
+                        </button>
+                    }
+                </div>
+            </section>
+
+            @* Step 2: Time *@
+            <section aria-labelledby="s2" style="display:flex;flex-direction:column;gap:1rem">
+                <div class="step">
+                    <span class="num" aria-hidden="true">2</span>
+                    <h2 id="s2" style="font-size:1.7rem">When works for you?</h2>
+                </div>
+                <p style="color:var(--muted);margin-top:-0.4rem">Open times for <strong style="color:var(--text)">@_selectedMinutes min</strong>.</p>
+
+                <div style="display:flex;flex-wrap:wrap;gap:1.6rem">
+                    <div style="flex:1 1 20rem;min-width:0">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.6rem">
+                            <button type="button" class="wbtn" disabled="@(!CanGoPrevMonth)" aria-label="Previous month" style="min-height:2.75rem;padding:0 0.9rem" @onclick="PrevMonthAsync">‹</button>
+                            <h3 style="font-size:1.3rem">@(new DateOnly(_viewYear, _viewMonth, 1).ToString("MMMM yyyy"))</h3>
+                            <button type="button" class="wbtn" aria-label="Next month" style="min-height:2.75rem;padding:0 0.9rem" @onclick="NextMonthAsync">›</button>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0.3rem;text-align:center">
+                            @foreach (var wd in new[] { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" })
+                            {
+                                <span style="font-size:0.8rem;color:var(--muted)">@wd</span>
+                            }
+                            @for (int i = 0; i < LeadingEmptyDays; i++)
+                            {
+                                <span></span>
+                            }
+                            @foreach (var day in _monthDays)
+                            {
+                                bool isDaySelected = _selectedDate == day.DayDate;
+                                bool isDisabled = day.DayStatus is "Past" or "Closed" or "Full";
+                                string css = day.DayStatus switch
+                                {
+                                    "Past" or "Closed" => "day off",
+                                    "Full" => "day full",
+                                    "Limited" => isDaySelected ? "day few on" : "day few",
+                                    _ => isDaySelected ? "day on" : "day",
+                                };
+                                string sub = isDaySelected ? "✓" : day.DayStatus switch
+                                {
+                                    "Closed" => "Closed",
+                                    "Full" => "Full",
+                                    "Limited" => "Few left",
+                                    _ => "",
+                                };
+
+                                <button type="button"
+                                        class="@css"
+                                        disabled="@isDisabled"
+                                        aria-pressed="@(isDaySelected ? "true" : "false")"
+                                        @onclick="() => SelectDateAsync(day.DayDate)">
+                                    @day.DayDate.Day<small>@sub</small>
+                                </button>
+                            }
+                        </div>
+                        <p style="color:var(--muted);font-size:0.9rem;margin-top:0.5rem">Bookings need 24 hours’ notice.</p>
+                    </div>
+
+                    <div style="flex:1 1 16rem;min-width:0;display:flex;flex-direction:column;gap:0.6rem">
+                        @if (_selectedDate is DateOnly selDate)
+                        {
+                            <h3 style="font-size:1.3rem">@selDate.ToString("dddd, MMMM d")</h3>
+                            @if (_daySlots.Count == 0)
+                            {
+                                <p style="color:var(--muted)">No start times on this day.</p>
+                            }
+                            else
+                            {
+                                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(7.2rem,1fr));gap:0.5rem">
+                                    @foreach (var slot in _daySlots)
+                                    {
+                                        if (!slot.IsOpen)
+                                        {
+                                            <button type="button" class="slot na" disabled aria-label="@($"{slot.StartTime:h:mm tt}, unavailable")">
+                                                <s>@slot.StartTime.ToString("h:mm tt")</s>
+                                                <small>Unavailable</small>
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            bool isSlotSelected = _selectedSlot?.StartsAt == slot.StartsAt;
+                                            <button type="button"
+                                                    class="slot @(isSlotSelected ? "on" : "")"
+                                                    aria-pressed="@(isSlotSelected ? "true" : "false")"
+                                                    @onclick="() => _selectedSlot = slot">
+                                                @(isSlotSelected ? $"✓ {slot.StartTime:h:mm tt}" : slot.StartTime.ToString("h:mm tt"))
+                                            </button>
+                                        }
+                                    }
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <h3 style="font-size:1.3rem">Pick a day</h3>
+                            <p style="color:var(--muted)">Select an open day on the calendar to see available times.</p>
+                        }
+                    </div>
+                </div>
+            </section>
+
+            @* Step 3: Treatment *@
+            <section aria-labelledby="s3t" style="display:flex;flex-direction:column;gap:1rem">
+                <div class="step">
+                    <span class="num" aria-hidden="true">3</span>
+                    <h2 id="s3t" style="font-size:1.7rem">What would you like?</h2>
+                </div>
+                <p style="color:var(--muted);margin-top:-0.4rem">Treatments offered for @_selectedMinutes min.</p>
+                <div role="radiogroup" aria-label="Treatment" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0.7rem">
+                    @foreach (var svc in ServicesForLength(_selectedMinutes))
+                    {
+                        bool isSvcSelected = _selectedServiceId == svc.ServiceId;
+                        var opt = svc.Options.First(o => o.Minutes == _selectedMinutes);
+                        <button type="button"
+                                class="svc @(isSvcSelected ? "on" : "")"
+                                role="radio"
+                                aria-checked="@(isSvcSelected ? "true" : "false")"
+                                @onclick="() => _selectedServiceId = svc.ServiceId">
+                            <span class="n">@(isSvcSelected ? $"✓ {svc.Name}" : svc.Name)</span>
+                            <span style="color:var(--muted);font-size:0.95rem">@svc.Description</span>
+                            <strong>@MenuService.FormatPrice(opt.PriceCents)</strong>
+                        </button>
+                    }
+                </div>
+                @foreach (var note in ExcludedServiceNotes(_selectedMinutes))
+                {
+                    <p style="color:var(--muted);font-size:0.95rem">@note</p>
+                }
+            </section>
+
+            @* Step 4: Details *@
+            <section aria-labelledby="s4" style="display:flex;flex-direction:column;gap:1rem">
+                <div class="step">
+                    <span class="num" aria-hidden="true">4</span>
+                    <h2 id="s4" style="font-size:1.7rem">Your details</h2>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;max-width:44rem">
+                    <div style="display:flex;flex-direction:column;gap:0.4rem;grid-column:1/-1">
+                        <label for="w-name" style="font-weight:700">Name</label>
+                        <input id="w-name" class="inp" type="text" autocomplete="name" @bind="_clientName" @bind:event="oninput" />
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:0.4rem">
+                        <label for="w-phone" style="font-weight:700">Phone</label>
+                        <input id="w-phone" class="inp" type="tel" autocomplete="tel" @bind="_phone" @bind:event="oninput" />
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:0.4rem">
+                        <label for="w-email" style="font-weight:700">Email</label>
+                        <input id="w-email" class="inp" type="email" autocomplete="email" @bind="_email" @bind:event="oninput" />
+                    </div>
+                </div>
+                <p style="color:var(--muted);font-size:0.95rem">We need a phone or an email so @(_business?.TherapistName ?? "Lindsey") can reach you. It’s also how you’ll check out at the office.</p>
+            </section>
+        </div>
+
+        @* Summary Card *@
+        <aside aria-labelledby="sum-h" class="hh-card" style="flex:1 1 20rem;min-width:0;display:flex;flex-direction:column;gap:1rem">
+            <h2 id="sum-h" style="font-size:1.5rem">Your booking</h2>
+            <dl style="display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0.5rem 1.4rem">
+                <dt style="color:var(--muted)">Treatment</dt>
+                <dd style="font-weight:700">@SummaryTreatment</dd>
+                <dt style="color:var(--muted)">When</dt>
+                <dd style="font-weight:700">@SummaryWhen</dd>
+                <dt style="color:var(--muted)">With</dt>
+                <dd style="font-weight:700">@(_business?.TherapistName ?? "Lindsey")</dd>
+                <dt style="color:var(--muted)">Price</dt>
+                <dd style="font-weight:700">@SummaryPrice</dd>
+            </dl>
+
+            @if (!string.IsNullOrWhiteSpace(_errorMessage))
+            {
+                <div role="alert" class="hh-error">@_errorMessage</div>
+            }
+
+            <p style="color:var(--muted);font-size:0.95rem">Nothing to pay now. Payment is taken at your appointment.</p>
+            <button type="button"
+                    class="wbtn p full"
+                    disabled="@(!CanConfirm || _submitting)"
+                    @onclick="ConfirmBookingAsync">
+                @(_submitting ? "Confirming…" : "Confirm booking")
+            </button>
+        </aside>
+    </div>
+</div>
+
+@code {
+    private SeoPageDto? _seo;
+    private BusinessInfoDto? _business;
+    private IReadOnlyList<PublicServiceDto> _allServices = [];
+    private IReadOnlyList<short> _availableLengths = [30, 60, 90];
+
+    private short _selectedMinutes = 60;
+    private int _viewYear = 2026;
+    private int _viewMonth = 12;
+    private int _minYear = 2026;
+    private int _minMonth = 12;
+
+    private IReadOnlyList<MonthDayRow> _monthDays = [];
+    private DateOnly? _selectedDate;
+    private IReadOnlyList<DaySlotRow> _daySlots = [];
+    private DaySlotRow? _selectedSlot;
+    private int? _selectedServiceId;
+
+    private string _clientName = "";
+    private string _phone = "";
+    private string _email = "";
+    private string? _errorMessage;
+    private bool _submitting;
+    private string _clientIp = "unknown";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _clientIp = HttpContextAccessor.HttpContext?.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        _seo = await SiteContent.GetSeoPageAsync("Book");
+        _business = await SiteContent.GetBusinessInfoAsync();
+        _allServices = await MenuService.GetPublicMenuAsync();
+
+        var lengths = _allServices
+            .SelectMany(s => s.Options)
+            .Select(o => o.Minutes)
+            .Distinct()
+            .OrderBy(m => m)
+            .ToList();
+        if (lengths.Count > 0)
+        {
+            _availableLengths = lengths;
+            if (!lengths.Contains(_selectedMinutes))
+            {
+                _selectedMinutes = lengths[0];
+            }
+        }
+
+        var today = CentralClock.Today(TimeProvider);
+        _minYear = today.Year;
+        _minMonth = today.Month;
+        _viewYear = today.Year;
+        _viewMonth = today.Month;
+
+        await LoadMonthAndDefaultDayAsync();
+    }
+
+    private bool CanGoPrevMonth => _viewYear > _minYear || (_viewYear == _minYear && _viewMonth > _minMonth);
+
+    private int LeadingEmptyDays =>
+        _monthDays.Count > 0 ? (int)_monthDays[0].DayDate.DayOfWeek : 0;
+
+    private IReadOnlyList<PublicServiceDto> ServicesForLength(short minutes) =>
+        _allServices.Where(s => s.Options.Any(o => o.Minutes == minutes)).ToList();
+
+    private IEnumerable<string> ExcludedServiceNotes(short minutes)
+    {
+        foreach (var svc in _allServices.Where(s => s.Options.All(o => o.Minutes != minutes)))
+        {
+            var offered = svc.Options.Select(o => $"{o.Minutes}-minute").ToList();
+            string label = offered.Count == 1
+                ? offered[0]
+                : string.Join(" or ", offered);
+            yield return $"{svc.Name} is only offered as a {label} session.";
+        }
+    }
+
+    private async Task SelectLengthAsync(short minutes)
+    {
+        _selectedMinutes = minutes;
+        _selectedSlot = null;
+        _errorMessage = null;
+
+        if (_selectedServiceId.HasValue && ServicesForLength(minutes).All(s => s.ServiceId != _selectedServiceId.Value))
+        {
+            _selectedServiceId = null;
+        }
+
+        await LoadMonthAndDefaultDayAsync();
+    }
+
+    private async Task PrevMonthAsync()
+    {
+        if (!CanGoPrevMonth) return;
+        if (_viewMonth == 1) { _viewYear--; _viewMonth = 12; }
+        else { _viewMonth--; }
+        _selectedDate = null;
+        _selectedSlot = null;
+        _daySlots = [];
+        await LoadMonthAndDefaultDayAsync();
+    }
+
+    private async Task NextMonthAsync()
+    {
+        if (_viewMonth == 12) { _viewYear++; _viewMonth = 1; }
+        else { _viewMonth++; }
+        _selectedDate = null;
+        _selectedSlot = null;
+        _daySlots = [];
+        await LoadMonthAndDefaultDayAsync();
+    }
+
+    private async Task LoadMonthAndDefaultDayAsync()
+    {
+        _monthDays = await Availability.GetMonthDaysAsync((short)_viewYear, (byte)_viewMonth, _selectedMinutes);
+
+        if (_selectedDate is null || _monthDays.All(d => d.DayDate != _selectedDate || d.DayStatus is "Past" or "Closed" or "Full"))
+        {
+            var firstOpen = _monthDays.FirstOrDefault(d => d.DayStatus is "Open" or "Limited");
+            _selectedDate = firstOpen?.DayDate;
+        }
+
+        if (_selectedDate is DateOnly d)
+        {
+            _daySlots = await Availability.GetDaySlotsAsync(d, _selectedMinutes);
+        }
+        else
+        {
+            _daySlots = [];
+        }
+    }
+
+    private async Task SelectDateAsync(DateOnly date)
+    {
+        _selectedDate = date;
+        _selectedSlot = null;
+        _errorMessage = null;
+        _daySlots = await Availability.GetDaySlotsAsync(date, _selectedMinutes);
+    }
+
+    private string SummaryTreatment
+    {
+        get
+        {
+            var svc = _allServices.FirstOrDefault(s => s.ServiceId == _selectedServiceId);
+            return svc is null ? $"{_selectedMinutes} min (pick a treatment)" : $"{svc.Name}, {_selectedMinutes} min";
+        }
+    }
+
+    private string SummaryWhen =>
+        _selectedSlot is null
+            ? "Pick a day and time"
+            : $"{_selectedSlot.StartsAt:ddd, MMM d} at {_selectedSlot.StartsAt:h:mm tt}";
+
+    private string SummaryPrice
+    {
+        get
+        {
+            var opt = _allServices
+                .FirstOrDefault(s => s.ServiceId == _selectedServiceId)?
+                .Options.FirstOrDefault(o => o.Minutes == _selectedMinutes);
+            return opt is null ? "[PRICE]" : MenuService.FormatPrice(opt.PriceCents);
+        }
+    }
+
+    private bool CanConfirm =>
+        _selectedSlot is not null &&
+        _selectedServiceId.HasValue &&
+        !string.IsNullOrWhiteSpace(_clientName) &&
+        (BookingService.NormalizePhone(_phone) is not null || !string.IsNullOrWhiteSpace(_email));
+
+    private async Task ConfirmBookingAsync()
+    {
+        if (!CanConfirm || _selectedSlot is null || !_selectedServiceId.HasValue)
+        {
+            return;
+        }
+
+        _submitting = true;
+        _errorMessage = null;
+
+        bool allowUnpriced = Env.IsDevelopment() &&
+            string.Equals(Config["HH_ALLOW_UNPRICED"], "true", StringComparison.OrdinalIgnoreCase);
+
+        var outcome = await BookingService.CreateBookingAsync(
+            new CreateBookingInput(
+                _clientName,
+                _phone,
+                _email,
+                _selectedServiceId.Value,
+                _selectedMinutes,
+                _selectedSlot.StartsAt),
+            _clientIp,
+            allowUnpriced);
+
+        _submitting = false;
+
+        if (outcome.Succeeded && outcome.Token is not null)
+        {
+            Nav.NavigateTo($"/booked/{outcome.Token}");
+            return;
+        }
+
+        _errorMessage = outcome.UserMessage ?? "We couldn't complete your booking.";
+
+        if (outcome.Error is BookingSqlError.SlotTaken or BookingSqlError.SlotBlocked or BookingSqlError.SlotNotOffered)
+        {
+            _selectedSlot = null;
+            if (_selectedDate is DateOnly d)
+            {
+                _daySlots = await Availability.GetDaySlotsAsync(d, _selectedMinutes);
+            }
+        }
+        else if (outcome.Error is BookingSqlError.ServiceNotOffered)
+        {
+            MenuService.Invalidate();
+            _allServices = await MenuService.GetPublicMenuAsync();
+            _selectedServiceId = null;
+        }
+    }
+}

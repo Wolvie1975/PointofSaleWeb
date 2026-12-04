@@ -1,0 +1,225 @@
+@page "/staff/site/services"
+@rendermode InteractiveServer
+@inject SiteAdminService Admin
+@inject StaffCircuitSession CircuitSession
+@inject NavigationManager Nav
+
+<Seo Title="Staff · Services & prices · Healing Hideaway"
+     Description="Manage treatments, lengths, and prices."
+     Path="/staff/site/services"
+     Robots="noindex, nofollow" />
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem">
+    <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-right:auto">Services &amp; prices</h1>
+    <button type="button" class="wbtn p" @onclick="StartAdd">Add a treatment</button>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:1.5rem;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:1rem">
+        @foreach (var svc in _services)
+        {
+            <div class="hh-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.8rem">
+                <div style="flex:1;min-width:12rem">
+                    <div style="display:flex;align-items:center;gap:0.5rem">
+                        <strong>@svc.Name</strong>
+                        @if (!svc.IsVisible)
+                        {
+                            <span class="hh-badge unpaid">Hidden</span>
+                        }
+                    </div>
+                    <p style="color:var(--muted);font-size:0.9rem">@svc.Description</p>
+                    <p style="font-size:0.9rem;margin-top:0.25rem">
+                        30m: @(svc.PricesByMinutes.TryGetValue(30, out var p30) ? MenuService.FormatPrice(p30) : "—") ·
+                        60m: @(svc.PricesByMinutes.TryGetValue(60, out var p60) ? MenuService.FormatPrice(p60) : "—") ·
+                        90m: @(svc.PricesByMinutes.TryGetValue(90, out var p90) ? MenuService.FormatPrice(p90) : "—")
+                    </p>
+                </div>
+                <div style="display:flex;gap:0.4rem">
+                    @if (svc.IsVisible)
+                    {
+                        <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.7rem" aria-label="Move up" @onclick="() => MoveAsync(svc.ServiceId, -1)">↑</button>
+                        <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.7rem" aria-label="Move down" @onclick="() => MoveAsync(svc.ServiceId, 1)">↓</button>
+                    }
+                    <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.9rem" @onclick="() => StartEdit(svc)">Edit</button>
+                </div>
+            </div>
+        }
+
+        <div class="hh-card" style="display:flex;flex-direction:column;gap:0.45rem">
+            <h2 style="font-size:1.25rem">What clients see at each length</h2>
+            @foreach (short len in new short[] { 30, 60, 90 })
+            {
+                var names = _services.Where(s => s.IsVisible && s.PricesByMinutes.ContainsKey(len)).Select(s => s.Name).ToList();
+                if (names.Count == 0)
+                {
+                    <p class="hh-error">No treatment is offered at @len min, so @len min can’t be booked.</p>
+                }
+                else
+                {
+                    <p style="color:var(--muted)"><strong>@len min:</strong> @string.Join(", ", names)</p>
+                }
+            }
+        </div>
+    </div>
+
+    @if (_editing)
+    {
+        <section class="hh-card" style="display:flex;flex-direction:column;gap:0.9rem">
+            <h2 style="font-size:1.5rem">@(_editId.HasValue ? $"Edit {_editName}" : "Add a treatment")</h2>
+
+            <div style="display:flex;flex-direction:column;gap:0.35rem">
+                <label for="sv-name" style="font-weight:700">Name</label>
+                <input id="sv-name" class="inp" maxlength="40" @bind="_editName" />
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.35rem">
+                <div style="display:flex;justify-content:space-between">
+                    <label for="sv-desc" style="font-weight:700">Short description</label>
+                    <span style="color:var(--muted);font-size:0.85rem">@_editDesc.Length / 120</span>
+                </div>
+                <input id="sv-desc" class="inp" maxlength="120" @bind="_editDesc" @bind:event="oninput" />
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.5rem">
+                <span style="font-weight:700">Lengths and prices</span>
+                @foreach (short len in new short[] { 30, 60, 90 })
+                {
+                    bool offered = _offered[len];
+                    <div style="display:flex;align-items:center;gap:0.75rem">
+                        <label style="display:flex;align-items:center;gap:0.5rem;min-width:6rem;cursor:pointer">
+                            <input type="checkbox" checked="@offered" @onchange="e => ToggleLength(len, e.Value is true)" />
+                            <strong>@len min</strong>
+                        </label>
+                        @if (offered)
+                        {
+                            <input class="inp" inputmode="decimal" placeholder="Price ($)" value="@_priceText[len]" @oninput="e => _priceText[len] = e.Value?.ToString() ?? string.Empty" />
+                        }
+                        else
+                        {
+                            <span style="color:var(--muted);font-size:0.9rem">Not offered</span>
+                        }
+                    </div>
+                }
+            </div>
+
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer">
+                <input type="checkbox" @bind="_editVisible" />
+                <span>Show on the website and office screen</span>
+            </label>
+
+            @if (!string.IsNullOrWhiteSpace(_error))
+            {
+                <div role="alert" class="hh-error">@_error</div>
+            }
+            @if (!string.IsNullOrWhiteSpace(_savedMessage))
+            {
+                <p style="color:var(--paid-fg);font-weight:700">@_savedMessage</p>
+            }
+
+            <div style="display:flex;gap:0.6rem">
+                <button type="button" class="wbtn p" disabled="@(!IsFormValid || _saving)" @onclick="SaveAsync">
+                    Save @(string.IsNullOrWhiteSpace(_editName) ? "treatment" : _editName)
+                </button>
+                <button type="button" class="wbtn" @onclick="() => _editing = false">Cancel</button>
+            </div>
+            <p style="color:var(--muted);font-size:0.85rem">Price changes apply to new bookings. Upcoming bookings keep the price they were booked at.</p>
+        </section>
+    }
+</div>
+
+@code {
+    private IReadOnlyList<AdminServiceDto> _services = [];
+    private bool _editing;
+    private int? _editId;
+    private string _editName = "";
+    private string _editDesc = "";
+    private bool _editVisible = true;
+    private readonly Dictionary<short, bool> _offered = new() { [30] = false, [60] = true, [90] = false };
+    private readonly Dictionary<short, string> _priceText = new() { [30] = "", [60] = "", [90] = "" };
+    private string? _error;
+    private string? _savedMessage;
+    private bool _saving;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _services = await Admin.GetAllServicesAsync();
+    }
+
+    private void StartAdd()
+    {
+        _editing = true;
+        _editId = null;
+        _editName = "";
+        _editDesc = "";
+        _editVisible = true;
+        foreach (short len in new short[] { 30, 60, 90 })
+        {
+            _offered[len] = len == 60;
+            _priceText[len] = "";
+        }
+        _error = null;
+        _savedMessage = null;
+    }
+
+    private void StartEdit(AdminServiceDto svc)
+    {
+        _editing = true;
+        _editId = svc.ServiceId;
+        _editName = svc.Name;
+        _editDesc = svc.Description;
+        _editVisible = svc.IsVisible;
+        foreach (short len in new short[] { 30, 60, 90 })
+        {
+            _offered[len] = svc.PricesByMinutes.TryGetValue(len, out long? p);
+            _priceText[len] = p.HasValue ? (p.Value / 100.0m).ToString("0.00") : "";
+        }
+        _error = null;
+        _savedMessage = null;
+    }
+
+    private void ToggleLength(short len, bool on) => _offered[len] = on;
+
+    private bool IsFormValid =>
+        !string.IsNullOrWhiteSpace(_editName) &&
+        _offered.Values.Any(v => v) &&
+        _offered.Where(kv => kv.Value).All(kv => ParseCents(_priceText[kv.Key]) > 0);
+
+    private async Task SaveAsync()
+    {
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null) { Nav.NavigateTo("/staff/sign-in", forceLoad: true); return; }
+
+        var prices = new Dictionary<short, long>();
+        foreach (var (len, on) in _offered)
+        {
+            if (on) prices[len] = ParseCents(_priceText[len]);
+        }
+
+        _saving = true;
+        _error = await Admin.SaveServiceAsync(_editId, _editName, _editDesc, _editVisible, prices, session.StaffUserId);
+        _saving = false;
+
+        if (_error is null)
+        {
+            _savedMessage = "Saved. The site will use these within a minute.";
+            _services = await Admin.GetAllServicesAsync();
+        }
+    }
+
+    private async Task MoveAsync(int serviceId, int delta)
+    {
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null) { Nav.NavigateTo("/staff/sign-in", forceLoad: true); return; }
+
+        await Admin.MoveServiceAsync(serviceId, delta, session.StaffUserId);
+        _services = await Admin.GetAllServicesAsync();
+    }
+
+    private static long ParseCents(string text)
+    {
+        string cleaned = text.Trim().TrimStart('$');
+        return decimal.TryParse(cleaned, out decimal val) && val > 0
+            ? (long)Math.Round(val * 100m, MidpointRounding.AwayFromZero)
+            : 0;
+    }
+}

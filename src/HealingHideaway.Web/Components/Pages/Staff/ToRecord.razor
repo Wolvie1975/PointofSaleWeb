@@ -1,0 +1,88 @@
+@page "/staff/to-record"
+@rendermode InteractiveServer
+@inject StaffScheduleService StaffSchedule
+
+<Seo Title="Staff · To record · Healing Hideaway"
+     Description="Unpaid visits to record."
+     Path="/staff/to-record"
+     Robots="noindex, nofollow" />
+
+<h1 style="font-size:clamp(1.8rem,3vw,2.4rem)">To record</h1>
+
+@if (_today.Count == 0 && _earlier.Count == 0)
+{
+    <p class="hh-card" style="color:var(--muted)">All caught up — no unpaid visits to record.</p>
+}
+else
+{
+    @if (_today.Count > 0)
+    {
+        <section style="display:flex;flex-direction:column;gap:0.6rem">
+            <h2 style="font-size:1.35rem">Today</h2>
+            @foreach (var item in _today)
+            {
+                <div class="hh-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.8rem">
+                    <div style="flex:1;min-width:12rem">
+                        <a href="/staff/clients/@item.ClientId" style="color:var(--text);font-weight:700;text-decoration:none">@item.FullName</a><br />
+                        <span style="color:var(--muted);font-size:0.95rem">@item.ServiceName, @item.Minutes min · @item.StartsAt.ToString("h:mm tt")</span>
+                    </div>
+                    <span class="hh-badge unpaid">Unpaid</span>
+                    <button type="button" class="wbtn p" style="min-height:2.6rem;padding:0 1rem" @onclick="() => OpenPay(item)">Record payment</button>
+                </div>
+            }
+        </section>
+    }
+
+    @if (_earlier.Count > 0)
+    {
+        <section style="display:flex;flex-direction:column;gap:0.6rem">
+            <h2 style="font-size:1.35rem">Earlier</h2>
+            @foreach (var item in _earlier)
+            {
+                <div class="hh-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.8rem">
+                    <div style="flex:1;min-width:12rem">
+                        <a href="/staff/clients/@item.ClientId" style="color:var(--text);font-weight:700;text-decoration:none">@item.FullName</a><br />
+                        <span style="color:var(--muted);font-size:0.95rem">@item.ServiceName, @item.Minutes min · @item.StartsAt.ToString("ddd, MMM d · h:mm tt")</span>
+                    </div>
+                    <span class="hh-badge unpaid">Unpaid</span>
+                    <button type="button" class="wbtn p" style="min-height:2.6rem;padding:0 1rem" @onclick="() => OpenPay(item)">Record payment</button>
+                </div>
+            }
+        </section>
+    }
+}
+
+<RecordPaymentDialog Visible="@(_payBooking is not null)"
+                     Booking="@_payBooking"
+                     OnCancel="() => _payBooking = null"
+                     OnSaved="OnSavedAsync" />
+
+@code {
+    private IReadOnlyList<ToRecordRowDto> _today = [];
+    private IReadOnlyList<ToRecordRowDto> _earlier = [];
+    private StaffBookingDto? _payBooking;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        (_today, _earlier) = await StaffSchedule.GetToRecordAsync();
+    }
+
+    private void OpenPay(ToRecordRowDto r)
+    {
+        _payBooking = new StaffBookingDto(
+            r.BookingId, r.StartsAt, r.StartsAt.AddMinutes(r.Minutes), r.Minutes,
+            r.ServiceName, r.PriceCents, "Booked", "Web", r.ClientId, r.FullName,
+            r.PhoneDigits, r.Email, null, null, null, "Unpaid");
+    }
+
+    private async Task OnSavedAsync()
+    {
+        _payBooking = null;
+        await LoadAsync();
+    }
+}

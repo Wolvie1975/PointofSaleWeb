@@ -1,0 +1,48 @@
+@page "/staff/sign-in"
+@layout PublicLayout
+
+<Seo Title="Staff sign-in · Healing Hideaway"
+     Description="Staff sign-in for Healing Hideaway."
+     Path="/staff/sign-in"
+     Robots="noindex, nofollow" />
+
+<div style="max-width:28rem;margin:0 auto;padding:4rem 1.5rem;display:flex;flex-direction:column;gap:1.2rem">
+    <h1 style="font-size:2.4rem">Staff sign-in</h1>
+    <p style="color:var(--muted)">For Lindsey only. Client notes and payments are behind this sign-in.</p>
+
+    <button type="button" class="wbtn p full" disabled>Sign in with a passkey (Coming soon)</button>
+
+    <div style="display:flex;align-items:center;gap:0.8rem;color:var(--muted);font-size:0.95rem">
+        <span style="flex:1;height:1px;background:var(--border)"></span>or<span style="flex:1;height:1px;background:var(--border)"></span>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Error))
+    {
+        <div role="alert" class="hh-error">@Error</div>
+    }
+
+    <form method="post" action="/staff/sign-in" style="display:flex;flex-direction:column;gap:1rem">
+        <AntiforgeryToken />
+        @if (!string.IsNullOrWhiteSpace(ReturnUrl))
+        {
+            <input type="hidden" name="returnUrl" value="@ReturnUrl" />
+        }
+        <div style="display:flex;flex-direction:column;gap:0.4rem">
+            <label for="s-email" style="font-weight:700">Email</label>
+            <input id="s-email" name="email" class="inp" type="email" autocomplete="username" required />
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.4rem">
+            <label for="s-pass" style="font-weight:700">Password</label>
+            <input id="s-pass" name="password" class="inp" type="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="wbtn full">Sign in</button>
+    </form>
+
+    <p style="color:var(--muted);font-size:0.95rem">The kiosk PIN only works on the in-office screen.</p>
+    <a href="/" style="font-size:0.95rem">‹ Back to the website</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "error")] public string? Error { get; set; }
+    [SupplyParameterFromQuery(Name = "returnUrl")] public string? ReturnUrl { get; set; }
+}

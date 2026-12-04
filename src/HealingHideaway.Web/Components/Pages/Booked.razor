@@ -1,0 +1,77 @@
+@page "/booked/{Token}"
+@inject BookingService BookingService
+@inject SiteContentService SiteContent
+
+<Seo Title="@(_appt is null ? "This link has expired · Healing Hideaway" : "You're booked · Healing Hideaway")"
+     Description="Your massage appointment confirmation at Healing Hideaway."
+     Path="@($"/booked/{Token}")"
+     Robots="noindex, nofollow" />
+
+@if (_appt is null)
+{
+    <div class="hh-narrow" style="padding-top:4rem;padding-bottom:4rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.1rem">
+        <h1 style="font-size:2.2rem">This link has expired</h1>
+        <p style="color:var(--muted)">This booking link is no longer active or couldn’t be found.</p>
+        <a href="/" class="wbtn p">Back to home</a>
+    </div>
+}
+else
+{
+    <div style="max-width:40rem;margin:0 auto;padding:4rem 1.5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.2rem">
+        <p style="color:var(--accent);font-weight:700">✓ Confirmed</p>
+        <h1 style="font-size:clamp(2.4rem,5vw,3.4rem)">You’re booked</h1>
+        @if (!string.IsNullOrWhiteSpace(_appt.ContactDestination))
+        {
+            <p style="color:var(--muted)">We’ve sent the details to @_appt.ContactDestination.</p>
+        }
+
+        <dl class="hh-card" style="width:100%;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0.6rem 1.6rem;text-align:left">
+            <dt style="color:var(--muted)">Treatment</dt>
+            <dd style="font-weight:700">@_appt.ServiceName, @_appt.Minutes min</dd>
+            <dt style="color:var(--muted)">When</dt>
+            <dd style="font-weight:700">@_appt.StartsAt.ToString("dddd, MMMM d") at @_appt.StartsAt.ToString("h:mm tt")</dd>
+            <dt style="color:var(--muted)">Where</dt>
+            <dd style="font-weight:700">@(_business?.Address ?? "[ADDRESS]")</dd>
+            <dt style="color:var(--muted)">Price</dt>
+            <dd style="font-weight:700">@FormatPrice(_appt.PriceCents)</dd>
+        </dl>
+
+        <p style="color:var(--muted)">Payment is taken at your appointment. When you’re done, tap <strong style="color:var(--text)">Check out</strong> on the screen in the office.</p>
+
+        <div class="hh-desktop-only" style="display:flex;flex-wrap:wrap;gap:0.8rem;justify-content:center;margin-top:0.4rem">
+            <a href="/appointment/@Token" class="wbtn p">Add to calendar</a>
+            <a href="/" class="wbtn">Back to home</a>
+        </div>
+
+        <div class="hh-mobile-only" style="flex-direction:column;gap:0.7rem;width:100%;margin-top:0.4rem">
+            <a href="/appointment/@(Token).ics" class="wbtn p full">Apple Calendar or Outlook</a>
+            <a href="/appointment/@Token/google" class="wbtn full">Google Calendar</a>
+            <a href="/" class="wbtn full">Back to home</a>
+        </div>
+
+        <p style="color:var(--muted);font-size:0.95rem;margin-top:0.6rem">
+            Need to change or cancel? Call or text @(_business?.Phone ?? "[PHONE]").
+        </p>
+    </div>
+}
+
+@code {
+    [Parameter] public string Token { get; set; } = "";
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private PublicAppointmentDto? _appt;
+    private BusinessInfoDto? _business;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _appt = await BookingService.GetAppointmentByTokenAsync(Token);
+        if (_appt is null && HttpContext is not null)
+        {
+            HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;
+        }
+        _business = await SiteContent.GetBusinessInfoAsync();
+    }
+
+    private static string FormatPrice(long priceCents) =>
+        priceCents == 0 ? "[PRICE]" : MenuService.FormatPrice(priceCents);
+}

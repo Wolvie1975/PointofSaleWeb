@@ -1,0 +1,133 @@
+@page "/staff/site/about"
+@rendermode InteractiveServer
+@inject SiteAdminService Admin
+@inject ImageService Images
+@inject StaffCircuitSession CircuitSession
+@inject NavigationManager Nav
+
+<Seo Title="Staff · About & photos · Healing Hideaway"
+     Description="Edit home page text, bio, and photos."
+     Path="/staff/site/about"
+     Robots="noindex, nofollow" />
+
+<NavigationLock ConfirmExternalNavigation="@_dirty" OnBeforeInternalNavigation="OnBeforeNavigateAsync" />
+
+<h1 style="font-size:clamp(1.8rem,3vw,2.4rem)">About &amp; photos</h1>
+
+@if (_form is not null)
+{
+    <div class="hh-card" style="max-width:44rem;display:flex;flex-direction:column;gap:1rem">
+        <div style="display:flex;flex-direction:column;gap:0.35rem">
+            <label for="a-eyebrow" style="font-weight:700">Small line above heading</label>
+            <input id="a-eyebrow" class="inp" maxlength="60" value="@_form.Eyebrow" @oninput="e => Update(_form with { Eyebrow = e.Value?.ToString() ?? string.Empty })" />
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.35rem">
+            <label for="a-heading" style="font-weight:700">Heading</label>
+            <textarea id="a-heading" class="inp" style="height:4.5rem;padding-top:0.6rem" maxlength="60" value="@_form.Heading" @oninput="e => Update(_form with { Heading = e.Value?.ToString() ?? string.Empty })"></textarea>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.35rem">
+            <label for="a-intro" style="font-weight:700">Intro</label>
+            <textarea id="a-intro" class="inp" style="height:5rem;padding-top:0.6rem" maxlength="240" value="@_form.Intro" @oninput="e => Update(_form with { Intro = e.Value?.ToString() ?? string.Empty })"></textarea>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.4rem">
+            <label for="a-photo" style="font-weight:700">Lindsey’s photo (JPEG or PNG, ≥ 1200 px)</label>
+            <InputFile id="a-photo" OnChange="OnPhotoSelectedAsync" accept=".jpg,.jpeg,.png" />
+            @if (_form.PhotoImageId is Guid pid)
+            {
+                <img src="/images/@pid/400.webp" alt="@(_form.PhotoAlt ?? "Lindsey")" style="max-width:10rem;border-radius:1rem" />
+            }
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.35rem">
+            <label for="a-alt" style="font-weight:700">Photo description (required if photo is set)</label>
+            <input id="a-alt" class="inp" value="@_form.PhotoAlt" @oninput="e => Update(_form with { PhotoAlt = e.Value?.ToString() })" />
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.35rem">
+            <label for="a-bio" style="font-weight:700">Bio</label>
+            <textarea id="a-bio" class="inp" style="height:6rem;padding-top:0.6rem" maxlength="600" value="@_form.Bio" @oninput="e => Update(_form with { Bio = e.Value?.ToString() })"></textarea>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(_error))
+        {
+            <div role="alert" class="hh-error">@_error</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(_saved))
+        {
+            <p style="color:var(--paid-fg);font-weight:700">@_saved</p>
+        }
+
+        <div style="display:flex;gap:0.6rem">
+            <button type="button" class="wbtn p" disabled="@_saving" @onclick="SaveAsync">Save home page</button>
+            <button type="button" class="wbtn" @onclick="DiscardAsync">Discard changes</button>
+        </div>
+    </div>
+}
+
+@code {
+    private HomeEditDto? _form;
+    private bool _dirty;
+    private bool _saving;
+    private string? _error;
+    private string? _saved;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _form = await Admin.GetHomeEditAsync();
+    }
+
+    private void Update(HomeEditDto next)
+    {
+        _form = next;
+        _dirty = true;
+        _saved = null;
+    }
+
+    private async Task OnPhotoSelectedAsync(InputFileChangeEventArgs e)
+    {
+        if (_form is null) return;
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null) { Nav.NavigateTo("/staff/sign-in", forceLoad: true); return; }
+
+        await using var ms = new MemoryStream();
+        await e.File.OpenReadStream(ImageService.MaxUploadBytes).CopyToAsync(ms);
+        var res = await Images.UploadAsync(ms.ToArray(), "Portrait", session.StaffUserId);
+        if (!res.Succeeded)
+        {
+            _error = res.ErrorMessage;
+            return;
+        }
+        _error = null;
+        Update(_form with { PhotoImageId = res.ImageId });
+    }
+
+    private async Task DiscardAsync()
+    {
+        _form = await Admin.GetHomeEditAsync();
+        _dirty = false;
+        _error = null;
+        _saved = null;
+    }
+
+    private async Task SaveAsync()
+    {
+        if (_form is null) return;
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null) { Nav.NavigateTo("/staff/sign-in", forceLoad: true); return; }
+
+        _saving = true;
+        _error = await Admin.SaveHomeContentAsync(_form, session.StaffUserId);
+        _saving = false;
+        if (_error is null)
+        {
+            _dirty = false;
+            _saved = "Saved. The site will use these within a minute.";
+        }
+    }
+
+    private Task OnBeforeNavigateAsync(LocationChangingContext context)
+    {
+        if (_dirty) context.PreventNavigation();
+        return Task.CompletedTask;
+    }
+}

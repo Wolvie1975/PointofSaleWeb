@@ -1,0 +1,62 @@
+@page "/staff/clients"
+@rendermode InteractiveServer
+@inject StaffClientService ClientService
+
+<Seo Title="Staff · Clients · Healing Hideaway"
+     Description="Staff client directory."
+     Path="/staff/clients"
+     Robots="noindex, nofollow" />
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem">
+    <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-right:auto">Clients</h1>
+    <div style="flex:1 1 18rem;max-width:24rem">
+        <label for="cl-search" class="sr-only" style="position:absolute;left:-9999px">Search clients</label>
+        <input id="cl-search" class="inp" type="search" placeholder="Search name, phone, or email" value="@_query" @oninput="OnSearchInputAsync" />
+    </div>
+</div>
+
+@if (_clients.Count == 0)
+{
+    <p class="hh-card" style="color:var(--muted)">No matching clients.</p>
+}
+else
+{
+    <ul style="display:flex;flex-direction:column;gap:0.6rem">
+        @foreach (var c in _clients)
+        {
+            <li>
+                <a href="/staff/clients/@c.ClientId" class="hh-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem 1.2rem;text-decoration:none;color:var(--text)">
+                    <span style="flex:1;min-width:12rem">
+                        <strong style="font-size:1.1rem">@c.FullName</strong><br />
+                        <span style="color:var(--muted);font-size:0.95rem">@(c.PhoneDigits ?? c.Email ?? "")</span>
+                    </span>
+                    <span style="color:var(--muted);font-size:0.95rem">@c.BookingCount visit@(c.BookingCount == 1 ? "" : "s") · @c.NoteCount note@(c.NoteCount == 1 ? "" : "s")</span>
+                    @if (c.UnpaidCount > 0)
+                    {
+                        <span class="hh-badge unpaid">@c.UnpaidCount unpaid</span>
+                    }
+                    @if (c.NextVisit is DateTimeOffset next)
+                    {
+                        <span style="color:var(--accent);font-size:0.95rem">Next: @next.ToString("MMM d")</span>
+                    }
+                </a>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private string _query = "";
+    private IReadOnlyList<ClientSummaryDto> _clients = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _clients = await ClientService.SearchClientsAsync(null);
+    }
+
+    private async Task OnSearchInputAsync(ChangeEventArgs e)
+    {
+        _query = e.Value?.ToString() ?? "";
+        _clients = await ClientService.SearchClientsAsync(_query);
+    }
+}

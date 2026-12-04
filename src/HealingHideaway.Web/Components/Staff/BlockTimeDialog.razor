@@ -1,0 +1,178 @@
+@inject StaffScheduleService StaffSchedule
+@inject StaffCircuitSession CircuitSession
+@inject NavigationManager Nav
+
+@if (Visible)
+{
+    <div class="hh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bt-title">
+        <div class="hh-modal">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
+                <h2 id="bt-title" style="font-size:1.6rem">Block time · @Date.ToString("ddd, MMM d")</h2>
+                <button type="button" class="wbtn" style="min-height:2.5rem;padding:0 0.9rem" @onclick="OnCancel">Cancel</button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem">
+                <button type="button" class="ch @(!_allDay ? "on" : "")" @onclick="() => SetAllDayAsync(false)">
+                    @(!_allDay ? "✓ Part of the day" : "Part of the day")
+                </button>
+                <button type="button" class="ch @(_allDay ? "on" : "")" @onclick="() => SetAllDayAsync(true)">
+                    @(_allDay ? "✓ All day" : "All day")
+                </button>
+            </div>
+
+            @if (!_allDay)
+            {
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem">
+                    <div style="display:flex;flex-direction:column;gap:0.35rem">
+                        <label for="bt-from" style="font-weight:700">From</label>
+                        <select id="bt-from" class="inp" value="@_fromTime.ToString("HH:mm")" @onchange="OnFromChanged">
+                            @foreach (var t in TimeOptions)
+                            {
+                                <option value="@t.ToString("HH:mm")">@t.ToString("h:mm tt")</option>
+                            }
+                        </select>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:0.35rem">
+                        <label for="bt-until" style="font-weight:700">Until</label>
+                        <select id="bt-until" class="inp" value="@_untilTime.ToString("HH:mm")" @onchange="OnUntilChanged">
+                            @foreach (var t in TimeOptions.Where(x => x > _fromTime))
+                            {
+                                <option value="@t.ToString("HH:mm")">@t.ToString("h:mm tt")</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            }
+
+            <div style="display:flex;flex-direction:column;gap:0.45rem">
+                <span style="font-weight:700">Reason (private)</span>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem">
+                    @foreach (var r in new[] { "Personal", "Break", "Errand", "Admin" })
+                    {
+                        bool on = _reason == r;
+                        <button type="button" class="ch @(on ? "on" : "")" @onclick="() => _reason = r">
+                            @(on ? $"✓ {r}" : r)
+                        </button>
+                    }
+                </div>
+            </div>
+
+            @foreach (var warning in _overlaps)
+            {
+                <div role="alert" class="hh-error">@warning</div>
+            }
+
+            <button type="button" class="wbtn p full" disabled="@(_saving || (!_allDay && _untilTime <= _fromTime))" @onclick="SaveAsync">
+                @(_saving ? "Saving…" : SaveLabel)
+            </button>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Visible { get; set; }
+    [Parameter] public DateOnly Date { get; set; }
+    [Parameter] public EventCallback OnSaved { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private bool _allDay;
+    private TimeOnly _fromTime = new(13, 0);
+    private TimeOnly _untilTime = new(14, 0);
+    private string _reason = "Personal";
+    private IReadOnlyList<string> _overlaps = [];
+    private bool _saving;
+    private DateOnly? _loadedDate;
+
+    private static readonly IReadOnlyList<TimeOnly> TimeOptions = Enumerable.Range(0, 28)
+        .Select(i => new TimeOnly(8, 0).AddMinutes(i * 30))
+        .ToList();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Visible && _loadedDate != Date)
+        {
+            _loadedDate = Date;
+            _allDay = false;
+            _fromTime = new(13, 0);
+            _untilTime = new(14, 0);
+            _reason = "Personal";
+            await RefreshOverlapsAsync();
+        }
+        else if (!Visible)
+        {
+            _loadedDate = null;
+        }
+    }
+
+    private string SaveLabel => _allDay
+        ? "Block the whole day"
+        : $"Block {_fromTime:h:mm tt} – {_untilTime:h:mm tt}";
+
+    private (DateTimeOffset StartsAt, DateTimeOffset EndsAt) ComputeRange()
+    {
+        if (_allDay)
+        {
+            var s = Date.ToDateTime(TimeOnly.MinValue);
+            var e = Date.AddDays(1).ToDateTime(TimeOnly.MinValue);
+            return (
+                new DateTimeOffset(s, CentralClock.TimeZone.GetUtcOffset(s)),
+                new DateTimeOffset(e, CentralClock.TimeZone.GetUtcOffset(e)));
+        }
+
+        var sl = Date.ToDateTime(_fromTime);
+        var el = Date.ToDateTime(_untilTime);
+        return (
+            new DateTimeOffset(sl, CentralClock.TimeZone.GetUtcOffset(sl)),
+            new DateTimeOffset(el, CentralClock.TimeZone.GetUtcOffset(el)));
+    }
+
+    private async Task SetAllDayAsync(bool allDay)
+    {
+        _allDay = allDay;
+        await RefreshOverlapsAsync();
+    }
+
+    private async Task OnFromChanged(ChangeEventArgs e)
+    {
+        if (TimeOnly.TryParse(e.Value?.ToString(), out var t))
+        {
+            _fromTime = t;
+            if (_untilTime <= _fromTime)
+            {
+                _untilTime = _fromTime.AddMinutes(30);
+            }
+            await RefreshOverlapsAsync();
+        }
+    }
+
+    private async Task OnUntilChanged(ChangeEventArgs e)
+    {
+        if (TimeOnly.TryParse(e.Value?.ToString(), out var t))
+        {
+            _untilTime = t;
+            await RefreshOverlapsAsync();
+        }
+    }
+
+    private async Task RefreshOverlapsAsync()
+    {
+        var (startsAt, endsAt) = ComputeRange();
+        _overlaps = await StaffSchedule.FindOverlappingBookingsAsync(startsAt, endsAt);
+    }
+
+    private async Task SaveAsync()
+    {
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null)
+        {
+            Nav.NavigateTo("/staff/sign-in", forceLoad: true);
+            return;
+        }
+
+        _saving = true;
+        var (startsAt, endsAt) = ComputeRange();
+        await StaffSchedule.AddTimeBlockAsync(startsAt, endsAt, _allDay, _reason, null, session.StaffUserId);
+        _saving = false;
+        await OnSaved.InvokeAsync();
+    }
+}

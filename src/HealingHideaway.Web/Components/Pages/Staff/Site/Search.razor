@@ -1,0 +1,173 @@
+@page "/staff/site/search"
+@rendermode InteractiveServer
+@inject SiteAdminService Admin
+@inject SiteContentService SiteContent
+@inject StaffCircuitSession CircuitSession
+@inject NavigationManager Nav
+
+<Seo Title="Staff · Search & Google · Healing Hideaway"
+     Description="Manage search listing and Google tag."
+     Path="/staff/site/search"
+     Robots="noindex, nofollow" />
+
+<h1 style="font-size:clamp(1.8rem,3vw,2.4rem)">Search &amp; Google</h1>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:1.5rem;align-items:start">
+    <section class="hh-card" style="display:flex;flex-direction:column;gap:0.9rem">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2 style="font-size:1.5rem">Search listing</h2>
+            <span class="hh-badge paid">Always on</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem">
+            <button type="button" class="ch @(_seoPage == "Home" ? "on" : "")" @onclick='() => LoadSeoAsync("Home")'>
+                @(_seoPage == "Home" ? "✓ Home" : "Home")
+            </button>
+            <button type="button" class="ch @(_seoPage == "Book" ? "on" : "")" @onclick='() => LoadSeoAsync("Book")'>
+                @(_seoPage == "Book" ? "✓ Book" : "Book")
+            </button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.35rem">
+            <div style="display:flex;justify-content:space-between">
+                <label for="seo-title" style="font-weight:700">Page title</label>
+                <span style="color:var(--muted);font-size:0.85rem">@_seoTitle.Length / 60</span>
+            </div>
+            <input id="seo-title" class="inp" maxlength="60" @bind="_seoTitle" @bind:event="oninput" />
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.35rem">
+            <div style="display:flex;justify-content:space-between">
+                <label for="seo-desc" style="font-weight:700">Description</label>
+                <span style="color:var(--muted);font-size:0.85rem">@_seoDesc.Length / 160</span>
+            </div>
+            <textarea id="seo-desc" class="inp" style="height:5rem;padding-top:0.6rem" maxlength="160" @bind="_seoDesc" @bind:event="oninput"></textarea>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(_seoError))
+        {
+            <div role="alert" class="hh-error">@_seoError</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(_seoSaved))
+        {
+            <p style="color:var(--paid-fg);font-weight:700">@_seoSaved</p>
+        }
+
+        <button type="button" class="wbtn p" @onclick="SaveSeoAsync">Save search listing</button>
+    </section>
+
+    <section class="hh-card" style="display:flex;flex-direction:column;gap:0.9rem">
+        <h2 style="font-size:1.5rem">Google tag</h2>
+
+        <div style="display:flex;flex-direction:column;gap:0.35rem">
+            <label for="g-ga4" style="font-weight:700">Google Analytics ID (G-…)</label>
+            <div style="display:flex;gap:0.5rem">
+                <input id="g-ga4" class="inp" placeholder="G-XXXXXXXXXX" value="@_ga4Id" @oninput="OnGa4Input" />
+                <button type="button" class="wbtn" @onclick='() => { _ga4Id = ""; _extractedId = null; }'>Clear</button>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(_extractedId))
+            {
+                <div class="hh-error" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+                    <span>That looks like the whole snippet. Paste just the ID.</span>
+                    <button type="button" class="wbtn" style="min-height:2.2rem;padding:0 0.7rem" @onclick="UseExtractedId">Use @_extractedId</button>
+                </div>
+            }
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.35rem">
+            <label for="g-ads" style="font-weight:700">Google Ads ID (AW-…, optional)</label>
+            <div style="display:flex;gap:0.5rem">
+                <input id="g-ads" class="inp" placeholder="AW-123456789" @bind="_adsId" />
+                <button type="button" class="wbtn" @onclick='() => _adsId = ""'>Clear</button>
+            </div>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer">
+            <input type="checkbox" @bind="_askConsent" />
+            <span>Ask visitors before measuring</span>
+        </label>
+
+        @if (!string.IsNullOrWhiteSpace(_tagError))
+        {
+            <div role="alert" class="hh-error">@_tagError</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(_tagSaved))
+        {
+            <p style="color:var(--paid-fg);font-weight:700">@_tagSaved</p>
+        }
+
+        <button type="button" class="wbtn p" @onclick="SaveTagAsync">Save Google settings</button>
+        <p style="color:var(--muted);font-size:0.85rem">The Google tag only loads on Home and Book, never on staff or appointment pages.</p>
+    </section>
+</div>
+
+@code {
+    private string _seoPage = "Home";
+    private string _seoTitle = "";
+    private string _seoDesc = "";
+    private string? _seoError;
+    private string? _seoSaved;
+
+    private string _ga4Id = "";
+    private string _adsId = "";
+    private string _verification = "";
+    private bool _askConsent = true;
+    private string? _extractedId;
+    private string? _tagError;
+    private string? _tagSaved;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadSeoAsync("Home");
+        var s = await SiteContent.GetSiteSettingsAsync();
+        _ga4Id = s.GoogleTagId ?? "";
+        _adsId = s.GoogleAdsId ?? "";
+        _verification = s.SiteVerification ?? "";
+        _askConsent = s.AskConsent;
+    }
+
+    private async Task LoadSeoAsync(string page)
+    {
+        _seoPage = page;
+        _seoError = null;
+        _seoSaved = null;
+        var seo = await SiteContent.GetSeoPageAsync(page);
+        _seoTitle = seo.Title;
+        _seoDesc = seo.Description;
+    }
+
+    private async Task SaveSeoAsync()
+    {
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null) { Nav.NavigateTo("/staff/sign-in", forceLoad: true); return; }
+
+        _seoError = await Admin.SaveSeoPageAsync(_seoPage, _seoTitle, _seoDesc, session.StaffUserId);
+        if (_seoError is null) _seoSaved = "Saved. The site will use these within a minute.";
+    }
+
+    private void OnGa4Input(ChangeEventArgs e)
+    {
+        _ga4Id = e.Value?.ToString() ?? "";
+        _extractedId = (_ga4Id.Contains('<') || _ga4Id.Contains("gtag(", StringComparison.OrdinalIgnoreCase))
+            ? SiteAdminService.TryExtractMeasurementId(_ga4Id)
+            : null;
+    }
+
+    private void UseExtractedId()
+    {
+        if (_extractedId is not null)
+        {
+            _ga4Id = _extractedId;
+            _extractedId = null;
+        }
+    }
+
+    private async Task SaveTagAsync()
+    {
+        var session = await CircuitSession.RequireValidSessionAsync();
+        if (session is null) { Nav.NavigateTo("/staff/sign-in", forceLoad: true); return; }
+
+        _tagError = await Admin.SaveSiteSettingsAsync(_ga4Id, _adsId, _verification, _askConsent, session.StaffUserId);
+        if (_tagError is null) _tagSaved = "Saved. The site will use these within a minute.";
+    }
+}

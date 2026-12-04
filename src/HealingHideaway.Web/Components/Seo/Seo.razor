@@ -1,0 +1,47 @@
+@inject IConfiguration Config
+
+<PageTitle>@Title</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="@Description" />
+    <meta name="robots" content="@Robots" />
+    @if (!string.IsNullOrWhiteSpace(CanonicalUrl))
+    {
+        <link rel="canonical" href="@CanonicalUrl" />
+        <meta property="og:url" content="@CanonicalUrl" />
+    }
+    <meta property="og:title" content="@Title" />
+    <meta property="og:description" content="@Description" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="@ResolvedOgImage" />
+    <meta name="twitter:card" content="summary_large_image" />
+    @if (!string.IsNullOrWhiteSpace(JsonLd))
+    {
+        <script type="application/ld+json">@((MarkupString)JsonLd)</script>
+    }
+</HeadContent>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Description { get; set; } = "";
+    [Parameter] public string Path { get; set; } = "/";
+    [Parameter] public string Robots { get; set; } = "index, follow";
+    [Parameter] public string? OgImagePath { get; set; }
+    [Parameter] public string? JsonLd { get; set; }
+
+    private string BaseUrl => (Config["PublicSiteUrl"] ?? "").TrimEnd('/');
+
+    private string? CanonicalUrl =>
+        string.IsNullOrWhiteSpace(BaseUrl)
+            ? null
+            : $"{BaseUrl}{(Path.StartsWith('/') ? Path : "/" + Path)}";
+
+    private string ResolvedOgImage
+    {
+        get
+        {
+            string imgPath = string.IsNullOrWhiteSpace(OgImagePath) ? "/og-placeholder.jpg" : OgImagePath;
+            return string.IsNullOrWhiteSpace(BaseUrl) ? imgPath : $"{BaseUrl}{imgPath}";
+        }
+    }
+}

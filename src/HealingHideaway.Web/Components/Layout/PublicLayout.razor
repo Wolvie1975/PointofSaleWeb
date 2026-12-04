@@ -1,0 +1,76 @@
+@inherits LayoutComponentBase
+@inject SiteContentService SiteContent
+@inject NavigationManager Nav
+
+<div style="min-height:100dvh;display:flex;flex-direction:column">
+    <header class="hh-header">
+        <div class="hh-header-inner">
+            <a href="/" class="hh-brand">@(_business?.BusinessName ?? "Healing Hideaway")</a>
+            <nav class="hh-nav hh-desktop-only" aria-label="Main">
+                <a href="/#services">Services</a>
+                <a href="/#visit">Hours &amp; location</a>
+                <a href="/#lindsey">About @(_business?.TherapistName ?? "Lindsey")</a>
+                <a href="/book" class="wbtn p">Book a massage</a>
+            </nav>
+            <div class="hh-mobile-only" style="gap:0.6rem;align-items:center">
+                <a href="/book" class="wbtn p" style="min-height:2.75rem;padding:0 1rem">Book</a>
+                <a href="/#services" class="wbtn" style="min-height:2.75rem;padding:0 0.9rem">Menu</a>
+            </div>
+        </div>
+    </header>
+
+    <main style="flex:1">
+        @Body
+    </main>
+
+    @if (ShouldLoadTag && _settings?.AskConsent == true)
+    {
+        <div id="hh-consent-banner" hidden style="position:fixed;bottom:1rem;left:1rem;right:1rem;max-width:36rem;margin:0 auto;background:var(--surface-2);border:1px solid var(--border-strong);border-radius:var(--radius-card);padding:1rem 1.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.8rem;z-index:80">
+            <p style="flex:1 1 16rem;color:var(--muted);font-size:0.95rem">We’d like to measure visits to improve the site. No ads, no personal details.</p>
+            <div style="display:flex;gap:0.5rem">
+                <button id="hh-consent-allow" type="button" class="wbtn p" style="min-height:2.5rem;padding:0 1rem">Allow</button>
+                <button id="hh-consent-deny" type="button" class="wbtn" style="min-height:2.5rem;padding:0 1rem">No thanks</button>
+            </div>
+        </div>
+    }
+
+    <footer class="hh-footer">
+        <div class="hh-footer-inner">
+            <span style="font-family:var(--font-serif);font-size:1.2rem;color:var(--text)">@(_business?.BusinessName ?? "Healing Hideaway")</span>
+            <span style="margin-right:auto">@(_business?.Address ?? "[ADDRESS]") · @(_business?.Phone ?? "[PHONE]")</span>
+            @if (ShouldLoadTag && _settings?.AskConsent == true)
+            {
+                <a id="hh-privacy-choices" href="#">Privacy choices</a>
+            }
+            <a href="/staff/sign-in">Staff sign-in</a>
+        </div>
+    </footer>
+</div>
+
+@if (ShouldLoadTag && !string.IsNullOrWhiteSpace(_settings?.GoogleTagId))
+{
+    <script src="/gtag-init.js" data-id="@_settings.GoogleTagId"></script>
+    <script async src="@($"https://www.googletagmanager.com/gtag/js?id={_settings.GoogleTagId}")"></script>
+    <script src="/gtag-consent.js"></script>
+}
+
+@code {
+    private BusinessInfoDto? _business;
+    private SiteSettingsDto? _settings;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _business = await SiteContent.GetBusinessInfoAsync();
+        _settings = await SiteContent.GetSiteSettingsAsync();
+    }
+
+    private bool ShouldLoadTag
+    {
+        get
+        {
+            var rel = "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('?')[0].TrimEnd('/');
+            return (rel == "/" || string.Equals(rel, "/book", StringComparison.OrdinalIgnoreCase))
+                && !string.IsNullOrWhiteSpace(_settings?.GoogleTagId);
+        }
+    }
+}
