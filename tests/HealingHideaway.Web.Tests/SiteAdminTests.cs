@@ -86,17 +86,20 @@ public sealed class SiteAdminTests : IAsyncLifetime
         var menu = scope.ServiceProvider.GetRequiredService<MenuService>();
         var bookings = scope.ServiceProvider.GetRequiredService<BookingService>();
 
-        // 1. Initial readiness: Hours + Home page text = 2 of 6
+        // 1. Initial readiness: Services, Hours, Home page text, Policies = 4 of 6
         var status = await admin.GetStatusAsync();
         Assert.Equal(6, status.TotalCount);
-        Assert.True(status.ReadyCount >= 2);
+        Assert.True(status.ReadyCount >= 4);
+
+        var massage = (await menu.GetPublicMenuAsync()).First(s => s.Name == "Massage");
+        int massageId = massage.ServiceId;
 
         // 2. Price validation: rejects $0
-        var invalidErr = await admin.SaveServiceAsync(1, "Swedish", "Desc", true, new Dictionary<short, long> { [60] = 0 }, staffId);
+        var invalidErr = await admin.SaveServiceAsync(massageId, "Massage", "Desc", true, new Dictionary<short, long> { [60] = 0 }, staffId);
         Assert.NotNull(invalidErr);
 
         // 3. Price update + booking snapshot preservation
-        var okErr = await admin.SaveServiceAsync(1, "Swedish", "Relaxing strokes", true, new Dictionary<short, long> { [30] = 5500, [60] = 9500, [90] = 13500 }, staffId);
+        var okErr = await admin.SaveServiceAsync(massageId, "Massage", "Tailored therapeutic massage.", true, new Dictionary<short, long> { [30] = 4500, [60] = 7500, [90] = 10000 }, staffId);
         Assert.Null(okErr);
 
         var futureMonday = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(28));
@@ -104,30 +107,30 @@ public sealed class SiteAdminTests : IAsyncLifetime
         var slot = TestDatabaseFixture.Central(futureMonday.Year, futureMonday.Month, futureMonday.Day, 10, 0);
 
         var booked = await bookings.CreateBookingAsync(
-            new CreateBookingInput("Snapshot Client", "5558887777", null, 1, 60, slot),
+            new CreateBookingInput("Snapshot Client", "5558887777", "snapshot@example.com", massageId, 60, slot),
             "127.0.0.1",
             allowUnpriced: false);
         Assert.True(booked.Succeeded);
 
-        // Wait 20ms and update price + hide service; booking snapshot must keep $95.00 and "Swedish"
+        // Wait 20ms and update price + hide service; booking snapshot must keep $75.00 and "Massage"
         await Task.Delay(20);
-        await admin.SaveServiceAsync(1, "Swedish Renamed", "Relaxing strokes", false, new Dictionary<short, long> { [60] = 10500 }, staffId);
+        await admin.SaveServiceAsync(massageId, "Massage Renamed", "Tailored therapeutic massage.", false, new Dictionary<short, long> { [60] = 10500 }, staffId);
 
         var publicMenu = await menu.GetPublicMenuAsync();
-        Assert.DoesNotContain(publicMenu, s => s.ServiceId == 1);
+        Assert.DoesNotContain(publicMenu, s => s.ServiceId == massageId);
 
         await using (var db = _dbFixture.CreateDbContext())
         {
             var b = await db.Bookings.AsNoTracking().SingleAsync(x => x.BookingId == booked.BookingIdFromTokenOrDb(db));
-            Assert.Equal("Swedish", b.ServiceName);
-            Assert.Equal(9500, b.PriceCents);
+            Assert.Equal("Massage", b.ServiceName);
+            Assert.Equal(7500, b.PriceCents);
 
-            var priceHistoryCount = await db.VPriceHistories.CountAsync(p => p.ServiceId == 1 && p.Minutes == 60);
+            var priceHistoryCount = await db.VPriceHistories.CountAsync(p => p.ServiceId == massageId && p.Minutes == 60);
             Assert.True(priceHistoryCount >= 2);
         }
 
-        // Restore visibility for other tests
-        await admin.SaveServiceAsync(1, "Swedish", "Long, flowing strokes to relax the whole body.", true, new Dictionary<short, long> { [30] = 5500, [60] = 9500, [90] = 13500 }, staffId);
+        // Restore visibility & prices for other tests
+        await admin.SaveServiceAsync(massageId, "Massage", "Tailored therapeutic massage, from spot-specific work to full-body relaxation.", true, new Dictionary<short, long> { [30] = 4500, [60] = 7500, [90] = 10000 }, staffId);
 
         // 4. Plain-text XSS safety: <script> in home eyebrow renders literally encoded
         var homeEdit = await admin.GetHomeEditAsync();

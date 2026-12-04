@@ -118,9 +118,9 @@ public sealed class BookingService(
             return new BookingOutcome(false, null, null, "Please enter your name.");
         }
 
-        if (phoneDigits is null && email is null)
+        if (phoneDigits is null || email is null || !email.Contains('@'))
         {
-            return new BookingOutcome(false, null, BookingSqlError.ContactRequired, "Please enter a phone number or an email address.");
+            return new BookingOutcome(false, null, BookingSqlError.ContactRequired, "Please enter both a valid phone number and email address.");
         }
 
         byte[] rawBytes = RandomNumberGenerator.GetBytes(32);

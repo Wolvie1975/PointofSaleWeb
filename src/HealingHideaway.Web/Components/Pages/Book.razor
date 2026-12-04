@@ -198,7 +198,7 @@
                         <input id="w-email" class="inp" type="email" autocomplete="email" @bind="_email" @bind:event="oninput" />
                     </div>
                 </div>
-                <p style="color:var(--muted);font-size:0.95rem">We need a phone or an email so @(_business?.TherapistName ?? "Lindsey") can reach you. It’s also how you’ll check out at the office.</p>
+                <p style="color:var(--muted);font-size:0.95rem">We need your phone and email so @(_business?.TherapistName ?? "Lindsey") can reach you. It’s also how you’ll check out at the office.</p>
             </section>
         </div>
 
@@ -222,6 +222,10 @@
             }
 
             <p style="color:var(--muted);font-size:0.95rem">Nothing to pay now. Payment is taken at your appointment.</p>
+            @if (!string.IsNullOrWhiteSpace(_business?.CancellationPolicy))
+            {
+                <p style="color:var(--muted);font-size:0.9rem">@_business.CancellationPolicy</p>
+            }
             <button type="button"
                     class="wbtn p full"
                     disabled="@(!CanConfirm || _submitting)"
@@ -400,7 +404,9 @@
         _selectedSlot is not null &&
         _selectedServiceId.HasValue &&
         !string.IsNullOrWhiteSpace(_clientName) &&
-        (BookingService.NormalizePhone(_phone) is not null || !string.IsNullOrWhiteSpace(_email));
+        BookingService.NormalizePhone(_phone) is not null &&
+        !string.IsNullOrWhiteSpace(_email) &&
+        _email.Contains('@');
 
     private async Task ConfirmBookingAsync()
     {

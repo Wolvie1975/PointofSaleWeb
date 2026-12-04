@@ -61,8 +61,6 @@ public sealed class TestDatabaseFixture : IAsyncLifetime
             DELETE FROM hh.time_block;
             DELETE FROM hh.client_note;
             DELETE FROM hh.client;
-            UPDATE hh.service SET is_visible = 1;
-            UPDATE hh.service_option SET price_cents = NULL;
             """;
 
         await using var cmd = new SqlCommand(sql, conn);

@@ -157,6 +157,8 @@ public sealed class PublicSiteTests : IAsyncLifetime
     {
         using var scope = _factory.Services.CreateScope();
         var bookings = scope.ServiceProvider.GetRequiredService<BookingService>();
+        var menu = scope.ServiceProvider.GetRequiredService<MenuService>();
+        int massageId = (await menu.GetPublicMenuAsync()).First(s => s.Name == "Massage").ServiceId;
 
         var futureMonday = DateTime.UtcNow.Date.AddDays(14);
         while (futureMonday.DayOfWeek != DayOfWeek.Monday)
@@ -166,9 +168,9 @@ public sealed class PublicSiteTests : IAsyncLifetime
 
         var slot = TestDatabaseFixture.Central(futureMonday.Year, futureMonday.Month, futureMonday.Day, 10, 0);
         var outcome = await bookings.CreateBookingAsync(
-            new CreateBookingInput("Secret Client Name", "5559998888", "secret@example.com", 1, 60, slot),
+            new CreateBookingInput("Secret Client Name", "5559998888", "secret@example.com", massageId, 60, slot),
             "127.0.0.1",
-            allowUnpriced: true);
+            allowUnpriced: false);
 
         Assert.True(outcome.Succeeded);
         string token = outcome.Token!;
