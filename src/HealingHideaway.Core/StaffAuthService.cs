@@ -65,6 +65,32 @@ public sealed class StaffAuthService(
 
         cache.Remove(rlKey);
 
+        return await CreateSessionAsync(db, user, ct);
+    }
+
+    public async Task<SignInResult> SignInDevAsync(CancellationToken ct = default)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync(ct);
+        var user = await db.StaffUsers
+            .FirstOrDefaultAsync(u => u.DisabledAt == null, ct);
+
+        if (user is null)
+        {
+            user = new StaffUser
+            {
+                Email = "lindsey@dev.local",
+                DisplayName = "Lindsey",
+                PasswordHash = HashPassword(Base64UrlEncode(RandomNumberGenerator.GetBytes(32))),
+            };
+            db.StaffUsers.Add(user);
+            await db.SaveChangesAsync(ct);
+        }
+
+        return await CreateSessionAsync(db, user, ct);
+    }
+
+    private async Task<SignInResult> CreateSessionAsync(HhDbContext db, StaffUser user, CancellationToken ct)
+    {
         string sessionKey = Base64UrlEncode(RandomNumberGenerator.GetBytes(32));
         byte[] sessionHash = HashKey(sessionKey);
         var now = CentralClock.Now(timeProvider);

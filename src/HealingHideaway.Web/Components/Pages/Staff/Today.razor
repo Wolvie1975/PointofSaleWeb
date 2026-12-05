@@ -8,57 +8,57 @@
      Path="/staff"
      Robots="noindex, nofollow" />
 
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.8rem">
-    <div style="flex:1;min-width:14rem">
-        <h1 style="font-size:clamp(1.8rem,3vw,2.4rem)">@_date.ToString("dddd, MMMM d")</h1>
+<div class="hh-row">
+    <div class="hh-flex-1">
+        <h1 class="hh-h1-md">@_date.ToString("dddd, MMMM d")</h1>
         @if (_day is not null)
         {
             int unpaid = _day.Bookings.Count(b => b.PaymentState == "Unpaid");
-            <p style="color:var(--muted)">@_day.Bookings.Count appointment@(_day.Bookings.Count == 1 ? "" : "s") · @unpaid to mark paid</p>
+            <p class="hh-muted">@_day.Bookings.Count appointment@(_day.Bookings.Count == 1 ? "" : "s") · @unpaid to mark paid</p>
         }
     </div>
-    <div style="display:flex;gap:0.5rem">
-        <button type="button" class="wbtn" style="min-height:2.75rem;padding:0 0.9rem" aria-label="Previous day" @onclick="() => LoadAsync(_date.AddDays(-1))">‹</button>
-        <button type="button" class="wbtn" style="min-height:2.75rem;padding:0 1rem" @onclick="() => LoadAsync(CentralClock.Today(TimeProvider))">Today</button>
-        <button type="button" class="wbtn" style="min-height:2.75rem;padding:0 0.9rem" aria-label="Next day" @onclick="() => LoadAsync(_date.AddDays(1))">›</button>
+    <div class="hh-row">
+        <button type="button" class="wbtn hh-btn-sm" aria-label="Previous day" @onclick="() => LoadAsync(_date.AddDays(-1))">‹</button>
+        <button type="button" class="wbtn hh-btn-sm" @onclick="() => LoadAsync(CentralClock.Today(TimeProvider))">Today</button>
+        <button type="button" class="wbtn hh-btn-sm" aria-label="Next day" @onclick="() => LoadAsync(_date.AddDays(1))">›</button>
     </div>
 </div>
 
 @if (_day is not null)
 {
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.5rem;align-items:start">
-        <section aria-labelledby="sched-h" style="display:flex;flex-direction:column;gap:0.7rem">
-            <h2 id="sched-h" style="font-size:1.5rem">Schedule</h2>
+    <div class="hh-grid-2">
+        <section aria-labelledby="sched-h" class="hh-stack-sm">
+            <h2 id="sched-h" class="hh-h2-md">Schedule</h2>
             @if (_day.Hours is null)
             {
-                <p class="hh-card" style="color:var(--muted)">Closed on @_date.ToString("dddd").</p>
+                <p class="hh-card hh-muted">Closed on @_date.ToString("dddd").</p>
             }
             else if (_day.Bookings.Count == 0 && _day.Blocks.Count == 0)
             {
-                <p class="hh-card" style="color:var(--muted)">No appointments or blocks on this day.</p>
+                <p class="hh-card hh-muted">No appointments or blocks on this day.</p>
             }
             else
             {
-                <ul style="display:flex;flex-direction:column;gap:0.6rem">
+                <ul class="hh-stack-sm">
                     @foreach (var b in _day.Bookings)
                     {
                         bool isUpNext = _day.UpNext?.BookingId == b.BookingId;
-                        <li style="display:flex;flex-wrap:wrap;align-items:center;gap:0.8rem 1rem;background:@(isUpNext ? "var(--card-selected)" : "var(--surface)");border:@(isUpNext ? "2px solid var(--accent)" : "1px solid var(--border)");border-radius:1rem;padding:0.9rem 1.1rem">
-                            <strong style="min-width:5.5rem">@b.StartsAt.ToString("h:mm tt")</strong>
-                            <span style="flex:1;min-width:10rem;display:flex;flex-direction:column">
-                                <a href="/staff/clients/@b.ClientId" style="color:var(--text);font-weight:700;text-decoration:none">@b.FullName</a>
-                                <span style="color:var(--muted);font-size:0.95rem">@b.ServiceName, @b.Minutes min@(isUpNext ? " · Up next" : "")</span>
+                        <li class="hh-appt-row @(isUpNext ? "up-next" : "")">
+                            <strong class="hh-appt-time">@b.StartsAt.ToString("h:mm tt")</strong>
+                            <span class="hh-flex-1 hh-stack-xs">
+                                <a href="/staff/clients/@b.ClientId" class="hh-link-plain">@b.FullName</a>
+                                <span class="hh-muted-sm">@b.ServiceName, @b.Minutes min@(isUpNext ? " · Up next" : "")</span>
                             </span>
                             <span class="hh-badge @(b.PaymentState == "Paid" ? "paid" : "unpaid")">@b.PaymentState</span>
                             @if (b.PaymentState is "Unpaid" or "Upcoming")
                             {
-                                <button type="button" class="wbtn" style="min-height:2.5rem;padding:0 0.9rem" @onclick="() => _payBooking = b">
+                                <button type="button" class="wbtn hh-btn-sm" @onclick="() => _payBooking = b">
                                     Record payment
                                 </button>
                             }
                             else if (b.PaidCents.HasValue)
                             {
-                                <button type="button" class="wbtn" style="min-height:2.5rem;padding:0 0.9rem" @onclick="() => _payBooking = b">
+                                <button type="button" class="wbtn hh-btn-sm" @onclick="() => _payBooking = b">
                                     Edit payment
                                 </button>
                             }
@@ -67,16 +67,16 @@
 
                     @if (_day.Hours.LunchStart is TimeOnly ls && _day.Hours.LunchEnd is TimeOnly le)
                     {
-                        <li style="display:flex;align-items:center;gap:1rem;border:1px dashed var(--border);border-radius:1rem;padding:0.75rem 1.1rem;color:var(--dim)">
-                            <strong style="min-width:5.5rem">@ls.ToString("h:mm tt")</strong>
+                        <li class="hh-dashed-row">
+                            <strong class="hh-appt-time">@ls.ToString("h:mm tt")</strong>
                             <span>Lunch (@ls.ToString("h:mm") – @le.ToString("h:mm tt"))</span>
                         </li>
                     }
 
                     @foreach (var blk in _day.Blocks)
                     {
-                        <li style="display:flex;align-items:center;gap:1rem;border:1px dashed var(--border);border-radius:1rem;padding:0.75rem 1.1rem;color:var(--muted)">
-                            <strong style="min-width:5.5rem">@(blk.AllDay ? "All day" : blk.StartsAt.ToString("h:mm tt"))</strong>
+                        <li class="hh-dashed-row">
+                            <strong class="hh-appt-time">@(blk.AllDay ? "All day" : blk.StartsAt.ToString("h:mm tt"))</strong>
                             <span>Blocked · @blk.Reason</span>
                         </li>
                     }
@@ -84,34 +84,34 @@
             }
         </section>
 
-        <aside style="display:flex;flex-direction:column;gap:1rem">
+        <aside class="hh-stack">
             @if (_day.UpNext is StaffBookingDto next)
             {
-                <section aria-labelledby="next-h" class="hh-card" style="display:flex;flex-direction:column;gap:0.75rem">
-                    <p style="color:var(--muted)">Up next · @next.StartsAt.ToString("h:mm tt")</p>
-                    <h2 id="next-h" style="font-size:1.8rem">@next.FullName</h2>
-                    <p style="color:var(--muted)">@next.ServiceName, @next.Minutes min · @_day.UpNextVisitCount visit@(_day.UpNextVisitCount == 1 ? "" : "s")</p>
-                    <div style="border-top:1px solid var(--border);padding-top:0.75rem;display:flex;flex-direction:column;gap:0.4rem">
-                        <p style="font-weight:700">Private notes</p>
-                        <p style="font-size:0.9rem;color:var(--accent)">🔒 Staff only. Clients never see these.</p>
-                        <p style="color:var(--muted)">@(_day.UpNextLatestNote ?? "No private notes yet.")</p>
+                <section aria-labelledby="next-h" class="hh-card hh-stack-sm">
+                    <p class="hh-muted">Up next · @next.StartsAt.ToString("h:mm tt")</p>
+                    <h2 id="next-h" class="hh-h2-md">@next.FullName</h2>
+                    <p class="hh-muted">@next.ServiceName, @next.Minutes min · @_day.UpNextVisitCount visit@(_day.UpNextVisitCount == 1 ? "" : "s")</p>
+                    <div class="hh-border-top hh-stack-xs">
+                        <p><strong>Private notes</strong></p>
+                        <p class="hh-accent-note">🔒 Staff only. Clients never see these.</p>
+                        <p class="hh-muted">@(_day.UpNextLatestNote ?? "No private notes yet.")</p>
                     </div>
-                    <a href="/staff/clients/@next.ClientId" class="wbtn" style="align-self:flex-start">Open client ›</a>
+                    <a href="/staff/clients/@next.ClientId" class="wbtn hh-self-start">Open client ›</a>
                 </section>
             }
 
             @if (_day.NeedsAttention.Count > 0)
             {
-                <section aria-labelledby="att-h" class="hh-card" style="display:flex;flex-direction:column;gap:0.7rem">
-                    <h2 id="att-h" style="font-family:var(--font-sans);font-size:1.05rem;font-weight:700">Needs attention</h2>
+                <section aria-labelledby="att-h" class="hh-card hh-stack-sm">
+                    <h2 id="att-h" class="hh-h3-sm">Needs attention</h2>
                     @foreach (var item in _day.NeedsAttention)
                     {
-                        <div style="display:flex;align-items:center;gap:0.8rem">
-                            <a href="/staff/clients/@item.ClientId" style="flex:1;color:var(--muted);text-decoration:none">
+                        <div class="hh-row">
+                            <a href="/staff/clients/@item.ClientId" class="hh-grow hh-link-muted">
                                 @item.FullName · @item.StartsAt.ToString("ddd, MMM d")
                             </a>
                             <span class="hh-badge unpaid">Unpaid</span>
-                            <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.8rem" @onclick="() => _payBooking = item">Pay</button>
+                            <button type="button" class="wbtn hh-btn-xs" @onclick="() => _payBooking = item">Pay</button>
                         </div>
                     }
                 </section>

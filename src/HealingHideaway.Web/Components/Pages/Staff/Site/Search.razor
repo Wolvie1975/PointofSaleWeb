@@ -10,16 +10,16 @@
      Path="/staff/site/search"
      Robots="noindex, nofollow" />
 
-<h1 style="font-size:clamp(1.8rem,3vw,2.4rem)">Search &amp; Google</h1>
+<h1 class="hh-h1-md">Search &amp; Google</h1>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:1.5rem;align-items:start">
-    <section class="hh-card" style="display:flex;flex-direction:column;gap:0.9rem">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-            <h2 style="font-size:1.5rem">Search listing</h2>
+<div class="hh-grid-2">
+    <section class="hh-card hh-stack">
+        <div class="hh-row-between">
+            <h2 class="hh-h2-md">Search listing</h2>
             <span class="hh-badge paid">Always on</span>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem">
+        <div class="hh-grid-cols-2">
             <button type="button" class="ch @(_seoPage == "Home" ? "on" : "")" @onclick='() => LoadSeoAsync("Home")'>
                 @(_seoPage == "Home" ? "✓ Home" : "Home")
             </button>
@@ -28,20 +28,20 @@
             </button>
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:0.35rem">
-            <div style="display:flex;justify-content:space-between">
-                <label for="seo-title" style="font-weight:700">Page title</label>
-                <span style="color:var(--muted);font-size:0.85rem">@_seoTitle.Length / 60</span>
+        <div class="hh-field">
+            <div class="hh-row-between">
+                <label for="seo-title">Page title</label>
+                <span class="hh-muted-sm">@_seoTitle.Length / 60</span>
             </div>
             <input id="seo-title" class="inp" maxlength="60" @bind="_seoTitle" @bind:event="oninput" />
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:0.35rem">
-            <div style="display:flex;justify-content:space-between">
-                <label for="seo-desc" style="font-weight:700">Description</label>
-                <span style="color:var(--muted);font-size:0.85rem">@_seoDesc.Length / 160</span>
+        <div class="hh-field">
+            <div class="hh-row-between">
+                <label for="seo-desc">Description</label>
+                <span class="hh-muted-sm">@_seoDesc.Length / 160</span>
             </div>
-            <textarea id="seo-desc" class="inp" style="height:5rem;padding-top:0.6rem" maxlength="160" @bind="_seoDesc" @bind:event="oninput"></textarea>
+            <textarea id="seo-desc" class="inp hh-textarea-md" maxlength="160" @bind="_seoDesc" @bind:event="oninput"></textarea>
         </div>
 
         @if (!string.IsNullOrWhiteSpace(_seoError))
@@ -50,39 +50,39 @@
         }
         @if (!string.IsNullOrWhiteSpace(_seoSaved))
         {
-            <p style="color:var(--paid-fg);font-weight:700">@_seoSaved</p>
+            <p class="hh-success-text">@_seoSaved</p>
         }
 
         <button type="button" class="wbtn p" @onclick="SaveSeoAsync">Save search listing</button>
     </section>
 
-    <section class="hh-card" style="display:flex;flex-direction:column;gap:0.9rem">
-        <h2 style="font-size:1.5rem">Google tag</h2>
+    <section class="hh-card hh-stack">
+        <h2 class="hh-h2-md">Google tag</h2>
 
-        <div style="display:flex;flex-direction:column;gap:0.35rem">
-            <label for="g-ga4" style="font-weight:700">Google Analytics ID (G-…)</label>
-            <div style="display:flex;gap:0.5rem">
-                <input id="g-ga4" class="inp" placeholder="G-XXXXXXXXXX" value="@_ga4Id" @oninput="OnGa4Input" />
+        <div class="hh-field">
+            <label for="g-ga4">Google Analytics ID (G-…)</label>
+            <div class="hh-row">
+                <input id="g-ga4" class="inp hh-grow" placeholder="G-XXXXXXXXXX" value="@_ga4Id" @oninput="OnGa4Input" />
                 <button type="button" class="wbtn" @onclick='() => { _ga4Id = ""; _extractedId = null; }'>Clear</button>
             </div>
             @if (!string.IsNullOrWhiteSpace(_extractedId))
             {
-                <div class="hh-error" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+                <div class="hh-error hh-row-between">
                     <span>That looks like the whole snippet. Paste just the ID.</span>
-                    <button type="button" class="wbtn" style="min-height:2.2rem;padding:0 0.7rem" @onclick="UseExtractedId">Use @_extractedId</button>
+                    <button type="button" class="wbtn hh-btn-xs" @onclick="UseExtractedId">Use @_extractedId</button>
                 </div>
             }
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:0.35rem">
-            <label for="g-ads" style="font-weight:700">Google Ads ID (AW-…, optional)</label>
-            <div style="display:flex;gap:0.5rem">
-                <input id="g-ads" class="inp" placeholder="AW-123456789" @bind="_adsId" />
+        <div class="hh-field">
+            <label for="g-ads">Google Ads ID (AW-…, optional)</label>
+            <div class="hh-row">
+                <input id="g-ads" class="inp hh-grow" placeholder="AW-123456789" @bind="_adsId" />
                 <button type="button" class="wbtn" @onclick='() => _adsId = ""'>Clear</button>
             </div>
         </div>
 
-        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer">
+        <label class="hh-check-label">
             <input type="checkbox" @bind="_askConsent" />
             <span>Ask visitors before measuring</span>
         </label>
@@ -93,11 +93,11 @@
         }
         @if (!string.IsNullOrWhiteSpace(_tagSaved))
         {
-            <p style="color:var(--paid-fg);font-weight:700">@_tagSaved</p>
+            <p class="hh-success-text">@_tagSaved</p>
         }
 
         <button type="button" class="wbtn p" @onclick="SaveTagAsync">Save Google settings</button>
-        <p style="color:var(--muted);font-size:0.85rem">The Google tag only loads on Home and Book, never on staff or appointment pages.</p>
+        <p class="hh-muted-sm">The Google tag only loads on Home and Book, never on staff or appointment pages.</p>
     </section>
 </div>
 

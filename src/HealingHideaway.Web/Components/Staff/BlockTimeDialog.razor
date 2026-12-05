@@ -6,12 +6,12 @@
 {
     <div class="hh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bt-title">
         <div class="hh-modal">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
-                <h2 id="bt-title" style="font-size:1.6rem">Block time · @Date.ToString("ddd, MMM d")</h2>
-                <button type="button" class="wbtn" style="min-height:2.5rem;padding:0 0.9rem" @onclick="OnCancel">Cancel</button>
+            <div class="hh-row-between">
+                <h2 id="bt-title" class="hh-h2-md">Block time · @Date.ToString("ddd, MMM d")</h2>
+                <button type="button" class="wbtn hh-btn-sm" @onclick="OnCancel">Cancel</button>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem">
+            <div class="hh-grid-cols-2">
                 <button type="button" class="ch @(!_allDay ? "on" : "")" @onclick="() => SetAllDayAsync(false)">
                     @(!_allDay ? "✓ Part of the day" : "Part of the day")
                 </button>
@@ -22,9 +22,9 @@
 
             @if (!_allDay)
             {
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem">
-                    <div style="display:flex;flex-direction:column;gap:0.35rem">
-                        <label for="bt-from" style="font-weight:700">From</label>
+                <div class="hh-grid-cols-2">
+                    <div class="hh-field">
+                        <label for="bt-from">From</label>
                         <select id="bt-from" class="inp" value="@_fromTime.ToString("HH:mm")" @onchange="OnFromChanged">
                             @foreach (var t in TimeOptions)
                             {
@@ -32,8 +32,8 @@
                             }
                         </select>
                     </div>
-                    <div style="display:flex;flex-direction:column;gap:0.35rem">
-                        <label for="bt-until" style="font-weight:700">Until</label>
+                    <div class="hh-field">
+                        <label for="bt-until">Until</label>
                         <select id="bt-until" class="inp" value="@_untilTime.ToString("HH:mm")" @onchange="OnUntilChanged">
                             @foreach (var t in TimeOptions.Where(x => x > _fromTime))
                             {
@@ -44,9 +44,9 @@
                 </div>
             }
 
-            <div style="display:flex;flex-direction:column;gap:0.45rem">
-                <span style="font-weight:700">Reason (private)</span>
-                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem">
+            <div class="hh-stack-sm">
+                <span><strong>Reason (private)</strong></span>
+                <div class="hh-grid-cols-2">
                     @foreach (var r in new[] { "Personal", "Break", "Errand", "Admin" })
                     {
                         bool on = _reason == r;

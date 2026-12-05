@@ -6,22 +6,22 @@
 {
     <div class="hh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rp-title">
         <div class="hh-modal">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
-                <h2 id="rp-title" style="font-size:1.6rem">@(Booking.PaidCents.HasValue ? "Edit payment" : "Record payment")</h2>
-                <button type="button" class="wbtn" style="min-height:2.5rem;padding:0 0.9rem" @onclick="OnCancel">Cancel</button>
+            <div class="hh-row-between">
+                <h2 id="rp-title" class="hh-h2-md">@(Booking.PaidCents.HasValue ? "Edit payment" : "Record payment")</h2>
+                <button type="button" class="wbtn hh-btn-sm" @onclick="OnCancel">Cancel</button>
             </div>
 
-            <div style="color:var(--muted)">
-                <strong style="color:var(--text)">@Booking.FullName</strong> · @Booking.ServiceName (@Booking.Minutes min)<br />
+            <div class="hh-muted">
+                <strong>@Booking.FullName</strong> · @Booking.ServiceName (@Booking.Minutes min)<br />
                 @Booking.StartsAt.ToString("ddd, MMM d · h:mm tt") · Booked at @FormatBookedPrice
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:0.4rem">
-                <div style="display:flex;justify-content:space-between;align-items:center">
-                    <label for="rp-amount" style="font-weight:700">Amount paid</label>
+            <div class="hh-field">
+                <div class="hh-row-between">
+                    <label for="rp-amount">Amount paid</label>
                     @if (Booking.PriceCents > 0)
                     {
-                        <button type="button" class="wbtn" style="min-height:2.2rem;padding:0 0.8rem;font-size:0.85rem" @onclick="UseBookedPrice">
+                        <button type="button" class="wbtn hh-btn-xs" @onclick="UseBookedPrice">
                             Use booked price
                         </button>
                     }
@@ -29,15 +29,14 @@
                 <input id="rp-amount" class="inp" inputmode="decimal" placeholder="0.00" value="@_amountText" @oninput="OnAmountInput" />
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:0.5rem">
-                <label for="rp-tip" style="font-weight:700">Tip</label>
-                <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.45rem">
+            <div class="hh-field">
+                <label for="rp-tip">Tip</label>
+                <div class="hh-grid-cols-4">
                     @foreach (var pct in new[] { 0, 15, 20, 25 })
                     {
                         bool active = _selectedTipPct == pct;
                         <button type="button"
-                                class="ch @(active ? "on" : "")"
-                                style="min-height:2.6rem;padding:0 0.4rem;font-size:0.9rem"
+                                class="ch hh-btn-sm @(active ? "on" : "")"
                                 @onclick="() => SelectTipPercent(pct)">
                             @(pct == 0 ? "No tip" : $"{pct}%")
                         </button>
@@ -46,9 +45,9 @@
                 <input id="rp-tip" class="inp" inputmode="decimal" placeholder="0.00" value="@_tipText" @oninput="OnTipInput" />
             </div>
 
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem 1rem;background:var(--surface);border-radius:var(--radius-btn);border:1px solid var(--border)">
-                <span style="color:var(--muted)">Total</span>
-                <strong style="font-size:1.3rem">@FormatCents(AmountCents + TipCents)</strong>
+            <div class="hh-total-box">
+                <span class="hh-muted">Total</span>
+                <strong class="hh-total-val">@FormatCents(AmountCents + TipCents)</strong>
             </div>
 
             @if (!string.IsNullOrWhiteSpace(_error))
@@ -60,7 +59,7 @@
                 @(_saving ? "Saving…" : "Save payment")
             </button>
 
-            <p style="color:var(--muted);font-size:0.85rem;text-align:center">Take payment on your phone first.</p>
+            <p class="hh-muted-sm">Take payment on your phone first.</p>
         </div>
     </div>
 }

@@ -11,55 +11,55 @@
 
 <NavigationLock ConfirmExternalNavigation="@_dirty" OnBeforeInternalNavigation="OnBeforeNavigateAsync" />
 
-<h1 style="font-size:clamp(1.8rem,3vw,2.4rem)">Business details &amp; policies</h1>
+<h1 class="hh-h1-md">Business details &amp; policies</h1>
 
 @if (_form is not null)
 {
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:1.5rem;align-items:start">
-        <div class="hh-card" style="display:flex;flex-direction:column;gap:1rem">
-            <div style="display:flex;flex-direction:column;gap:0.35rem">
-                <label for="b-name" style="font-weight:700">Business name</label>
+    <div class="hh-grid-2">
+        <div class="hh-card hh-stack">
+            <div class="hh-field">
+                <label for="b-name">Business name</label>
                 <input id="b-name" class="inp" value="@_form.BusinessName" @oninput="e => Update(_form with { BusinessName = e.Value?.ToString() ?? string.Empty })" />
             </div>
-            <div style="display:flex;flex-direction:column;gap:0.35rem">
-                <label for="b-therapist" style="font-weight:700">Therapist’s name</label>
+            <div class="hh-field">
+                <label for="b-therapist">Therapist’s name</label>
                 <input id="b-therapist" class="inp" value="@_form.TherapistName" @oninput="e => Update(_form with { TherapistName = e.Value?.ToString() ?? string.Empty })" />
             </div>
-            <div style="display:flex;flex-direction:column;gap:0.35rem">
-                <label for="b-phone" style="font-weight:700">Phone</label>
+            <div class="hh-field">
+                <label for="b-phone">Phone</label>
                 <input id="b-phone" class="inp" type="tel" value="@_form.PhoneDigits" @oninput="e => Update(_form with { PhoneDigits = e.Value?.ToString() })" />
-                <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer">
+                <label class="hh-check-label">
                     <input type="checkbox" checked="@_form.CanText" @onchange="e => Update(_form with { CanText = e.Value is true })" />
                     <span>Clients can text this number</span>
                 </label>
             </div>
-            <div style="display:flex;flex-direction:column;gap:0.35rem">
-                <label for="b-email" style="font-weight:700">Email</label>
+            <div class="hh-field">
+                <label for="b-email">Email</label>
                 <input id="b-email" class="inp" type="email" value="@_form.Email" @oninput="e => Update(_form with { Email = e.Value?.ToString() })" />
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:0.35rem">
-                <label for="b-street" style="font-weight:700">Street</label>
+            <div class="hh-field">
+                <label for="b-street">Street</label>
                 <input id="b-street" class="inp" value="@_form.Street" @oninput="e => Update(_form with { Street = e.Value?.ToString() })" />
             </div>
-            <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:0.6rem">
-                <div style="display:flex;flex-direction:column;gap:0.35rem">
-                    <label for="b-city" style="font-weight:700">City</label>
+            <div class="hh-grid-addr">
+                <div class="hh-field">
+                    <label for="b-city">City</label>
                     <input id="b-city" class="inp" value="@_form.City" @oninput="e => Update(_form with { City = e.Value?.ToString() })" />
                 </div>
-                <div style="display:flex;flex-direction:column;gap:0.35rem">
-                    <label for="b-state" style="font-weight:700">State</label>
+                <div class="hh-field">
+                    <label for="b-state">State</label>
                     <input id="b-state" class="inp" maxlength="2" value="@_form.StateCode" @oninput="e => Update(_form with { StateCode = e.Value?.ToString() })" />
                 </div>
-                <div style="display:flex;flex-direction:column;gap:0.35rem">
-                    <label for="b-zip" style="font-weight:700">ZIP</label>
+                <div class="hh-field">
+                    <label for="b-zip">ZIP</label>
                     <input id="b-zip" class="inp" value="@_form.Zip" @oninput="e => Update(_form with { Zip = e.Value?.ToString() })" />
                 </div>
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:0.35rem">
-                <label for="b-cancel" style="font-weight:700">Cancellation policy</label>
-                <textarea id="b-cancel" class="inp" style="height:5rem;padding-top:0.6rem" maxlength="600" value="@_form.CancellationPolicy" @oninput="e => Update(_form with { CancellationPolicy = e.Value?.ToString() })"></textarea>
+            <div class="hh-field">
+                <label for="b-cancel">Cancellation policy</label>
+                <textarea id="b-cancel" class="inp hh-textarea-md" maxlength="600" value="@_form.CancellationPolicy" @oninput="e => Update(_form with { CancellationPolicy = e.Value?.ToString() })"></textarea>
             </div>
 
             @if (!string.IsNullOrWhiteSpace(_error))
@@ -68,23 +68,23 @@
             }
             @if (!string.IsNullOrWhiteSpace(_saved))
             {
-                <p style="color:var(--paid-fg);font-weight:700">@_saved</p>
+                <p class="hh-success-text">@_saved</p>
             }
 
-            <div style="display:flex;gap:0.6rem">
+            <div class="hh-row">
                 <button type="button" class="wbtn p" disabled="@_saving" @onclick="SaveAsync">Save business details</button>
                 <button type="button" class="wbtn" @onclick="DiscardAsync">Discard changes</button>
             </div>
         </div>
 
-        <aside style="display:flex;flex-direction:column;gap:1rem">
-            <section class="hh-card" style="display:flex;flex-direction:column;gap:0.6rem">
-                <div style="display:flex;justify-content:space-between;align-items:center">
-                    <h2 style="font-size:1.35rem">Hours</h2>
-                    <span class="hh-badge" style="background:var(--surface-2);color:var(--muted)">From Schedule</span>
+        <aside class="hh-stack">
+            <section class="hh-card hh-stack-sm">
+                <div class="hh-row-between">
+                    <h2 class="hh-h2-sm">Hours</h2>
+                    <span class="hh-badge hh-badge-neutral">From Schedule</span>
                 </div>
-                <p style="color:var(--muted)">Hours stay in Schedule so the website and kiosk never disagree.</p>
-                <a href="/staff/schedule" class="wbtn" style="align-self:flex-start">Change hours in Schedule ›</a>
+                <p class="hh-muted">Hours stay in Schedule so the website and kiosk never disagree.</p>
+                <a href="/staff/schedule" class="wbtn hh-self-start">Change hours in Schedule ›</a>
             </section>
         </aside>
     </div>

@@ -9,58 +9,58 @@
 
 @if (_appt is null)
 {
-    <div class="hh-narrow" style="padding-top:4rem;padding-bottom:4rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.1rem">
-        <h1 style="font-size:2.2rem">This link has expired</h1>
-        <p style="color:var(--muted)">This appointment link is no longer active or couldn’t be found.</p>
+    <div class="hh-narrow hh-narrow-pad">
+        <h1 class="hh-h1-sm">This link has expired</h1>
+        <p class="hh-muted">This appointment link is no longer active or couldn’t be found.</p>
         <a href="/" class="wbtn p">Back to home</a>
     </div>
 }
 else
 {
-    <div class="hh-narrow" style="padding-top:1.8rem;padding-bottom:2.5rem;display:flex;flex-direction:column;gap:1.1rem">
-        <p style="color:var(--accent);font-weight:700">✓ You’re booked</p>
-        <h1 style="font-size:2.2rem;line-height:1.1">Your appointment</h1>
+    <div class="hh-narrow hh-appt-wrap">
+        <p class="hh-accent-text">✓ You’re booked</p>
+        <h1 class="hh-h1-sm">Your appointment</h1>
 
-        <dl class="hh-card" style="display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0.55rem 1.2rem;padding:1.1rem 1.25rem">
-            <dt style="color:var(--muted)">Treatment</dt>
-            <dd style="font-weight:700">@_appt.ServiceName, @_appt.Minutes min</dd>
+        <dl class="hh-card hh-dl-grid">
+            <dt>Treatment</dt>
+            <dd>@_appt.ServiceName, @_appt.Minutes min</dd>
 
-            <dt style="color:var(--muted)">Day</dt>
-            <dd style="font-weight:700">@_appt.StartsAt.ToString("dddd, MMMM d")</dd>
+            <dt>Day</dt>
+            <dd>@_appt.StartsAt.ToString("dddd, MMMM d")</dd>
 
-            <dt style="color:var(--muted)">Time</dt>
-            <dd style="font-weight:700">@_appt.StartsAt.ToString("h:mm") – @_appt.EndsAt.ToString("h:mm tt")</dd>
+            <dt>Time</dt>
+            <dd>@_appt.StartsAt.ToString("h:mm") – @_appt.EndsAt.ToString("h:mm tt")</dd>
 
-            <dt style="color:var(--muted)">With</dt>
-            <dd style="font-weight:700">@(_business?.TherapistName ?? "Lindsey")</dd>
+            <dt>With</dt>
+            <dd>@(_business?.TherapistName ?? "Lindsey")</dd>
 
-            <dt style="color:var(--muted)">Where</dt>
-            <dd style="font-weight:700">
+            <dt>Where</dt>
+            <dd>
                 @(_business?.Address ?? "[ADDRESS]")
                 @if (!string.IsNullOrWhiteSpace(_business?.DirectionsUrl))
                 {
-                    <br /><a href="@_business.DirectionsUrl" style="font-weight:400">Get directions ›</a>
+                    <br /><a href="@_business.DirectionsUrl">Get directions ›</a>
                 }
             </dd>
 
-            <dt style="color:var(--muted)">Price</dt>
-            <dd style="font-weight:700">
+            <dt>Price</dt>
+            <dd>
                 @FormatPrice(_appt.PriceCents)<br />
-                <span style="font-weight:400;color:var(--muted)">Paid at your appointment</span>
+                <span class="hh-muted">Paid at your appointment</span>
             </dd>
         </dl>
 
-        <h2 style="font-size:1.4rem;margin-top:0.4rem">Add it to your calendar</h2>
+        <h2 class="hh-h2-sm">Add it to your calendar</h2>
         <a href="/appointment/@(Token).ics" class="wbtn p full">Apple Calendar or Outlook</a>
         <a href="/appointment/@Token/google" class="wbtn full">Google Calendar</a>
-        <p style="color:var(--muted);font-size:0.95rem">Includes a reminder 2 hours before.</p>
+        <p class="hh-muted-sm">Includes a reminder 2 hours before.</p>
 
-        <div style="border-top:1px solid var(--border);padding-top:1rem;display:flex;flex-direction:column;gap:0.4rem">
-            <p style="font-weight:700">Need to change or cancel?</p>
-            <p style="color:var(--muted)">Call or text @(_business?.Phone ?? "[PHONE]").</p>
+        <div class="hh-border-top hh-stack-xs">
+            <p><strong>Need to change or cancel?</strong></p>
+            <p class="hh-muted">Call or text @(_business?.Phone ?? "[PHONE]").</p>
         </div>
 
-        <p style="color:var(--dim);font-size:0.9rem">This link is just for this booking and stops working after your appointment.</p>
+        <p class="hh-dim-sm">This link is just for this booking and stops working after your appointment.</p>
     </div>
 }
 

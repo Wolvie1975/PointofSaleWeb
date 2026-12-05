@@ -7,15 +7,15 @@
      Path="/staff/site"
      Robots="noindex, nofollow" />
 
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem">
-    <div style="flex:1;min-width:14rem">
-        <h1 style="font-size:clamp(1.8rem,3vw,2.4rem)">Website overview</h1>
+<div class="hh-row">
+    <div class="hh-flex-1">
+        <h1 class="hh-h1-md">Website overview</h1>
         @if (_status is not null)
         {
-            <p style="color:var(--muted)">@_status.ReadyCount of @_status.TotalCount ready to go live</p>
+            <p class="hh-muted">@_status.ReadyCount of @_status.TotalCount ready to go live</p>
         }
     </div>
-    <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+    <div class="hh-row">
         <button type="button" class="wbtn" disabled title="Coming soon">Import from workbook (Coming soon)</button>
         <a href="/" target="_blank" rel="noopener" class="wbtn p">View website ↗</a>
     </div>
@@ -23,43 +23,39 @@
 
 @if (_status is not null)
 {
-    <div class="hh-card" style="display:flex;flex-direction:column;gap:0.6rem">
-        <div role="img"
-             aria-label="@($"{_status.ReadyCount} of {_status.TotalCount} ready")"
-             style="height:0.7rem;background:var(--surface-2);border-radius:var(--radius-pill);overflow:hidden;border:1px solid var(--border)">
-            <div style="height:100%;width:@((_status.ReadyCount * 100 / Math.Max(1, _status.TotalCount)))%;background:var(--accent)"></div>
-        </div>
-        <p style="color:var(--muted);font-size:0.95rem">One edit, every place: changes saved here update the website and the office kiosk within a minute.</p>
+    <div class="hh-card hh-stack-sm">
+        <progress class="hh-progress" value="@_status.ReadyCount" max="@Math.Max(1, _status.TotalCount)" aria-label="@($"{_status.ReadyCount} of {_status.TotalCount} ready")"></progress>
+        <p class="hh-muted-sm">One edit, every place: changes saved here update the website and the office kiosk within a minute.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem">
+    <div class="hh-grid-cards">
         @foreach (var sec in _status.Sections)
         {
-            <article class="hh-card" style="display:flex;flex-direction:column;gap:0.6rem">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
-                    <h2 style="font-size:1.3rem">@sec.Title</h2>
+            <article class="hh-card hh-stack-sm">
+                <div class="hh-row-between">
+                    <h2 class="hh-h2-sm">@sec.Title</h2>
                     <span class="hh-badge @(sec.Ready ? "paid" : "unpaid")">@(sec.Ready ? "Ready" : "To fill in")</span>
                 </div>
-                <p style="color:var(--muted);flex:1">@sec.Summary</p>
-                <a href="@sec.Href" class="wbtn" style="align-self:flex-start;min-height:2.5rem;padding:0 1rem">Open ›</a>
+                <p class="hh-muted hh-grow">@sec.Summary</p>
+                <a href="@sec.Href" class="wbtn hh-self-start hh-btn-sm">Open ›</a>
             </article>
         }
 
-        <article class="hh-card" style="display:flex;flex-direction:column;gap:0.6rem">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
-                <h2 style="font-size:1.3rem">Search &amp; Google</h2>
-                <span class="hh-badge" style="background:var(--surface-2);color:var(--muted)">Optional</span>
+        <article class="hh-card hh-stack-sm">
+            <div class="hh-row-between">
+                <h2 class="hh-h2-sm">Search &amp; Google</h2>
+                <span class="hh-badge hh-badge-neutral">Optional</span>
             </div>
-            <p style="color:var(--muted);flex:1">@(_status.GoogleTagActive ? "Google tag is active on Home and Book." : "Search listing is on. Google Analytics tag is off.")</p>
-            <a href="/staff/site/search" class="wbtn" style="align-self:flex-start;min-height:2.5rem;padding:0 1rem">Open ›</a>
+            <p class="hh-muted hh-grow">@(_status.GoogleTagActive ? "Google tag is active on Home and Book." : "Search listing is on. Google Analytics tag is off.")</p>
+            <a href="/staff/site/search" class="wbtn hh-self-start hh-btn-sm">Open ›</a>
         </article>
 
-        <article class="hh-card" style="display:flex;flex-direction:column;gap:0.6rem;border-style:dashed">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
-                <h2 style="font-size:1.3rem">Gift cards</h2>
-                <span class="hh-badge" style="background:var(--surface-2);color:var(--dim)">Later</span>
+        <article class="hh-card hh-dashed-card hh-stack-sm">
+            <div class="hh-row-between">
+                <h2 class="hh-h2-sm">Gift cards</h2>
+                <span class="hh-badge hh-badge-later">Later</span>
             </div>
-            <p style="color:var(--muted);flex:1">Waits on choosing a payment processor.</p>
+            <p class="hh-muted hh-grow">Waits on choosing a payment processor.</p>
         </article>
     </div>
 }

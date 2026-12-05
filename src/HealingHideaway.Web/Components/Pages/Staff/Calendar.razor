@@ -10,21 +10,21 @@
      Path="/staff/calendar"
      Robots="noindex, nofollow" />
 
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.8rem">
-    <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-right:auto">@(new DateOnly(_year, _month, 1).ToString("MMMM yyyy"))</h1>
-    <div style="display:flex;gap:0.5rem">
-        <button type="button" class="wbtn" style="min-height:2.75rem;padding:0 0.9rem" aria-label="Previous month" @onclick="PrevMonthAsync">‹</button>
-        <button type="button" class="wbtn" style="min-height:2.75rem;padding:0 0.9rem" aria-label="Next month" @onclick="NextMonthAsync">›</button>
-        <button type="button" class="wbtn p" style="min-height:2.75rem;padding:0 1.1rem" @onclick="() => _showBlock = true">Block time</button>
+<div class="hh-row">
+    <h1 class="hh-h1-md hh-mr-auto">@(new DateOnly(_year, _month, 1).ToString("MMMM yyyy"))</h1>
+    <div class="hh-row">
+        <button type="button" class="wbtn hh-btn-sm" aria-label="Previous month" @onclick="PrevMonthAsync">‹</button>
+        <button type="button" class="wbtn hh-btn-sm" aria-label="Next month" @onclick="NextMonthAsync">›</button>
+        <button type="button" class="wbtn p hh-btn-sm" @onclick="() => _showBlock = true">Block time</button>
     </div>
 </div>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.5rem;align-items:start">
-    <div class="hh-card" style="padding:1rem">
-        <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0.3rem;text-align:center">
+<div class="hh-grid-2">
+    <div class="hh-card">
+        <div class="hh-cal-grid">
             @foreach (var wd in new[] { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" })
             {
-                <span style="font-size:0.8rem;color:var(--muted)">@wd</span>
+                <span class="hh-cal-wd">@wd</span>
             }
             @for (int i = 0; i < LeadingEmptyDays; i++)
             {
@@ -33,7 +33,7 @@
             @foreach (var day in _days)
             {
                 bool selected = day.Date == _selectedDate;
-                string css = day.IsClosed ? "day off" : day.HasAllDayBlock ? "day full" : selected ? "day on" : "day";
+                string css = day.IsClosed ? "day off hh-cal-staff-day" : day.HasAllDayBlock ? "day full hh-cal-staff-day" : selected ? "day on hh-cal-staff-day" : "day hh-cal-staff-day";
                 string sub = day.IsClosed
                     ? "Closed"
                     : day.HasAllDayBlock
@@ -42,7 +42,7 @@
                             ? $"{day.BookingCount} appt"
                             : day.HasPartialBlock ? "Block" : "";
 
-                <button type="button" class="@css" style="min-height:3.6rem" @onclick="() => SelectDateAsync(day.Date)">
+                <button type="button" class="@css" @onclick="() => SelectDateAsync(day.Date)">
                     <span>@day.Date.Day</span>
                     <small>@sub</small>
                 </button>
@@ -50,44 +50,44 @@
         </div>
     </div>
 
-    <section class="hh-card" style="display:flex;flex-direction:column;gap:0.9rem">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.8rem">
-            <h2 style="font-size:1.5rem">@_selectedDate.ToString("dddd, MMMM d")</h2>
-            <button type="button" class="wbtn" style="min-height:2.5rem;padding:0 0.9rem" @onclick="() => _showBlock = true">Block time</button>
+    <section class="hh-card hh-stack">
+        <div class="hh-row-between">
+            <h2 class="hh-h2-md">@_selectedDate.ToString("dddd, MMMM d")</h2>
+            <button type="button" class="wbtn hh-btn-sm" @onclick="() => _showBlock = true">Block time</button>
         </div>
 
         @if (_dayView is not null)
         {
             @if (_dayView.Blocks.Count > 0)
             {
-                <div style="display:flex;flex-direction:column;gap:0.5rem">
-                    <h3 style="font-family:var(--font-sans);font-size:0.95rem;font-weight:700;color:var(--muted)">Blocks</h3>
+                <div class="hh-stack-sm">
+                    <h3 class="hh-h3-sm">Blocks</h3>
                     @foreach (var blk in _dayView.Blocks)
                     {
-                        <div style="display:flex;align-items:center;gap:0.8rem;border:1px dashed var(--border);border-radius:var(--radius-btn);padding:0.65rem 0.9rem">
-                            <span style="flex:1">
+                        <div class="hh-dashed-row">
+                            <span class="hh-grow">
                                 <strong>@(blk.AllDay ? "All day" : $"{blk.StartsAt:h:mm tt} – {blk.EndsAt:h:mm tt}")</strong>
-                                <span style="color:var(--muted)"> · @blk.Reason</span>
+                                <span class="hh-muted"> · @blk.Reason</span>
                             </span>
-                            <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.8rem" @onclick="() => RemoveBlockAsync(blk.BlockId)">Remove</button>
+                            <button type="button" class="wbtn hh-btn-xs" @onclick="() => RemoveBlockAsync(blk.BlockId)">Remove</button>
                         </div>
                     }
                 </div>
             }
 
-            <div style="display:flex;flex-direction:column;gap:0.5rem">
-                <h3 style="font-family:var(--font-sans);font-size:0.95rem;font-weight:700;color:var(--muted)">Appointments</h3>
+            <div class="hh-stack-sm">
+                <h3 class="hh-h3-sm">Appointments</h3>
                 @if (_dayView.Bookings.Count == 0)
                 {
-                    <p style="color:var(--muted)">No appointments on this day.</p>
+                    <p class="hh-muted">No appointments on this day.</p>
                 }
                 else
                 {
                     @foreach (var b in _dayView.Bookings)
                     {
-                        <div style="display:flex;align-items:center;gap:0.8rem;background:var(--surface-2);border-radius:var(--radius-btn);padding:0.7rem 0.9rem">
+                        <div class="hh-block-row">
                             <strong>@b.StartsAt.ToString("h:mm tt")</strong>
-                            <a href="/staff/clients/@b.ClientId" style="flex:1;color:var(--text);text-decoration:none">@b.FullName · @b.ServiceName (@b.Minutes min)</a>
+                            <a href="/staff/clients/@b.ClientId" class="hh-grow hh-link-plain">@b.FullName · @b.ServiceName (@b.Minutes min)</a>
                             <span class="hh-badge @(b.PaymentState == "Paid" ? "paid" : "unpaid")">@b.PaymentState</span>
                         </div>
                     }

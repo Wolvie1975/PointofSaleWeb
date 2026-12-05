@@ -4,12 +4,12 @@
 
 <div class="hh-staff-shell">
     <header class="hh-staff-topbar">
-        <a href="/staff" style="font-family:var(--font-serif);font-size:1.45rem;color:var(--text);text-decoration:none">Healing Hideaway</a>
-        <span style="color:var(--accent);font-weight:700">Staff · @SectionTitle</span>
-        <div style="display:flex;justify-content:flex-end">
+        <a href="/staff" class="hh-staff-brand">Healing Hideaway</a>
+        <span class="hh-staff-section-label">Staff · @SectionTitle</span>
+        <div class="hh-row-end">
             <form method="post" action="/staff/sign-out">
                 <AntiforgeryToken />
-                <button type="submit" class="wbtn" style="min-height:2.5rem;padding:0 1rem">Sign out</button>
+                <button type="submit" class="wbtn hh-btn-sm">Sign out</button>
             </form>
         </div>
     </header>
@@ -23,13 +23,13 @@
                 <span>To record</span>
                 @if (_toRecordCount > 0)
                 {
-                    <span class="hh-badge unpaid" style="margin-left:auto" aria-label="@($"{_toRecordCount} unpaid")">@_toRecordCount</span>
+                    <span class="hh-badge unpaid hh-badge-ml" aria-label="@($"{_toRecordCount} unpaid")">@_toRecordCount</span>
                 }
             </a>
             <a href="/staff/schedule" class="hh-snav @(IsActive("/staff/schedule") ? "on" : "")" aria-current="@(IsActive("/staff/schedule") ? "page" : null)">Schedule</a>
 
-            <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:0.4rem">
-                <span style="font-size:0.8rem;color:var(--muted);font-weight:700;padding-left:0.5rem">Website</span>
+            <div class="hh-staff-subnav">
+                <span class="hh-staff-subnav-title">Website</span>
                 <a href="/staff/site" class="hh-snav @(IsActive("/staff/site", exact: true) ? "on" : "")">Overview</a>
                 <a href="/staff/site/services" class="hh-snav @(IsActive("/staff/site/services") ? "on" : "")">Services &amp; prices</a>
                 <a href="/staff/site/business" class="hh-snav @(IsActive("/staff/site/business") ? "on" : "")">Business details</a>

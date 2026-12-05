@@ -9,44 +9,44 @@
      Path="/staff/site/services"
      Robots="noindex, nofollow" />
 
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem">
-    <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-right:auto">Services &amp; prices</h1>
+<div class="hh-row">
+    <h1 class="hh-h1-md hh-mr-auto">Services &amp; prices</h1>
     <button type="button" class="wbtn p" @onclick="StartAdd">Add a treatment</button>
 </div>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(22rem,1fr));gap:1.5rem;align-items:start">
-    <div style="display:flex;flex-direction:column;gap:1rem">
+<div class="hh-grid-2">
+    <div class="hh-stack">
         @foreach (var svc in _services)
         {
-            <div class="hh-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.8rem">
-                <div style="flex:1;min-width:12rem">
-                    <div style="display:flex;align-items:center;gap:0.5rem">
+            <div class="hh-card hh-row">
+                <div class="hh-flex-1">
+                    <div class="hh-row">
                         <strong>@svc.Name</strong>
                         @if (!svc.IsVisible)
                         {
                             <span class="hh-badge unpaid">Hidden</span>
                         }
                     </div>
-                    <p style="color:var(--muted);font-size:0.9rem">@svc.Description</p>
-                    <p style="font-size:0.9rem;margin-top:0.25rem">
+                    <p class="hh-muted-sm">@svc.Description</p>
+                    <p class="hh-muted-sm">
                         30m: @(svc.PricesByMinutes.TryGetValue(30, out var p30) ? MenuService.FormatPrice(p30) : "—") ·
                         60m: @(svc.PricesByMinutes.TryGetValue(60, out var p60) ? MenuService.FormatPrice(p60) : "—") ·
                         90m: @(svc.PricesByMinutes.TryGetValue(90, out var p90) ? MenuService.FormatPrice(p90) : "—")
                     </p>
                 </div>
-                <div style="display:flex;gap:0.4rem">
+                <div class="hh-row">
                     @if (svc.IsVisible)
                     {
-                        <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.7rem" aria-label="Move up" @onclick="() => MoveAsync(svc.ServiceId, -1)">↑</button>
-                        <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.7rem" aria-label="Move down" @onclick="() => MoveAsync(svc.ServiceId, 1)">↓</button>
+                        <button type="button" class="wbtn hh-btn-sm" aria-label="Move up" @onclick="() => MoveAsync(svc.ServiceId, -1)">↑</button>
+                        <button type="button" class="wbtn hh-btn-sm" aria-label="Move down" @onclick="() => MoveAsync(svc.ServiceId, 1)">↓</button>
                     }
-                    <button type="button" class="wbtn" style="min-height:2.4rem;padding:0 0.9rem" @onclick="() => StartEdit(svc)">Edit</button>
+                    <button type="button" class="wbtn hh-btn-sm" @onclick="() => StartEdit(svc)">Edit</button>
                 </div>
             </div>
         }
 
-        <div class="hh-card" style="display:flex;flex-direction:column;gap:0.45rem">
-            <h2 style="font-size:1.25rem">What clients see at each length</h2>
+        <div class="hh-card hh-stack-sm">
+            <h2 class="hh-h2-sm">What clients see at each length</h2>
             @foreach (short len in new short[] { 30, 60, 90 })
             {
                 var names = _services.Where(s => s.IsVisible && s.PricesByMinutes.ContainsKey(len)).Select(s => s.Name).ToList();
@@ -56,7 +56,7 @@
                 }
                 else
                 {
-                    <p style="color:var(--muted)"><strong>@len min:</strong> @string.Join(", ", names)</p>
+                    <p class="hh-muted"><strong>@len min:</strong> @string.Join(", ", names)</p>
                 }
             }
         </div>
@@ -64,45 +64,45 @@
 
     @if (_editing)
     {
-        <section class="hh-card" style="display:flex;flex-direction:column;gap:0.9rem">
-            <h2 style="font-size:1.5rem">@(_editId.HasValue ? $"Edit {_editName}" : "Add a treatment")</h2>
+        <section class="hh-card hh-stack">
+            <h2 class="hh-h2-md">@(_editId.HasValue ? $"Edit {_editName}" : "Add a treatment")</h2>
 
-            <div style="display:flex;flex-direction:column;gap:0.35rem">
-                <label for="sv-name" style="font-weight:700">Name</label>
+            <div class="hh-field">
+                <label for="sv-name">Name</label>
                 <input id="sv-name" class="inp" maxlength="40" @bind="_editName" />
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:0.35rem">
-                <div style="display:flex;justify-content:space-between">
-                    <label for="sv-desc" style="font-weight:700">Short description</label>
-                    <span style="color:var(--muted);font-size:0.85rem">@_editDesc.Length / 120</span>
+            <div class="hh-field">
+                <div class="hh-row-between">
+                    <label for="sv-desc">Short description</label>
+                    <span class="hh-muted-sm">@_editDesc.Length / 120</span>
                 </div>
                 <input id="sv-desc" class="inp" maxlength="120" @bind="_editDesc" @bind:event="oninput" />
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:0.5rem">
-                <span style="font-weight:700">Lengths and prices</span>
+            <div class="hh-stack-sm">
+                <span><strong>Lengths and prices</strong></span>
                 @foreach (short len in new short[] { 30, 60, 90 })
                 {
                     bool offered = _offered[len];
-                    <div style="display:flex;align-items:center;gap:0.75rem">
-                        <label style="display:flex;align-items:center;gap:0.5rem;min-width:6rem;cursor:pointer">
+                    <div class="hh-row">
+                        <label class="hh-check-label hh-appt-time">
                             <input type="checkbox" checked="@offered" @onchange="e => ToggleLength(len, e.Value is true)" />
                             <strong>@len min</strong>
                         </label>
                         @if (offered)
                         {
-                            <input class="inp" inputmode="decimal" placeholder="Price ($)" value="@_priceText[len]" @oninput="e => _priceText[len] = e.Value?.ToString() ?? string.Empty" />
+                            <input class="inp hh-grow" inputmode="decimal" placeholder="Price ($)" value="@_priceText[len]" @oninput="e => _priceText[len] = e.Value?.ToString() ?? string.Empty" />
                         }
                         else
                         {
-                            <span style="color:var(--muted);font-size:0.9rem">Not offered</span>
+                            <span class="hh-muted-sm">Not offered</span>
                         }
                     </div>
                 }
             </div>
 
-            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer">
+            <label class="hh-check-label">
                 <input type="checkbox" @bind="_editVisible" />
                 <span>Show on the website and office screen</span>
             </label>
@@ -113,16 +113,16 @@
             }
             @if (!string.IsNullOrWhiteSpace(_savedMessage))
             {
-                <p style="color:var(--paid-fg);font-weight:700">@_savedMessage</p>
+                <p class="hh-success-text">@_savedMessage</p>
             }
 
-            <div style="display:flex;gap:0.6rem">
+            <div class="hh-row">
                 <button type="button" class="wbtn p" disabled="@(!IsFormValid || _saving)" @onclick="SaveAsync">
                     Save @(string.IsNullOrWhiteSpace(_editName) ? "treatment" : _editName)
                 </button>
                 <button type="button" class="wbtn" @onclick="() => _editing = false">Cancel</button>
             </div>
-            <p style="color:var(--muted);font-size:0.85rem">Price changes apply to new bookings. Upcoming bookings keep the price they were booked at.</p>
+            <p class="hh-muted-sm">Price changes apply to new bookings. Upcoming bookings keep the price they were booked at.</p>
         </section>
     }
 </div>

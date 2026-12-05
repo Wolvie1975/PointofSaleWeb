@@ -46,6 +46,40 @@ public static class StaffAuthEndpoints
             return Results.Redirect(target);
         });
 
+        if (app.Environment.IsDevelopment())
+        {
+            app.MapPost("/staff/dev-sign-in", async (
+                HttpContext httpContext,
+                [FromForm] string? returnUrl,
+                StaffAuthService authService,
+                CancellationToken ct) =>
+            {
+                var result = await authService.SignInDevAsync(ct);
+                if (!result.Succeeded || result.SessionKey is null)
+                {
+                    return Results.Redirect("/staff/sign-in");
+                }
+
+                httpContext.Response.Cookies.Append(
+                    StaffCookieAuthHandler.CookieName,
+                    result.SessionKey,
+                    new CookieOptions
+                    {
+                        HttpOnly = true,
+                        Secure = false,
+                        SameSite = SameSiteMode.Strict,
+                        Path = "/",
+                        IsEssential = true,
+                    });
+
+                string target = !string.IsNullOrWhiteSpace(returnUrl) && Uri.IsWellFormedUriString(returnUrl, UriKind.Relative) && returnUrl.StartsWith("/staff", StringComparison.OrdinalIgnoreCase)
+                    ? returnUrl
+                    : "/staff";
+
+                return Results.Redirect(target);
+            });
+        }
+
         app.MapPost("/staff/sign-out", async (
             HttpContext httpContext,
             StaffAuthService authService,
